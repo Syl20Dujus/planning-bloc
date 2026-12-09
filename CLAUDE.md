@@ -24,5 +24,9 @@ Plan en 7 étapes : voir `docs/architecture.md` (tableau de correspondance). Une
 
 ## État
 
-- Étape 1 (socle) : faite. Prochaine : étape 2 — `js/01-donnees.js` → `packages/domain/src/referentiels`,
-  scripts `tests/outil-tableur/*.py` → `tools/import-tableur/`, tests de caractérisation depuis `tests/reference.json`.
+- Étapes 1 (socle) et 2 (référentiels, import tableur) : faites. Prochaine : étape 3 — js/03 → 05
+  (salles, répartition, réel) → `packages/domain`.
+- Caractérisation : `tests/reference.json` = empreintes d'écrans, inutilisable pour le métier. Méthode : exécuter l'ancien
+  fichier js/ dans une VM Node et figer ses sorties (modèle : `tools/caracterisation/donnees-legacy.mjs`).
+  Les fichiers js/ dépendent des précédents (globaux) : charger 01, 02… avant le fichier porté.
+- Jamais de coordonnées personnelles (tél., courriel, adresse) dans le dépôt.

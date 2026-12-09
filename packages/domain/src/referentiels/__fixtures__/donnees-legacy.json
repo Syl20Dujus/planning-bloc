@@ -1,0 +1,5588 @@
+{
+ "ROOMS": [
+  {
+   "id": "s1",
+   "label": "Salle 1",
+   "sector": "bloc"
+  },
+  {
+   "id": "s2",
+   "label": "Salle 2",
+   "sector": "bloc"
+  },
+  {
+   "id": "s3",
+   "label": "Salle 3",
+   "sector": "bloc"
+  },
+  {
+   "id": "s4",
+   "label": "Salle 4",
+   "sector": "bloc"
+  },
+  {
+   "id": "s5",
+   "label": "Salle 5",
+   "sector": "bloc"
+  },
+  {
+   "id": "s10",
+   "label": "Salle 10",
+   "sector": "bloc"
+  },
+  {
+   "id": "s6",
+   "label": "Salle 6",
+   "sector": "bloc"
+  },
+  {
+   "id": "s7",
+   "label": "Salle 7",
+   "sector": "bloc"
+  },
+  {
+   "id": "s8",
+   "label": "Salle 8",
+   "sector": "bloc"
+  },
+  {
+   "id": "s9",
+   "label": "Salle 9",
+   "sector": "bloc"
+  },
+  {
+   "id": "s11",
+   "label": "Salle 11",
+   "sector": "bloc"
+  },
+  {
+   "id": "s12",
+   "label": "Salle 12",
+   "sector": "bloc"
+  },
+  {
+   "id": "coro1",
+   "label": "Coro 1",
+   "sector": "crori"
+  },
+  {
+   "id": "coro2",
+   "label": "Coro 2",
+   "sector": "crori"
+  },
+  {
+   "id": "coro3",
+   "label": "Coro 3 / Rythmo",
+   "sector": "crori"
+  },
+  {
+   "id": "coroeto",
+   "label": "Coro ETO",
+   "sector": "crori"
+  },
+  {
+   "id": "endos1",
+   "label": "Endos 1",
+   "sector": "endo"
+  },
+  {
+   "id": "endos2",
+   "label": "Endos 2",
+   "sector": "endo"
+  }
+ ],
+ "PLANNING": {
+  "impaire": {
+   "lundi": {
+    "matin": {
+     "s1": {
+      "chir": "Tourné",
+      "staff": "IADE 1"
+     },
+     "s2": {
+      "chir": "FIV Tourné",
+      "staff": "IADE 1"
+     },
+     "s3": {
+      "chir": "Berges",
+      "staff": "IADE 2"
+     },
+     "s4": {
+      "chir": "Berges",
+      "staff": "MAR 2"
+     },
+     "s5": {
+      "chir": "Bassil",
+      "staff": "MAR 1"
+     },
+     "s10": {
+      "chir": "Peret",
+      "staff": "IADE 4"
+     },
+     "s6": {
+      "chir": "Peret",
+      "staff": "MAR 3"
+     },
+     "s7": {
+      "chir": "Bardou",
+      "staff": "MAR 4"
+     },
+     "s8": {
+      "chir": "Peru",
+      "staff": "IADE 5"
+     },
+     "s9": {
+      "chir": "Lassave",
+      "staff": "IADE 6"
+     },
+     "s11": {
+      "chir": "Beaufigeau",
+      "staff": "MAR 5"
+     },
+     "s12": {
+      "chir": "Tavi",
+      "staff": "IADE 7"
+     },
+     "coro1": {
+      "chir": "Cardio",
+      "staff": "MAR 6"
+     },
+     "coro2": {
+      "chir": "Cardio",
+      "staff": "MAR 6"
+     },
+     "coro3": {
+      "chir": "Rythmo",
+      "staff": "IADE 8"
+     },
+     "coroeto": {
+      "chir": "Rythmo",
+      "staff": "IADE 8"
+     },
+     "endos1": {
+      "chir": "Ponsoda",
+      "staff": "IADE 9"
+     },
+     "endos2": {
+      "chir": "Kouaouci",
+      "staff": "MAR 8"
+     }
+    },
+    "apresmidi": {
+     "s1": {
+      "chir": "Tourné",
+      "staff": "IADE 1"
+     },
+     "s2": {
+      "chir": "Bassil",
+      "staff": "MAR 1"
+     },
+     "s3": {
+      "chir": "Berges",
+      "staff": "IADE 2"
+     },
+     "s4": {
+      "chir": "Berges",
+      "staff": "MAR 2"
+     },
+     "s5": {
+      "chir": "Munetone",
+      "staff": "IADE 3"
+     },
+     "s10": {
+      "chir": "Peret",
+      "staff": "IADE 4"
+     },
+     "s6": {
+      "chir": "Peret",
+      "staff": "MAR 3"
+     },
+     "s7": {
+      "chir": "Bardou",
+      "staff": "MAR 4"
+     },
+     "s8": {
+      "chir": "Peru",
+      "staff": "IADE 5"
+     },
+     "s9": {
+      "chir": "Lassave",
+      "staff": "IADE 6"
+     },
+     "s11": {
+      "chir": "Flagiello",
+      "staff": "MAR 5"
+     },
+     "s12": {
+      "chir": "Tavi",
+      "staff": "IADE 7"
+     },
+     "coro1": {
+      "chir": "Cardio",
+      "staff": "MAR 7"
+     },
+     "coro2": {
+      "chir": "Cardio",
+      "staff": "MAR 7"
+     },
+     "coro3": {
+      "chir": "Rythmo",
+      "staff": "IADE 8"
+     },
+     "coroeto": {
+      "chir": "ETO",
+      "staff": "IADE 8"
+     },
+     "endos1": {
+      "chir": "",
+      "staff": ""
+     },
+     "endos2": {
+      "chir": "Ponsoda",
+      "staff": "IADE 9"
+     }
+    }
+   },
+   "mardi": {
+    "matin": {
+     "s1": {
+      "chir": "Bassil (après FIV)",
+      "staff": "IADE 1"
+     },
+     "s2": {
+      "chir": "FIV Lafont",
+      "staff": "MAR 1"
+     },
+     "s3": {
+      "chir": "Nicolau",
+      "staff": "IADE 2"
+     },
+     "s4": {
+      "chir": "Munetone",
+      "staff": "MAR 2"
+     },
+     "s5": {
+      "chir": "Baissas",
+      "staff": "MAR 3"
+     },
+     "s10": {
+      "chir": "Flagiello",
+      "staff": "IADE 3"
+     },
+     "s6": {
+      "chir": "Baissas",
+      "staff": "MAR 3"
+     },
+     "s7": {
+      "chir": "Dugue",
+      "staff": "MAR 4"
+     },
+     "s8": {
+      "chir": "Bonnet",
+      "staff": "IADE 4"
+     },
+     "s9": {
+      "chir": "Maurice",
+      "staff": "IADE 5"
+     },
+     "s11": {
+      "chir": "Beaufigeau",
+      "staff": "MAR 5"
+     },
+     "s12": {
+      "chir": "Mitraclips / Tavi",
+      "staff": "IADE 6"
+     },
+     "coro1": {
+      "chir": "Cardio",
+      "staff": "MAR 6"
+     },
+     "coro2": {
+      "chir": "Cardio",
+      "staff": "MAR 6"
+     },
+     "coro3": {
+      "chir": "Rythmo",
+      "staff": "IADE 7"
+     },
+     "coroeto": {
+      "chir": "Rythmo",
+      "staff": "IADE 7"
+     },
+     "endos1": {
+      "chir": "Ponsoda",
+      "staff": "IADE 8"
+     },
+     "endos2": {
+      "chir": "Diaz",
+      "staff": "MAR 8"
+     }
+    },
+    "apresmidi": {
+     "s1": {
+      "chir": "Bassil",
+      "staff": "IADE 1"
+     },
+     "s2": {
+      "chir": "Bassil",
+      "staff": "MAR 1"
+     },
+     "s3": {
+      "chir": "Nicolau",
+      "staff": "IADE 2"
+     },
+     "s4": {
+      "chir": "Munetone",
+      "staff": "MAR 2"
+     },
+     "s5": {
+      "chir": "Baissas",
+      "staff": "MAR 3"
+     },
+     "s10": {
+      "chir": "Flagiello",
+      "staff": "IADE 3"
+     },
+     "s6": {
+      "chir": "Baissas",
+      "staff": "MAR 3"
+     },
+     "s7": {
+      "chir": "Dugue",
+      "staff": "MAR 4"
+     },
+     "s8": {
+      "chir": "Bonnet",
+      "staff": "IADE 4"
+     },
+     "s9": {
+      "chir": "Maurice",
+      "staff": "IADE 5"
+     },
+     "s11": {
+      "chir": "Monassier",
+      "staff": "MAR 5"
+     },
+     "s12": {
+      "chir": "Rythmo",
+      "staff": "IADE 6"
+     },
+     "coro1": {
+      "chir": "Cardio",
+      "staff": "MAR 7"
+     },
+     "coro2": {
+      "chir": "Cardio",
+      "staff": "MAR 7"
+     },
+     "coro3": {
+      "chir": "Rythmo",
+      "staff": "IADE 7"
+     },
+     "coroeto": {
+      "chir": "ETO",
+      "staff": "IADE 7"
+     },
+     "endos1": {
+      "chir": "Bougnol",
+      "staff": "IADE 8"
+     },
+     "endos2": {
+      "chir": "Kouaouci",
+      "staff": "MAR 8"
+     }
+    }
+   },
+   "mercredi": {
+    "matin": {
+     "s1": {
+      "chir": "Tourné",
+      "staff": "IADE 1"
+     },
+     "s2": {
+      "chir": "Tourné",
+      "staff": "IADE 1"
+     },
+     "s3": {
+      "chir": "Pelissier",
+      "staff": "IADE 2"
+     },
+     "s4": {
+      "chir": "Pelissier",
+      "staff": "MAR 1"
+     },
+     "s5": {
+      "chir": "Lanfrey",
+      "staff": "MAR 8"
+     },
+     "s10": {
+      "chir": "Peret",
+      "staff": "IADE 3"
+     },
+     "s6": {
+      "chir": "Peret",
+      "staff": "MAR 2"
+     },
+     "s7": {
+      "chir": "Dugue",
+      "staff": "MAR 3"
+     },
+     "s8": {
+      "chir": "Peru",
+      "staff": "IADE 4"
+     },
+     "s9": {
+      "chir": "Martinez Quentin",
+      "staff": "IADE 5"
+     },
+     "s11": {
+      "chir": "Monassier",
+      "staff": "MAR 4"
+     },
+     "s12": {
+      "chir": "Tavi",
+      "staff": "IADE 6"
+     },
+     "coro1": {
+      "chir": "Cardio",
+      "staff": "MAR 5"
+     },
+     "coro2": {
+      "chir": "Cardio",
+      "staff": "MAR 5"
+     },
+     "coro3": {
+      "chir": "Rythmo",
+      "staff": "IADE 7"
+     },
+     "coroeto": {
+      "chir": "Rythmo",
+      "staff": "IADE 7"
+     },
+     "endos1": {
+      "chir": "Ponsoda",
+      "staff": "IADE 8"
+     },
+     "endos2": {
+      "chir": "Kouaouci",
+      "staff": "MAR 7"
+     }
+    },
+    "apresmidi": {
+     "s1": {
+      "chir": "Tourné",
+      "staff": "IADE 1"
+     },
+     "s2": {
+      "chir": "Tourné",
+      "staff": "IADE 1"
+     },
+     "s3": {
+      "chir": "Pelissier",
+      "staff": "IADE 2"
+     },
+     "s4": {
+      "chir": "Pelissier",
+      "staff": "MAR 1"
+     },
+     "s5": {
+      "chir": "Lanfrey",
+      "staff": "MAR 8"
+     },
+     "s10": {
+      "chir": "Peret",
+      "staff": "IADE 3"
+     },
+     "s6": {
+      "chir": "Peret",
+      "staff": "MAR 2"
+     },
+     "s7": {
+      "chir": "Dugue",
+      "staff": "MAR 3"
+     },
+     "s8": {
+      "chir": "Peru",
+      "staff": "IADE 4"
+     },
+     "s9": {
+      "chir": "",
+      "staff": ""
+     },
+     "s11": {
+      "chir": "Monassier",
+      "staff": "MAR 4"
+     },
+     "s12": {
+      "chir": "Monassier",
+      "staff": "IADE 6"
+     },
+     "coro1": {
+      "chir": "Cardio",
+      "staff": "MAR 6"
+     },
+     "coro2": {
+      "chir": "Cardio",
+      "staff": "MAR 6"
+     },
+     "coro3": {
+      "chir": "Rythmo",
+      "staff": "IADE 7"
+     },
+     "coroeto": {
+      "chir": "ETO",
+      "staff": "IADE 7"
+     },
+     "endos1": {
+      "chir": "",
+      "staff": ""
+     },
+     "endos2": {
+      "chir": "",
+      "staff": ""
+     }
+    }
+   },
+   "jeudi": {
+    "matin": {
+     "s1": {
+      "chir": "Baissas",
+      "staff": "IADE 1"
+     },
+     "s2": {
+      "chir": "FIV Menard",
+      "staff": "IADE 1"
+     },
+     "s3": {
+      "chir": "Berges",
+      "staff": "IADE 2"
+     },
+     "s4": {
+      "chir": "Berges",
+      "staff": "MAR 1"
+     },
+     "s5": {
+      "chir": "Lanfrey",
+      "staff": "MAR 2"
+     },
+     "s10": {
+      "chir": "Beaufigeau",
+      "staff": "IADE 3"
+     },
+     "s6": {
+      "chir": "Beaufigeau",
+      "staff": "IADE 3"
+     },
+     "s7": {
+      "chir": "Bardou",
+      "staff": "MAR 3"
+     },
+     "s8": {
+      "chir": "Fermée",
+      "staff": "—"
+     },
+     "s9": {
+      "chir": "Martinez Quentin",
+      "staff": "IADE 4"
+     },
+     "s11": {
+      "chir": "Monassier",
+      "staff": "MAR 4"
+     },
+     "s12": {
+      "chir": "Tavi CH",
+      "staff": "IADE 5"
+     },
+     "coro1": {
+      "chir": "Cardio",
+      "staff": "MAR 5"
+     },
+     "coro2": {
+      "chir": "Cardio",
+      "staff": "MAR 5"
+     },
+     "coro3": {
+      "chir": "Rythmo",
+      "staff": "IADE 6"
+     },
+     "coroeto": {
+      "chir": "Rythmo",
+      "staff": "IADE 6"
+     },
+     "endos1": {
+      "chir": "Billes",
+      "staff": "IADE 7"
+     },
+     "endos2": {
+      "chir": "Diaz",
+      "staff": "MAR 7"
+     }
+    },
+    "apresmidi": {
+     "s1": {
+      "chir": "Baissas",
+      "staff": "IADE 1"
+     },
+     "s2": {
+      "chir": "Baissas",
+      "staff": "IADE 1"
+     },
+     "s3": {
+      "chir": "Berges",
+      "staff": "IADE 2"
+     },
+     "s4": {
+      "chir": "Berges",
+      "staff": "MAR 1"
+     },
+     "s5": {
+      "chir": "Lanfrey",
+      "staff": "MAR 2"
+     },
+     "s10": {
+      "chir": "Beaufigeau",
+      "staff": "IADE 3"
+     },
+     "s6": {
+      "chir": "Beaufigeau",
+      "staff": "IADE 4"
+     },
+     "s7": {
+      "chir": "Bardou",
+      "staff": "MAR 3"
+     },
+     "s8": {
+      "chir": "Fermée",
+      "staff": "—"
+     },
+     "s9": {
+      "chir": "Martinez Quentin",
+      "staff": "IADE 5"
+     },
+     "s11": {
+      "chir": "Monassier",
+      "staff": "MAR 4"
+     },
+     "s12": {
+      "chir": "Tavi CH",
+      "staff": "IADE 6"
+     },
+     "coro1": {
+      "chir": "Cardio",
+      "staff": "MAR 6"
+     },
+     "coro2": {
+      "chir": "Cardio",
+      "staff": "MAR 6"
+     },
+     "coro3": {
+      "chir": "Rythmo",
+      "staff": "IADE 7"
+     },
+     "coroeto": {
+      "chir": "ETO",
+      "staff": "IADE 7"
+     },
+     "endos1": {
+      "chir": "",
+      "staff": ""
+     },
+     "endos2": {
+      "chir": "Kouaouci",
+      "staff": "MAR 7"
+     }
+    }
+   },
+   "vendredi": {
+    "matin": {
+     "s1": {
+      "chir": "Fermée",
+      "staff": "—"
+     },
+     "s2": {
+      "chir": "",
+      "staff": ""
+     },
+     "s3": {
+      "chir": "Nicolau / Rizk",
+      "staff": "IADE 1"
+     },
+     "s4": {
+      "chir": "Nicolau / Rizk",
+      "staff": "MAR 1"
+     },
+     "s5": {
+      "chir": "Fermée (Martinez C absent)",
+      "staff": "—"
+     },
+     "s10": {
+      "chir": "Peret",
+      "staff": "IADE 2"
+     },
+     "s6": {
+      "chir": "FIV / Lanfrey",
+      "staff": "MAR 2"
+     },
+     "s7": {
+      "chir": "Benbrahem",
+      "staff": "MAR 3"
+     },
+     "s8": {
+      "chir": "Bonnet",
+      "staff": "IADE 3"
+     },
+     "s9": {
+      "chir": "Lassave / Martinez Q",
+      "staff": "IADE 4"
+     },
+     "s11": {
+      "chir": "Flagiello",
+      "staff": "MAR 4"
+     },
+     "s12": {
+      "chir": "",
+      "staff": ""
+     },
+     "coro1": {
+      "chir": "Cardio",
+      "staff": "MAR 5"
+     },
+     "coro2": {
+      "chir": "Cardio",
+      "staff": "MAR 5"
+     },
+     "coro3": {
+      "chir": "Rythmo",
+      "staff": "IADE 5"
+     },
+     "coroeto": {
+      "chir": "Rythmo",
+      "staff": "IADE 5"
+     },
+     "endos1": {
+      "chir": "Ponsoda",
+      "staff": "IADE 6"
+     },
+     "endos2": {
+      "chir": "Diaz",
+      "staff": "MAR 7"
+     }
+    },
+    "apresmidi": {
+     "s1": {
+      "chir": "",
+      "staff": ""
+     },
+     "s2": {
+      "chir": "",
+      "staff": ""
+     },
+     "s3": {
+      "chir": "Berges / Pelissier",
+      "staff": "IADE 1"
+     },
+     "s4": {
+      "chir": "Berges / Pelissier",
+      "staff": "MAR 1"
+     },
+     "s5": {
+      "chir": "",
+      "staff": ""
+     },
+     "s10": {
+      "chir": "",
+      "staff": ""
+     },
+     "s6": {
+      "chir": "Lanfrey",
+      "staff": "MAR 2"
+     },
+     "s7": {
+      "chir": "Benbrahem",
+      "staff": "MAR 3"
+     },
+     "s8": {
+      "chir": "Bonnet",
+      "staff": "IADE 3"
+     },
+     "s9": {
+      "chir": "",
+      "staff": ""
+     },
+     "s11": {
+      "chir": "Garde",
+      "staff": "MAR 4"
+     },
+     "s12": {
+      "chir": "",
+      "staff": ""
+     },
+     "coro1": {
+      "chir": "Cardio",
+      "staff": "MAR 6"
+     },
+     "coro2": {
+      "chir": "Garde",
+      "staff": "—"
+     },
+     "coro3": {
+      "chir": "Rythmo",
+      "staff": "IADE 5"
+     },
+     "coroeto": {
+      "chir": "ETO",
+      "staff": "IADE 5"
+     },
+     "endos1": {
+      "chir": "",
+      "staff": ""
+     },
+     "endos2": {
+      "chir": "",
+      "staff": ""
+     }
+    }
+   }
+  },
+  "paire": {
+   "lundi": {
+    "matin": {
+     "s1": {
+      "chir": "Tourné",
+      "staff": "IADE 1"
+     },
+     "s2": {
+      "chir": "FIV Tourné",
+      "staff": "IADE 1"
+     },
+     "s3": {
+      "chir": "Berges",
+      "staff": "IADE 2"
+     },
+     "s4": {
+      "chir": "Berges",
+      "staff": "MAR 2"
+     },
+     "s5": {
+      "chir": "Bassil",
+      "staff": "MAR 1"
+     },
+     "s10": {
+      "chir": "Peret",
+      "staff": "IADE 4"
+     },
+     "s6": {
+      "chir": "Peret",
+      "staff": "MAR 3"
+     },
+     "s7": {
+      "chir": "Bardou",
+      "staff": "MAR 4"
+     },
+     "s8": {
+      "chir": "Peru",
+      "staff": "IADE 5"
+     },
+     "s9": {
+      "chir": "Lassave",
+      "staff": "IADE 6"
+     },
+     "s11": {
+      "chir": "Beaufigeau",
+      "staff": "MAR 5"
+     },
+     "s12": {
+      "chir": "Tavi",
+      "staff": "IADE 7"
+     },
+     "coro1": {
+      "chir": "Cardio",
+      "staff": "MAR 6"
+     },
+     "coro2": {
+      "chir": "Cardio",
+      "staff": "MAR 6"
+     },
+     "coro3": {
+      "chir": "Rythmo",
+      "staff": "IADE 8"
+     },
+     "coroeto": {
+      "chir": "Rythmo",
+      "staff": "IADE 8"
+     },
+     "endos1": {
+      "chir": "Ponsoda",
+      "staff": "IADE 9"
+     },
+     "endos2": {
+      "chir": "Kouaouci",
+      "staff": "MAR 8"
+     }
+    },
+    "apresmidi": {
+     "s1": {
+      "chir": "Tourné",
+      "staff": "IADE 1"
+     },
+     "s2": {
+      "chir": "Bassil",
+      "staff": "MAR 1"
+     },
+     "s3": {
+      "chir": "Berges",
+      "staff": "IADE 2"
+     },
+     "s4": {
+      "chir": "Berges",
+      "staff": "MAR 2"
+     },
+     "s5": {
+      "chir": "Munetone",
+      "staff": "IADE 3"
+     },
+     "s10": {
+      "chir": "Peret",
+      "staff": "IADE 4"
+     },
+     "s6": {
+      "chir": "Peret",
+      "staff": "MAR 3"
+     },
+     "s7": {
+      "chir": "Bardou",
+      "staff": "MAR 4"
+     },
+     "s8": {
+      "chir": "Peru",
+      "staff": "IADE 5"
+     },
+     "s9": {
+      "chir": "Lassave",
+      "staff": "IADE 6"
+     },
+     "s11": {
+      "chir": "Flagiello",
+      "staff": "MAR 5"
+     },
+     "s12": {
+      "chir": "Tavi",
+      "staff": "IADE 7"
+     },
+     "coro1": {
+      "chir": "Cardio",
+      "staff": "MAR 7"
+     },
+     "coro2": {
+      "chir": "Cardio",
+      "staff": "MAR 7"
+     },
+     "coro3": {
+      "chir": "Rythmo",
+      "staff": "IADE 8"
+     },
+     "coroeto": {
+      "chir": "ETO",
+      "staff": "IADE 8"
+     },
+     "endos1": {
+      "chir": "",
+      "staff": ""
+     },
+     "endos2": {
+      "chir": "Ponsoda",
+      "staff": "IADE 9"
+     }
+    }
+   },
+   "mardi": {
+    "matin": {
+     "s1": {
+      "chir": "Bassil (après FIV)",
+      "staff": "IADE 1"
+     },
+     "s2": {
+      "chir": "FIV Lafont",
+      "staff": "MAR 1"
+     },
+     "s3": {
+      "chir": "Nicolau",
+      "staff": "IADE 2"
+     },
+     "s4": {
+      "chir": "Munetone",
+      "staff": "MAR 2"
+     },
+     "s5": {
+      "chir": "Baissas",
+      "staff": "MAR 3"
+     },
+     "s10": {
+      "chir": "Flagiello",
+      "staff": "IADE 3"
+     },
+     "s6": {
+      "chir": "Baissas",
+      "staff": "MAR 3"
+     },
+     "s7": {
+      "chir": "Dugue",
+      "staff": "MAR 4"
+     },
+     "s8": {
+      "chir": "Bonnet",
+      "staff": "IADE 4"
+     },
+     "s9": {
+      "chir": "Maurice",
+      "staff": "IADE 5"
+     },
+     "s11": {
+      "chir": "Beaufigeau",
+      "staff": "MAR 5"
+     },
+     "s12": {
+      "chir": "Mitraclips / Tavi",
+      "staff": "IADE 6"
+     },
+     "coro1": {
+      "chir": "Cardio",
+      "staff": "MAR 6"
+     },
+     "coro2": {
+      "chir": "Cardio",
+      "staff": "MAR 6"
+     },
+     "coro3": {
+      "chir": "Rythmo",
+      "staff": "IADE 7"
+     },
+     "coroeto": {
+      "chir": "Rythmo",
+      "staff": "IADE 7"
+     },
+     "endos1": {
+      "chir": "Ponsoda",
+      "staff": "IADE 8"
+     },
+     "endos2": {
+      "chir": "Diaz",
+      "staff": "MAR 8"
+     }
+    },
+    "apresmidi": {
+     "s1": {
+      "chir": "Bassil",
+      "staff": "IADE 1"
+     },
+     "s2": {
+      "chir": "Bassil",
+      "staff": "MAR 1"
+     },
+     "s3": {
+      "chir": "Nicolau",
+      "staff": "IADE 2"
+     },
+     "s4": {
+      "chir": "Munetone",
+      "staff": "MAR 2"
+     },
+     "s5": {
+      "chir": "Baissas",
+      "staff": "MAR 3"
+     },
+     "s10": {
+      "chir": "Flagiello",
+      "staff": "IADE 3"
+     },
+     "s6": {
+      "chir": "Baissas",
+      "staff": "MAR 3"
+     },
+     "s7": {
+      "chir": "Dugue",
+      "staff": "MAR 4"
+     },
+     "s8": {
+      "chir": "Bonnet",
+      "staff": "IADE 4"
+     },
+     "s9": {
+      "chir": "Maurice",
+      "staff": "IADE 5"
+     },
+     "s11": {
+      "chir": "Monassier",
+      "staff": "MAR 5"
+     },
+     "s12": {
+      "chir": "Rythmo",
+      "staff": "IADE 6"
+     },
+     "coro1": {
+      "chir": "Cardio",
+      "staff": "MAR 7"
+     },
+     "coro2": {
+      "chir": "Cardio",
+      "staff": "MAR 7"
+     },
+     "coro3": {
+      "chir": "Rythmo",
+      "staff": "IADE 7"
+     },
+     "coroeto": {
+      "chir": "ETO",
+      "staff": "IADE 7"
+     },
+     "endos1": {
+      "chir": "Bougnol",
+      "staff": "IADE 8"
+     },
+     "endos2": {
+      "chir": "Kouaouci",
+      "staff": "MAR 8"
+     }
+    }
+   },
+   "mercredi": {
+    "matin": {
+     "s1": {
+      "chir": "Tourné",
+      "staff": "IADE 1"
+     },
+     "s2": {
+      "chir": "FIV Petit",
+      "staff": "IADE 1"
+     },
+     "s3": {
+      "chir": "Pelissier",
+      "staff": "IADE 2"
+     },
+     "s4": {
+      "chir": "Pelissier",
+      "staff": "MAR 1"
+     },
+     "s5": {
+      "chir": "Lanfrey",
+      "staff": "MAR 8"
+     },
+     "s10": {
+      "chir": "Peret",
+      "staff": "IADE 3"
+     },
+     "s6": {
+      "chir": "Peret",
+      "staff": "MAR 2"
+     },
+     "s7": {
+      "chir": "Dugue",
+      "staff": "MAR 3"
+     },
+     "s8": {
+      "chir": "Peru",
+      "staff": "IADE 4"
+     },
+     "s9": {
+      "chir": "Martinez Quentin",
+      "staff": "IADE 5"
+     },
+     "s11": {
+      "chir": "Monassier",
+      "staff": "MAR 4"
+     },
+     "s12": {
+      "chir": "Tavi",
+      "staff": "IADE 6"
+     },
+     "coro1": {
+      "chir": "Cardio",
+      "staff": "MAR 5"
+     },
+     "coro2": {
+      "chir": "Cardio",
+      "staff": "MAR 5"
+     },
+     "coro3": {
+      "chir": "Rythmo",
+      "staff": "IADE 7"
+     },
+     "coroeto": {
+      "chir": "Rythmo",
+      "staff": "IADE 7"
+     },
+     "endos1": {
+      "chir": "Ponsoda",
+      "staff": "IADE 8"
+     },
+     "endos2": {
+      "chir": "Kouaouci",
+      "staff": "MAR 7"
+     }
+    },
+    "apresmidi": {
+     "s1": {
+      "chir": "Tourné",
+      "staff": "IADE 1"
+     },
+     "s2": {
+      "chir": "Tourné",
+      "staff": "IADE 1"
+     },
+     "s3": {
+      "chir": "Pelissier",
+      "staff": "IADE 2"
+     },
+     "s4": {
+      "chir": "Pelissier",
+      "staff": "MAR 1"
+     },
+     "s5": {
+      "chir": "Lanfrey",
+      "staff": "MAR 8"
+     },
+     "s10": {
+      "chir": "Peret",
+      "staff": "IADE 3"
+     },
+     "s6": {
+      "chir": "Peret",
+      "staff": "MAR 2"
+     },
+     "s7": {
+      "chir": "Dugue",
+      "staff": "MAR 3"
+     },
+     "s8": {
+      "chir": "Peru",
+      "staff": "IADE 4"
+     },
+     "s9": {
+      "chir": "",
+      "staff": ""
+     },
+     "s11": {
+      "chir": "Monassier",
+      "staff": "MAR 4"
+     },
+     "s12": {
+      "chir": "Monassier",
+      "staff": "IADE 6"
+     },
+     "coro1": {
+      "chir": "Cardio",
+      "staff": "MAR 6"
+     },
+     "coro2": {
+      "chir": "Cardio",
+      "staff": "MAR 6"
+     },
+     "coro3": {
+      "chir": "Rythmo",
+      "staff": "IADE 7"
+     },
+     "coroeto": {
+      "chir": "ETO",
+      "staff": "IADE 7"
+     },
+     "endos1": {
+      "chir": "",
+      "staff": ""
+     },
+     "endos2": {
+      "chir": "",
+      "staff": ""
+     }
+    }
+   },
+   "jeudi": {
+    "matin": {
+     "s1": {
+      "chir": "Baissas",
+      "staff": "IADE 1"
+     },
+     "s2": {
+      "chir": "FIV Menard",
+      "staff": "IADE 1"
+     },
+     "s3": {
+      "chir": "Nicolau",
+      "staff": "IADE 2"
+     },
+     "s4": {
+      "chir": "Nicolau",
+      "staff": "MAR 1"
+     },
+     "s5": {
+      "chir": "Lanfrey",
+      "staff": "MAR 2"
+     },
+     "s10": {
+      "chir": "Beaufigeau",
+      "staff": "IADE 3"
+     },
+     "s6": {
+      "chir": "Flagiello",
+      "staff": "IADE 4"
+     },
+     "s7": {
+      "chir": "Bardou",
+      "staff": "MAR 3"
+     },
+     "s8": {
+      "chir": "Fermée",
+      "staff": "—"
+     },
+     "s9": {
+      "chir": "Martinez Quentin",
+      "staff": "IADE 5"
+     },
+     "s11": {
+      "chir": "Monassier",
+      "staff": "MAR 4"
+     },
+     "s12": {
+      "chir": "Tavi CH",
+      "staff": "IADE 6"
+     },
+     "coro1": {
+      "chir": "Cardio",
+      "staff": "MAR 5"
+     },
+     "coro2": {
+      "chir": "Cardio",
+      "staff": "MAR 5"
+     },
+     "coro3": {
+      "chir": "Rythmo",
+      "staff": "IADE 7"
+     },
+     "coroeto": {
+      "chir": "Rythmo",
+      "staff": "IADE 7"
+     },
+     "endos1": {
+      "chir": "Billes",
+      "staff": "IADE 8"
+     },
+     "endos2": {
+      "chir": "Berges",
+      "staff": "MAR 7"
+     }
+    },
+    "apresmidi": {
+     "s1": {
+      "chir": "Baissas",
+      "staff": "IADE 1"
+     },
+     "s2": {
+      "chir": "Baissas",
+      "staff": "IADE 1"
+     },
+     "s3": {
+      "chir": "Nicolau",
+      "staff": "IADE 2"
+     },
+     "s4": {
+      "chir": "Nicolau",
+      "staff": "MAR 1"
+     },
+     "s5": {
+      "chir": "Lanfrey",
+      "staff": "MAR 2"
+     },
+     "s10": {
+      "chir": "Beaufigeau",
+      "staff": "IADE 3"
+     },
+     "s6": {
+      "chir": "Flagiello",
+      "staff": "IADE 4"
+     },
+     "s7": {
+      "chir": "Bardou",
+      "staff": "MAR 3"
+     },
+     "s8": {
+      "chir": "Fermée",
+      "staff": "—"
+     },
+     "s9": {
+      "chir": "Martinez Quentin",
+      "staff": "IADE 5"
+     },
+     "s11": {
+      "chir": "Monassier",
+      "staff": "MAR 4"
+     },
+     "s12": {
+      "chir": "Tavi CH",
+      "staff": "IADE 6"
+     },
+     "coro1": {
+      "chir": "Cardio",
+      "staff": "MAR 6"
+     },
+     "coro2": {
+      "chir": "Cardio",
+      "staff": "MAR 6"
+     },
+     "coro3": {
+      "chir": "Rythmo",
+      "staff": "IADE 7"
+     },
+     "coroeto": {
+      "chir": "ETO",
+      "staff": "IADE 7"
+     },
+     "endos1": {
+      "chir": "",
+      "staff": ""
+     },
+     "endos2": {
+      "chir": "Kouaouci",
+      "staff": "MAR 7"
+     }
+    }
+   },
+   "vendredi": {
+    "matin": {
+     "s1": {
+      "chir": "Fermée",
+      "staff": "—"
+     },
+     "s2": {
+      "chir": "",
+      "staff": ""
+     },
+     "s3": {
+      "chir": "Berges / Pelissier",
+      "staff": "IADE 7"
+     },
+     "s4": {
+      "chir": "Berges / Pelissier",
+      "staff": "MAR 1"
+     },
+     "s5": {
+      "chir": "FIV Martinez",
+      "staff": "IADE 1"
+     },
+     "s10": {
+      "chir": "Peret",
+      "staff": "IADE 2"
+     },
+     "s6": {
+      "chir": "Lanfrey",
+      "staff": "MAR 2"
+     },
+     "s7": {
+      "chir": "Benbrahem",
+      "staff": "MAR 3"
+     },
+     "s8": {
+      "chir": "Bonnet",
+      "staff": "IADE 3"
+     },
+     "s9": {
+      "chir": "Lassave / Martinez Q",
+      "staff": "IADE 4"
+     },
+     "s11": {
+      "chir": "Flagiello",
+      "staff": "MAR 4"
+     },
+     "s12": {
+      "chir": "",
+      "staff": ""
+     },
+     "coro1": {
+      "chir": "Cardio",
+      "staff": "MAR 5"
+     },
+     "coro2": {
+      "chir": "Cardio",
+      "staff": "MAR 5"
+     },
+     "coro3": {
+      "chir": "Rythmo",
+      "staff": "IADE 5"
+     },
+     "coroeto": {
+      "chir": "Rythmo",
+      "staff": "IADE 5"
+     },
+     "endos1": {
+      "chir": "Ponsoda",
+      "staff": "IADE 6"
+     },
+     "endos2": {
+      "chir": "Diaz",
+      "staff": "MAR 7"
+     }
+    },
+    "apresmidi": {
+     "s1": {
+      "chir": "",
+      "staff": ""
+     },
+     "s2": {
+      "chir": "",
+      "staff": ""
+     },
+     "s3": {
+      "chir": "Berges / Pelissier",
+      "staff": "IADE 7"
+     },
+     "s4": {
+      "chir": "Berges / Pelissier",
+      "staff": "MAR 1"
+     },
+     "s5": {
+      "chir": "",
+      "staff": ""
+     },
+     "s10": {
+      "chir": "",
+      "staff": ""
+     },
+     "s6": {
+      "chir": "Lanfrey 18H",
+      "staff": "MAR 2"
+     },
+     "s7": {
+      "chir": "Benbrahem",
+      "staff": "MAR 3"
+     },
+     "s8": {
+      "chir": "Bonnet",
+      "staff": "IADE 3"
+     },
+     "s9": {
+      "chir": "",
+      "staff": ""
+     },
+     "s11": {
+      "chir": "Garde",
+      "staff": "MAR 6"
+     },
+     "s12": {
+      "chir": "",
+      "staff": ""
+     },
+     "coro1": {
+      "chir": "Cardio",
+      "staff": "IADE 5"
+     },
+     "coro2": {
+      "chir": "Garde",
+      "staff": "IADE 5"
+     },
+     "coro3": {
+      "chir": "Rythmo",
+      "staff": "—"
+     },
+     "coroeto": {
+      "chir": "ETO",
+      "staff": "—"
+     },
+     "endos1": {
+      "chir": "",
+      "staff": ""
+     },
+     "endos2": {
+      "chir": "",
+      "staff": ""
+     }
+    }
+   }
+  }
+ },
+ "JOURS": [
+  "lundi",
+  "mardi",
+  "mercredi",
+  "jeudi",
+  "vendredi"
+ ],
+ "JOUR_LABELS": {
+  "lundi": "Lun",
+  "mardi": "Mar",
+  "mercredi": "Mer",
+  "jeudi": "Jeu",
+  "vendredi": "Ven",
+  "samedi": "Sam",
+  "dimanche": "Dim"
+ },
+ "JOURS_7": [
+  "lundi",
+  "mardi",
+  "mercredi",
+  "jeudi",
+  "vendredi",
+  "samedi",
+  "dimanche"
+ ],
+ "JOUR_LABELS_FULL": {
+  "lundi": "Lundi",
+  "mardi": "Mardi",
+  "mercredi": "Mercredi",
+  "jeudi": "Jeudi",
+  "vendredi": "Vendredi",
+  "samedi": "Samedi",
+  "dimanche": "Dimanche"
+ },
+ "HORAIRES": [
+  {
+   "code": "11H45",
+   "desc": "11h45 → 18h00",
+   "dur": "6h15",
+   "note": "équivalent d'un créneau ouvert l'après-midi seulement"
+  },
+  {
+   "code": "14H",
+   "desc": "7h45 → 14h00",
+   "dur": "6h15",
+   "note": "créneau ouvert le matin seulement"
+  },
+  {
+   "code": "16H",
+   "desc": "7h45 → 16h00",
+   "dur": "8h15",
+   "note": "créneau ouvert le matin seulement"
+  },
+  {
+   "code": "18H",
+   "desc": "7h45 → 18h00",
+   "dur": "10h15",
+   "note": "créneau ouvert matin + après-midi"
+  },
+  {
+   "code": "20H",
+   "desc": "7h45 → 19h45",
+   "dur": "12h00",
+   "note": "créneau ouvert matin + après-midi"
+  }
+ ],
+ "SPECIALTIES": [
+  {
+   "id": "gyneco",
+   "label": "Gynéco",
+   "color": "#B0245C",
+   "bg": "#FBE3EC"
+  },
+  {
+   "id": "ortho",
+   "label": "Orthopédie",
+   "color": "#1D5FA5",
+   "bg": "#E1EEF7"
+  },
+  {
+   "id": "plastie",
+   "label": "Esthétique",
+   "color": "#7A4E9E",
+   "bg": "#F1E6F5"
+  },
+  {
+   "id": "orl",
+   "label": "ORL",
+   "color": "#A85A1D",
+   "bg": "#F7E9DC"
+  },
+  {
+   "id": "ctv",
+   "label": "CTV",
+   "color": "#2F8F6F",
+   "bg": "#DFF2EA"
+  },
+  {
+   "id": "coeur",
+   "label": "Cœur",
+   "color": "#B3202A",
+   "bg": "#FBE1E1"
+  },
+  {
+   "id": "hybride",
+   "label": "Hybride",
+   "color": "#5C6E30",
+   "bg": "#EDF2DF"
+  },
+  {
+   "id": "digestif",
+   "label": "Digestif",
+   "color": "#A07B00",
+   "bg": "#FAF1D6"
+  },
+  {
+   "id": "coro",
+   "label": "Bloc Coro",
+   "color": "#6E5539",
+   "bg": "#F1E7DC"
+  },
+  {
+   "id": "endos",
+   "label": "Bloc Endos",
+   "color": "#2E7A6E",
+   "bg": "#DEEFEC"
+  }
+ ],
+ "PERSON_COLOR_PALETTE": [
+  "#C0392B",
+  "#2471A3",
+  "#7D3C98",
+  "#117864",
+  "#B9770E",
+  "#1F618D",
+  "#A93226",
+  "#229954",
+  "#6C3483",
+  "#B03A2E",
+  "#148F77",
+  "#8E44AD",
+  "#D68910",
+  "#2E86C1",
+  "#CB4335",
+  "#28B463",
+  "#7B241C",
+  "#2980B9",
+  "#9B59B6",
+  "#138D75",
+  "#D35400",
+  "#1ABC9C",
+  "#884EA0",
+  "#E67E22"
+ ],
+ "CHIRURGIENS": [
+  {
+   "name": "Bassil",
+   "specialty": "gyneco"
+  },
+  {
+   "name": "Tourné",
+   "specialty": "gyneco"
+  },
+  {
+   "name": "Baissas",
+   "specialty": "gyneco"
+  },
+  {
+   "name": "Martinez C",
+   "specialty": "gyneco"
+  },
+  {
+   "name": "Berges",
+   "specialty": "ortho"
+  },
+  {
+   "name": "Rizk",
+   "specialty": "ortho"
+  },
+  {
+   "name": "Muneton",
+   "specialty": "ortho"
+  },
+  {
+   "name": "Nicolau",
+   "specialty": "ortho"
+  },
+  {
+   "name": "Pelissier",
+   "specialty": "ortho"
+  },
+  {
+   "name": "Lanfrey",
+   "specialty": "plastie"
+  },
+  {
+   "name": "Condrea",
+   "specialty": "plastie"
+  },
+  {
+   "name": "Maurice",
+   "specialty": "orl"
+  },
+  {
+   "name": "Lassave",
+   "specialty": "orl"
+  },
+  {
+   "name": "Martinez Q",
+   "specialty": "orl"
+  },
+  {
+   "name": "Beaufigeau",
+   "specialty": "ctv"
+  },
+  {
+   "name": "Peret",
+   "specialty": "ctv"
+  },
+  {
+   "name": "Flagiello",
+   "specialty": "ctv"
+  },
+  {
+   "name": "Monassier",
+   "specialty": "coeur"
+  },
+  {
+   "name": "Cabrol",
+   "specialty": "hybride"
+  },
+  {
+   "name": "Benkemoun",
+   "specialty": "hybride"
+  },
+  {
+   "name": "Belardi",
+   "specialty": "hybride"
+  },
+  {
+   "name": "Targosz",
+   "specialty": "hybride"
+  },
+  {
+   "name": "Khouiery",
+   "specialty": "hybride"
+  },
+  {
+   "name": "Bardou",
+   "specialty": "digestif"
+  },
+  {
+   "name": "Dugue",
+   "specialty": "digestif"
+  },
+  {
+   "name": "Benbrahem",
+   "specialty": "digestif"
+  },
+  {
+   "name": "Peru",
+   "specialty": "digestif"
+  },
+  {
+   "name": "Bonnet",
+   "specialty": "digestif"
+  },
+  {
+   "name": "Diaz",
+   "specialty": "endos"
+  },
+  {
+   "name": "Kouaouci",
+   "specialty": "endos"
+  },
+  {
+   "name": "Ponsoda",
+   "specialty": "endos"
+  },
+  {
+   "name": "Billes",
+   "specialty": "endos"
+  },
+  {
+   "name": "Bougnol",
+   "specialty": "endos"
+  },
+  {
+   "name": "Chirurgien Remplaçant",
+   "specialty": null
+  }
+ ],
+ "CLOSED_LABEL": "Salle fermée",
+ "ORTHO_ROOM_IDS": [
+  "s3",
+  "s4",
+  "s5"
+ ],
+ "DIGESTIF_ROOM_IDS": [
+  "s7",
+  "s8"
+ ],
+ "IADE_TEAM": [
+  {
+   "name": "Nadia",
+   "pct": 87.9,
+   "contrat": 30.75,
+   "repos": [
+    "lundi",
+    "mardi"
+   ],
+   "rule": "3 jours en 18H, du mercredi au vendredi.",
+   "mode": "lecteur_iade",
+   "identifiant": "nadia",
+   "dateEntree": "2014-01-01"
+  },
+  {
+   "name": "Cindy",
+   "pct": 87.9,
+   "contrat": 30.75,
+   "repos": [
+    "jeudi",
+    "vendredi"
+   ],
+   "rule": "3 jours en 18H, du lundi au mercredi.",
+   "mode": "lecteur_iade",
+   "identifiant": "cindy",
+   "dateEntree": "2025-01-01"
+  },
+  {
+   "name": "Jean Yves",
+   "pct": 87.9,
+   "contrat": 30.75,
+   "repos": [
+    "jeudi",
+    "vendredi"
+   ],
+   "rule": "3 jours en 18H, du lundi au mercredi.",
+   "mode": "lecteur_iade",
+   "identifiant": "jean.yves",
+   "dateEntree": "2024-01-01"
+  },
+  {
+   "name": "Philippe",
+   "pct": 94.3,
+   "contrat": 33,
+   "repos": [
+    "mercredi"
+   ],
+   "rule": "Travaille toujours lundi, mardi, jeudi, vendredi. Fait deux 18H et deux 14H (ou 11H45), répartis indifféremment dans la semaine selon les besoins.",
+   "mode": "lecteur_iade",
+   "identifiant": "philippe",
+   "dateEntree": "2005-01-01"
+  },
+  {
+   "name": "Christine",
+   "pct": 51.4,
+   "contrat": 18,
+   "repos": [],
+   "flexRepos": true,
+   "rule": "Mi-temps thérapeutique. Travaille 3 jours par semaine en 14H, sans jour de repos fixe : en priorité sur les créneaux d'orthopédie non pourvus, sinon en renfort au bloc les jours les plus chargés.",
+   "mode": "lecteur_iade",
+   "identifiant": "christine",
+   "dateEntree": "2025-12-01"
+  },
+  {
+   "name": "Alex",
+   "pct": 100,
+   "contrat": 35,
+   "repos": [
+    "jeudi",
+    "vendredi"
+   ],
+   "rule": "3 jours en 20H, sauf les jeudis des semaines impaires en 18H. Travaille toujours du lundi au mercredi.",
+   "mode": "editeur_iade2",
+   "identifiant": "alex",
+   "dateEntree": "2024-01-01"
+  },
+  {
+   "name": "Raphaël",
+   "pct": 100,
+   "contrat": 35,
+   "repos": [
+    "lundi",
+    "mardi"
+   ],
+   "rule": "3 jours en 20H, sauf les jeudis des semaines paires en 18H.",
+   "mode": "lecteur_iade",
+   "identifiant": "raphaël",
+   "dateEntree": "2026-01-01"
+  },
+  {
+   "name": "Carol",
+   "pct": 100,
+   "contrat": 35,
+   "repos": [
+    "mercredi"
+   ],
+   "rule": "Travaille toujours lundi, mardi, jeudi, vendredi. Deux 18H, un 16H, un 14H ou 11H45.",
+   "mode": "lecteur_iade",
+   "identifiant": "carol",
+   "dateEntree": "2016-01-01"
+  },
+  {
+   "name": "Nouvelle IADE",
+   "pct": 100,
+   "contrat": 35,
+   "repos": [
+    "mercredi"
+   ],
+   "rule": "Reprend le roulement de Carol à partir du 04/01/2027 (embauche en cours, nom à remplacer). Travaille toujours lundi, mardi, jeudi, vendredi. Deux 18H, un 16H, un 14H ou 11H45.",
+   "mode": "lecteur_iade",
+   "identifiant": "nouvelle.iade",
+   "dateEntree": ""
+  },
+  {
+   "name": "Sébastien",
+   "pct": 100,
+   "contrat": 35,
+   "repos": [
+    "mercredi"
+   ],
+   "rule": "Travaille toujours lundi, mardi, jeudi, vendredi. Deux 18H, un 16H, un 14H ou 11H45.",
+   "mode": "lecteur_iade",
+   "identifiant": "sébastien",
+   "dateEntree": ""
+  },
+  {
+   "name": "Natacha",
+   "pct": 100,
+   "contrat": 35,
+   "repos": [
+    "jeudi"
+   ],
+   "rule": "Travaille toujours lundi, mardi, mercredi, vendredi. Deux 18H, un 16H, un 14H ou 11H45.",
+   "mode": "lecteur_iade",
+   "identifiant": "natacha",
+   "dateEntree": "2024-01-01"
+  },
+  {
+   "name": "Sylvain",
+   "pct": 100,
+   "contrat": 35,
+   "repos": [
+    "vendredi"
+   ],
+   "rule": "Travaille toujours lundi, mardi, mercredi, jeudi. Deux 18H, un 16H, un 14H ou 11H45.",
+   "mode": "editeur_iade1",
+   "identifiant": "sylvain",
+   "dateEntree": "2021-11-01"
+  },
+  {
+   "name": "Thibault",
+   "pct": 100,
+   "contrat": 35,
+   "repos": [
+    "mercredi"
+   ],
+   "rule": "Travaille toujours lundi, mardi, jeudi, vendredi. Deux 18H, un 16H, un 14H ou 11H45.",
+   "mode": "lecteur_iade",
+   "identifiant": "thibault",
+   "dateEntree": "2026-09-01"
+  }
+ ],
+ "IADE_SEMAINE_IMPAIRE": {
+  "Nadia": {
+   "lundi": "repos",
+   "mardi": "repos",
+   "mercredi": "18H",
+   "jeudi": "18H",
+   "vendredi": "18H"
+  },
+  "Cindy": {
+   "lundi": "18H",
+   "mardi": "18H",
+   "mercredi": "18H",
+   "jeudi": "repos",
+   "vendredi": "repos"
+  },
+  "Jean Yves": {
+   "lundi": "18H",
+   "mardi": "18H",
+   "mercredi": "18H",
+   "jeudi": "repos",
+   "vendredi": "repos"
+  },
+  "Philippe": {
+   "lundi": "18H",
+   "mardi": "14H",
+   "mercredi": "repos",
+   "jeudi": "18H",
+   "vendredi": "14H"
+  },
+  "Christine": {
+   "lundi": "variable",
+   "mardi": "variable",
+   "mercredi": "variable",
+   "jeudi": "variable",
+   "vendredi": "variable"
+  },
+  "Alex": {
+   "lundi": "20H",
+   "mardi": "20H",
+   "mercredi": "18H",
+   "jeudi": "repos",
+   "vendredi": "repos"
+  },
+  "Raphaël": {
+   "lundi": "repos",
+   "mardi": "repos",
+   "mercredi": "20H",
+   "jeudi": "20H",
+   "vendredi": "20H"
+  },
+  "Carol": {
+   "lundi": "18H",
+   "mardi": "16H",
+   "mercredi": "repos",
+   "jeudi": "14H",
+   "vendredi": "18H"
+  },
+  "Nouvelle IADE": {
+   "lundi": "18H",
+   "mardi": "16H",
+   "mercredi": "repos",
+   "jeudi": "14H",
+   "vendredi": "18H"
+  },
+  "Sébastien": {
+   "lundi": "18H",
+   "mardi": "16H",
+   "mercredi": "repos",
+   "jeudi": "18H",
+   "vendredi": "14H"
+  },
+  "Natacha": {
+   "lundi": "18H",
+   "mardi": "18H",
+   "mercredi": "16H",
+   "jeudi": "repos",
+   "vendredi": "14H"
+  },
+  "Sylvain": {
+   "lundi": "16H",
+   "mardi": "18H",
+   "mercredi": "18H",
+   "jeudi": "14H",
+   "vendredi": "repos"
+  },
+  "Thibault": {
+   "lundi": "18H",
+   "mardi": "18H",
+   "mercredi": "repos",
+   "jeudi": "16H",
+   "vendredi": "14H"
+  }
+ },
+ "IADE_SEMAINE_PAIRE": {
+  "Nadia": {
+   "lundi": "repos",
+   "mardi": "repos",
+   "mercredi": "18H",
+   "jeudi": "18H",
+   "vendredi": "18H"
+  },
+  "Cindy": {
+   "lundi": "18H",
+   "mardi": "18H",
+   "mercredi": "18H",
+   "jeudi": "repos",
+   "vendredi": "repos"
+  },
+  "Jean Yves": {
+   "lundi": "18H",
+   "mardi": "18H",
+   "mercredi": "18H",
+   "jeudi": "repos",
+   "vendredi": "repos"
+  },
+  "Philippe": {
+   "lundi": "18H",
+   "mardi": "14H",
+   "mercredi": "repos",
+   "jeudi": "18H",
+   "vendredi": "14H"
+  },
+  "Christine": {
+   "lundi": "variable",
+   "mardi": "variable",
+   "mercredi": "variable",
+   "jeudi": "variable",
+   "vendredi": "variable"
+  },
+  "Alex": {
+   "lundi": "20H",
+   "mardi": "20H",
+   "mercredi": "20H",
+   "jeudi": "repos",
+   "vendredi": "repos"
+  },
+  "Raphaël": {
+   "lundi": "repos",
+   "mardi": "repos",
+   "mercredi": "18H",
+   "jeudi": "20H",
+   "vendredi": "20H"
+  },
+  "Carol": {
+   "lundi": "18H",
+   "mardi": "16H",
+   "mercredi": "repos",
+   "jeudi": "18H",
+   "vendredi": "14H"
+  },
+  "Nouvelle IADE": {
+   "lundi": "18H",
+   "mardi": "16H",
+   "mercredi": "repos",
+   "jeudi": "18H",
+   "vendredi": "14H"
+  },
+  "Sébastien": {
+   "lundi": "18H",
+   "mardi": "16H",
+   "mercredi": "repos",
+   "jeudi": "14H",
+   "vendredi": "18H"
+  },
+  "Natacha": {
+   "lundi": "18H",
+   "mardi": "18H",
+   "mercredi": "16H",
+   "jeudi": "repos",
+   "vendredi": "14H"
+  },
+  "Sylvain": {
+   "lundi": "16H",
+   "mardi": "18H",
+   "mercredi": "18H",
+   "jeudi": "14H",
+   "vendredi": "repos"
+  },
+  "Thibault": {
+   "lundi": "18H",
+   "mardi": "18H",
+   "mercredi": "repos",
+   "jeudi": "16H",
+   "vendredi": "14H"
+  }
+ },
+ "ROUL_ADJ_START": "2027-01-04",
+ "IADE_ENTREE_EXEMPLE": {
+  "Philippe": "2005-01-01",
+  "Cindy": "2025-01-01",
+  "Nadia": "2014-01-01",
+  "Carol": "2016-01-01",
+  "Sylvain": "2021-11-01",
+  "Alex": "2024-01-01",
+  "Raphaël": "2026-01-01",
+  "Jean Yves": "2024-01-01",
+  "Thibault": "2026-09-01",
+  "Christine": "2025-12-01",
+  "Natacha": "2024-01-01"
+ },
+ "IADE_ENTREE_ANCIENNES": {
+  "Nadia": "2014-10-05",
+  "Cindy": "2020-10-01",
+  "Jean Yves": "2004-03-15",
+  "Philippe": "2016-10-10",
+  "Christine": "2011-10-15",
+  "Alex": "2023-10-01",
+  "Raphaël": "1995-05-01",
+  "Carol": "2018-06-12",
+  "Natacha": "2007-10-20",
+  "Sylvain": "2021-04-01",
+  "Thibault": "2015-02-01"
+ },
+ "IADE_CONTRATS": {
+  "Philippe": 33,
+  "Jean Yves": 30.75,
+  "Cindy": 30.75,
+  "Nadia": 30.75,
+  "Christine": 18
+ },
+ "IADE_CADRES": {
+  "Sylvain": "editeur_iade1",
+  "Alex": "editeur_iade2"
+ },
+ "ANCIENNETE_THRESHOLDS_PRIME": [
+  3,
+  6,
+  9,
+  12,
+  15,
+  18,
+  20
+ ],
+ "ANCIENNETE_THRESHOLDS_CONGE": [
+  10,
+  20,
+  30
+ ],
+ "SECTOR_SKILLS": [
+  {
+   "id": "gyneco",
+   "label": "Gynéco",
+   "detail": "Salles 1, 2, 5, 6 (Dr Baissas, Bassil, Tourné)"
+  },
+  {
+   "id": "ortho",
+   "label": "Orthopédie",
+   "detail": "Salles 3, 4, 5 (Dr Muneton)"
+  },
+  {
+   "id": "ctv",
+   "label": "CTV",
+   "detail": "Salles 10, 6, 5"
+  },
+  {
+   "id": "digestif",
+   "label": "Digestif",
+   "detail": "Salles 7, 8"
+  },
+  {
+   "id": "orl",
+   "label": "ORL",
+   "detail": "Salle 9"
+  },
+  {
+   "id": "esthetique",
+   "label": "Esthétique",
+   "detail": "Salle 6 (Dr Lanfrey, Condrea)"
+  },
+  {
+   "id": "coeur",
+   "label": "Cœur",
+   "detail": "Salle 11"
+  },
+  {
+   "id": "hybride",
+   "label": "Hybride",
+   "detail": "Salle 12"
+  },
+  {
+   "id": "coro",
+   "label": "Coro",
+   "detail": "Salle 3 / ETO"
+  },
+  {
+   "id": "endos",
+   "label": "Endos",
+   "detail": "Endoscopie 1 et 2"
+  }
+ ],
+ "SKILLS_MATRIX": {
+  "Alex": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1
+  ],
+  "Carol": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1
+  ],
+  "Christine": [
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "Cindy": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1
+  ],
+  "Jean Yves": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1
+  ],
+  "Nadia": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1
+  ],
+  "Natacha": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1
+  ],
+  "Philippe": [
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1
+  ],
+  "Raphaël": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1
+  ],
+  "Sylvain": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1
+  ],
+  "Sébastien": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1
+  ],
+  "Thibault": [
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1
+  ],
+  "Nouvelle IADE": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1
+  ]
+ },
+ "MAR_SKILLS_MATRIX": {
+  "Bianca": [
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1
+  ],
+  "Cacheux": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "Chaarani": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "Chessa": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "Cuignet": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1
+  ],
+  "Dobrowolska": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1
+  ],
+  "Fratani": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1
+  ],
+  "Guinot": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "Landi": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "Maghrebi": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "Marchesan": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "Meriem": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1
+  ],
+  "Missaoui": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1
+  ],
+  "Montis": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1
+  ],
+  "Muanasaka": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1
+  ],
+  "Perez": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1
+  ],
+  "Radutoiu": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1
+  ],
+  "Soltani": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1
+  ],
+  "Tartaglia": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "Wolter": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1
+  ]
+ },
+ "MODE_LABELS": {
+  "lecteur_iade": "Lecteur IADE",
+  "editeur_iade1": "Éditeur Cadre IADE 1",
+  "editeur_iade2": "Éditeur Cadre IADE 2",
+  "lecteur_mar": "Lecteur MAR",
+  "editeur_mar": "Éditeur MAR référent",
+  "editeur_bloc": "Éditeur Cadre de bloc",
+  "lecteur_bloc": "Lecteur Cadre de bloc"
+ },
+ "IADE_NAMES": [
+  "Nadia",
+  "Cindy",
+  "Jean Yves",
+  "Philippe",
+  "Christine",
+  "Alex",
+  "Raphaël",
+  "Carol",
+  "Nouvelle IADE",
+  "Sébastien",
+  "Natacha",
+  "Sylvain",
+  "Thibault",
+  "IADE Remplaçant"
+ ],
+ "IADE_GENERIC": [
+  "IADE 1",
+  "IADE 2",
+  "IADE 3",
+  "IADE 4",
+  "IADE 5",
+  "IADE 6",
+  "IADE 7",
+  "IADE 8",
+  "IADE 9"
+ ],
+ "MAR_GENERIC": [
+  "MAR 1",
+  "MAR 2",
+  "MAR 3",
+  "MAR 4",
+  "MAR 5",
+  "MAR 6",
+  "MAR 7",
+  "MAR 8"
+ ],
+ "MAR_NAMES_BASE": [
+  "Bianca",
+  "Cacheux",
+  "Chaarani",
+  "Chessa",
+  "Cuignet",
+  "Dobrowolska",
+  "Fratani",
+  "Guinot",
+  "Landi",
+  "Maghrebi",
+  "Marchesan",
+  "Mas",
+  "Meriem",
+  "Missaoui",
+  "Montis",
+  "Muanasaka",
+  "Perez",
+  "Radutoiu",
+  "Soltani",
+  "Tartaglia",
+  "Wolter"
+ ],
+ "MAR_TEAM": [
+  {
+   "name": "Bianca",
+   "mode": "lecteur_mar",
+   "identifiant": "bianca"
+  },
+  {
+   "name": "Cacheux",
+   "mode": "lecteur_mar",
+   "identifiant": "cacheux"
+  },
+  {
+   "name": "Chaarani",
+   "mode": "lecteur_mar",
+   "identifiant": "chaarani"
+  },
+  {
+   "name": "Chessa",
+   "mode": "lecteur_mar",
+   "identifiant": "chessa"
+  },
+  {
+   "name": "Cuignet",
+   "mode": "lecteur_mar",
+   "identifiant": "cuignet"
+  },
+  {
+   "name": "Dobrowolska",
+   "mode": "lecteur_mar",
+   "identifiant": "dobrowolska"
+  },
+  {
+   "name": "Fratani",
+   "mode": "lecteur_mar",
+   "identifiant": "fratani"
+  },
+  {
+   "name": "Guinot",
+   "mode": "lecteur_mar",
+   "identifiant": "guinot"
+  },
+  {
+   "name": "Landi",
+   "mode": "lecteur_mar",
+   "identifiant": "landi"
+  },
+  {
+   "name": "Maghrebi",
+   "mode": "lecteur_mar",
+   "identifiant": "maghrebi"
+  },
+  {
+   "name": "Marchesan",
+   "mode": "lecteur_mar",
+   "identifiant": "marchesan"
+  },
+  {
+   "name": "Mas",
+   "mode": "lecteur_mar",
+   "identifiant": "mas"
+  },
+  {
+   "name": "Meriem",
+   "mode": "lecteur_mar",
+   "identifiant": "meriem"
+  },
+  {
+   "name": "Missaoui",
+   "mode": "lecteur_mar",
+   "identifiant": "missaoui"
+  },
+  {
+   "name": "Montis",
+   "mode": "lecteur_mar",
+   "identifiant": "montis"
+  },
+  {
+   "name": "Muanasaka",
+   "mode": "lecteur_mar",
+   "identifiant": "muanasaka"
+  },
+  {
+   "name": "Perez",
+   "mode": "lecteur_mar",
+   "identifiant": "perez"
+  },
+  {
+   "name": "Radutoiu",
+   "mode": "lecteur_mar",
+   "identifiant": "radutoiu"
+  },
+  {
+   "name": "Soltani",
+   "mode": "lecteur_mar",
+   "identifiant": "soltani"
+  },
+  {
+   "name": "Tartaglia",
+   "mode": "lecteur_mar",
+   "identifiant": "tartaglia"
+  },
+  {
+   "name": "Wolter",
+   "mode": "lecteur_mar",
+   "identifiant": "wolter"
+  },
+  {
+   "name": "MAR Remplaçant",
+   "mode": "lecteur_mar",
+   "identifiant": "mar.remplacant"
+  }
+ ],
+ "MAR_NAMES": [
+  "Bianca",
+  "Cacheux",
+  "Chaarani",
+  "Chessa",
+  "Cuignet",
+  "Dobrowolska",
+  "Fratani",
+  "Guinot",
+  "Landi",
+  "Maghrebi",
+  "Marchesan",
+  "Mas",
+  "Meriem",
+  "Missaoui",
+  "Montis",
+  "Muanasaka",
+  "Perez",
+  "Radutoiu",
+  "Soltani",
+  "Tartaglia",
+  "Wolter",
+  "MAR Remplaçant"
+ ],
+ "EQUIPE_BLOC": [
+  {
+   "name": "Cadre de bloc",
+   "mode": "editeur_bloc",
+   "identifiant": "cadre.bloc"
+  }
+ ],
+ "NON_ABSENCE_TYPES": [
+  "Remplacement",
+  "Échange",
+  "Demande de ne pas travailler",
+  "Souhaite ne pas travailler",
+  "Capitalisation heures en plus"
+ ],
+ "IADE_GROUP_LABELS": {
+  "dispo": "Disponibles — horaire prévu, sans salle",
+  "salle": "Déjà en salle sur ce créneau",
+  "sup": "Hors roulement — heures supplémentaires",
+  "absent": "Absents"
+ },
+ "IADE_REQ_TYPES": [
+  "Congé annuel",
+  "Récupération heures supplémentaires",
+  "Récupération jour férié",
+  "Récupération heures en moins (journée)",
+  "Capitalisation heures en plus",
+  "Arrêt maladie",
+  "Congé événement familial",
+  "Formation"
+ ],
+ "MAR_REQ_TYPES": [
+  "Jour off",
+  "Demande de ne pas travailler",
+  "Souhaite ne pas travailler",
+  "Remplacement",
+  "Échange"
+ ],
+ "FAMILIAL_DURATIONS": "Durée la plus favorable entre la convention (CCN 1147, art. 9) et le Code du travail : mariage/PACS du salarié 5 j · mariage d'un enfant 2 j · mariage d'un frère/sœur 1 j · naissance/adoption 3 j · décès du conjoint/partenaire de PACS 5 j · décès d'un enfant 12 j ouvrables (14 si moins de 25 ans, + 8 j de congé de deuil) · décès père/mère 3 j · décès beau-parent, frère, sœur 3 j · décès autre ascendant/descendant en ligne directe 2 j · annonce handicap/maladie chronique/cancer d'un enfant 5 j · déménagement 1 j. À prendre dans les 15 jours entourant l'événement ; +1 j en cas de déplacement (sur justificatif). Parent malade (conjoint, enfant, parent) : jusqu'à 3 mois non payés sur justificatif médical.",
+ "sondes": {
+  "personColor": [
+   [
+    "Nadia",
+    "#B03A2E"
+   ],
+   [
+    "Cindy",
+    "#1F618D"
+   ],
+   [
+    "Jean Yves",
+    "#138D75"
+   ],
+   [
+    "Philippe",
+    "#E67E22"
+   ],
+   [
+    "Christine",
+    "#138D75"
+   ],
+   [
+    "Alex",
+    "#884EA0"
+   ],
+   [
+    "Raphaël",
+    "#8E44AD"
+   ],
+   [
+    "Carol",
+    "#2980B9"
+   ],
+   [
+    "Nouvelle IADE",
+    "#229954"
+   ],
+   [
+    "Sébastien",
+    "#B9770E"
+   ],
+   [
+    "Natacha",
+    "#D68910"
+   ],
+   [
+    "Sylvain",
+    "#CB4335"
+   ],
+   [
+    "Thibault",
+    "#2980B9"
+   ],
+   [
+    "Bianca",
+    "#148F77"
+   ],
+   [
+    "Cacheux",
+    "#2E86C1"
+   ],
+   [
+    "Chaarani",
+    "#229954"
+   ],
+   [
+    "Chessa",
+    "#2980B9"
+   ],
+   [
+    "Cuignet",
+    "#1ABC9C"
+   ],
+   [
+    "Dobrowolska",
+    "#B03A2E"
+   ],
+   [
+    "Fratani",
+    "#2E86C1"
+   ],
+   [
+    "Guinot",
+    "#C0392B"
+   ],
+   [
+    "Landi",
+    "#CB4335"
+   ],
+   [
+    "Maghrebi",
+    "#229954"
+   ],
+   [
+    "Marchesan",
+    "#CB4335"
+   ],
+   [
+    "Mas",
+    "#229954"
+   ],
+   [
+    "Meriem",
+    "#229954"
+   ],
+   [
+    "Missaoui",
+    "#A93226"
+   ],
+   [
+    "Montis",
+    "#148F77"
+   ],
+   [
+    "Muanasaka",
+    "#7B241C"
+   ],
+   [
+    "Perez",
+    "#7D3C98"
+   ],
+   [
+    "Radutoiu",
+    "#E67E22"
+   ],
+   [
+    "Soltani",
+    "#6C3483"
+   ],
+   [
+    "Tartaglia",
+    "#E67E22"
+   ],
+   [
+    "Wolter",
+    "#2E86C1"
+   ],
+   [
+    "MAR Remplaçant",
+    "#2E86C1"
+   ],
+   [
+    "",
+    "#5C6E6C"
+   ],
+   [
+    "X",
+    "#7B241C"
+   ],
+   [
+    "Chirurgien Remplaçant",
+    "#1ABC9C"
+   ]
+  ],
+  "knownPersonName": [
+   [
+    "IADE 1",
+    null
+   ],
+   [
+    "IADE 2",
+    null
+   ],
+   [
+    "MAR 2",
+    null
+   ],
+   [
+    "MAR 1",
+    null
+   ],
+   [
+    "IADE 4",
+    null
+   ],
+   [
+    "MAR 3",
+    null
+   ],
+   [
+    "MAR 4",
+    null
+   ],
+   [
+    "IADE 5",
+    null
+   ],
+   [
+    "IADE 6",
+    null
+   ],
+   [
+    "MAR 5",
+    null
+   ],
+   [
+    "IADE 7",
+    null
+   ],
+   [
+    "MAR 6",
+    null
+   ],
+   [
+    "IADE 8",
+    null
+   ],
+   [
+    "IADE 9",
+    null
+   ],
+   [
+    "MAR 8",
+    null
+   ],
+   [
+    "IADE 3",
+    null
+   ],
+   [
+    "MAR 7",
+    null
+   ],
+   [
+    "",
+    null
+   ],
+   [
+    "—",
+    null
+   ],
+   [
+    "Dr Wolter",
+    "Wolter"
+   ],
+   [
+    "alexandre",
+    "Alex"
+   ],
+   [
+    "NADIA 18H",
+    "Nadia"
+   ],
+   [
+    "",
+    null
+   ],
+   [
+    "MAR Remplaçant",
+    "MAR Remplaçant"
+   ]
+  ],
+  "findChirBySubstring": [
+   [
+    "Tourné",
+    "Tourné"
+   ],
+   [
+    "FIV Tourné",
+    "Tourné"
+   ],
+   [
+    "Berges",
+    "Berges"
+   ],
+   [
+    "Bassil",
+    "Bassil"
+   ],
+   [
+    "Peret",
+    "Peret"
+   ],
+   [
+    "Bardou",
+    "Bardou"
+   ],
+   [
+    "Peru",
+    "Peru"
+   ],
+   [
+    "Lassave",
+    "Lassave"
+   ],
+   [
+    "Beaufigeau",
+    "Beaufigeau"
+   ],
+   [
+    "Tavi",
+    null
+   ],
+   [
+    "Cardio",
+    null
+   ],
+   [
+    "Rythmo",
+    null
+   ],
+   [
+    "Ponsoda",
+    "Ponsoda"
+   ],
+   [
+    "Kouaouci",
+    "Kouaouci"
+   ],
+   [
+    "Munetone",
+    "Muneton"
+   ],
+   [
+    "Flagiello",
+    "Flagiello"
+   ],
+   [
+    "ETO",
+    null
+   ],
+   [
+    "",
+    null
+   ],
+   [
+    "Bassil (après FIV)",
+    "Bassil"
+   ],
+   [
+    "FIV Lafont",
+    null
+   ],
+   [
+    "Nicolau",
+    "Nicolau"
+   ],
+   [
+    "Baissas",
+    "Baissas"
+   ],
+   [
+    "Dugue",
+    "Dugue"
+   ],
+   [
+    "Bonnet",
+    "Bonnet"
+   ],
+   [
+    "Maurice",
+    "Maurice"
+   ],
+   [
+    "Mitraclips / Tavi",
+    null
+   ],
+   [
+    "Diaz",
+    "Diaz"
+   ],
+   [
+    "Monassier",
+    "Monassier"
+   ],
+   [
+    "Bougnol",
+    "Bougnol"
+   ],
+   [
+    "Pelissier",
+    "Pelissier"
+   ],
+   [
+    "Lanfrey",
+    "Lanfrey"
+   ],
+   [
+    "Martinez Quentin",
+    "Martinez Q"
+   ],
+   [
+    "FIV Menard",
+    null
+   ],
+   [
+    "Fermée",
+    null
+   ],
+   [
+    "Tavi CH",
+    null
+   ],
+   [
+    "Billes",
+    "Billes"
+   ],
+   [
+    "Nicolau / Rizk",
+    "Rizk"
+   ],
+   [
+    "Fermée (Martinez C absent)",
+    "Martinez C"
+   ],
+   [
+    "FIV / Lanfrey",
+    "Lanfrey"
+   ],
+   [
+    "Benbrahem",
+    "Benbrahem"
+   ],
+   [
+    "Lassave / Martinez Q",
+    "Lassave"
+   ],
+   [
+    "Berges / Pelissier",
+    "Berges"
+   ],
+   [
+    "Garde",
+    null
+   ],
+   [
+    "FIV Petit",
+    null
+   ],
+   [
+    "FIV Martinez",
+    null
+   ],
+   [
+    "Lanfrey 18H",
+    "Lanfrey"
+   ]
+  ],
+  "specialtyOfCell": [
+   [
+    "s1",
+    "Tourné",
+    "gyneco"
+   ],
+   [
+    "s2",
+    "FIV Tourné",
+    "gyneco"
+   ],
+   [
+    "s3",
+    "Berges",
+    "ortho"
+   ],
+   [
+    "s4",
+    "Berges",
+    "ortho"
+   ],
+   [
+    "s5",
+    "Bassil",
+    "gyneco"
+   ],
+   [
+    "s10",
+    "Peret",
+    "ctv"
+   ],
+   [
+    "s6",
+    "Peret",
+    "ctv"
+   ],
+   [
+    "s7",
+    "Bardou",
+    "digestif"
+   ],
+   [
+    "s8",
+    "Peru",
+    "digestif"
+   ],
+   [
+    "s9",
+    "Lassave",
+    "orl"
+   ],
+   [
+    "s11",
+    "Beaufigeau",
+    "coeur"
+   ],
+   [
+    "s12",
+    "Tavi",
+    "hybride"
+   ],
+   [
+    "coro1",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro2",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro3",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "coroeto",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "endos1",
+    "Ponsoda",
+    "endos"
+   ],
+   [
+    "endos2",
+    "Kouaouci",
+    "endos"
+   ],
+   [
+    "s1",
+    "Tourné",
+    "gyneco"
+   ],
+   [
+    "s2",
+    "Bassil",
+    "gyneco"
+   ],
+   [
+    "s3",
+    "Berges",
+    "ortho"
+   ],
+   [
+    "s4",
+    "Berges",
+    "ortho"
+   ],
+   [
+    "s5",
+    "Munetone",
+    "ortho"
+   ],
+   [
+    "s10",
+    "Peret",
+    "ctv"
+   ],
+   [
+    "s6",
+    "Peret",
+    "ctv"
+   ],
+   [
+    "s7",
+    "Bardou",
+    "digestif"
+   ],
+   [
+    "s8",
+    "Peru",
+    "digestif"
+   ],
+   [
+    "s9",
+    "Lassave",
+    "orl"
+   ],
+   [
+    "s11",
+    "Flagiello",
+    "coeur"
+   ],
+   [
+    "s12",
+    "Tavi",
+    "hybride"
+   ],
+   [
+    "coro1",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro2",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro3",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "coroeto",
+    "ETO",
+    "coro"
+   ],
+   [
+    "endos1",
+    "",
+    "endos"
+   ],
+   [
+    "endos2",
+    "Ponsoda",
+    "endos"
+   ],
+   [
+    "s1",
+    "Bassil (après FIV)",
+    "gyneco"
+   ],
+   [
+    "s2",
+    "FIV Lafont",
+    "gyneco"
+   ],
+   [
+    "s3",
+    "Nicolau",
+    "ortho"
+   ],
+   [
+    "s4",
+    "Munetone",
+    "ortho"
+   ],
+   [
+    "s5",
+    "Baissas",
+    "gyneco"
+   ],
+   [
+    "s10",
+    "Flagiello",
+    "ctv"
+   ],
+   [
+    "s6",
+    "Baissas",
+    "gyneco"
+   ],
+   [
+    "s7",
+    "Dugue",
+    "digestif"
+   ],
+   [
+    "s8",
+    "Bonnet",
+    "digestif"
+   ],
+   [
+    "s9",
+    "Maurice",
+    "orl"
+   ],
+   [
+    "s11",
+    "Beaufigeau",
+    "coeur"
+   ],
+   [
+    "s12",
+    "Mitraclips / Tavi",
+    "hybride"
+   ],
+   [
+    "coro1",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro2",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro3",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "coroeto",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "endos1",
+    "Ponsoda",
+    "endos"
+   ],
+   [
+    "endos2",
+    "Diaz",
+    "endos"
+   ],
+   [
+    "s1",
+    "Bassil",
+    "gyneco"
+   ],
+   [
+    "s2",
+    "Bassil",
+    "gyneco"
+   ],
+   [
+    "s3",
+    "Nicolau",
+    "ortho"
+   ],
+   [
+    "s4",
+    "Munetone",
+    "ortho"
+   ],
+   [
+    "s5",
+    "Baissas",
+    "gyneco"
+   ],
+   [
+    "s10",
+    "Flagiello",
+    "ctv"
+   ],
+   [
+    "s6",
+    "Baissas",
+    "gyneco"
+   ],
+   [
+    "s7",
+    "Dugue",
+    "digestif"
+   ],
+   [
+    "s8",
+    "Bonnet",
+    "digestif"
+   ],
+   [
+    "s9",
+    "Maurice",
+    "orl"
+   ],
+   [
+    "s11",
+    "Monassier",
+    "coeur"
+   ],
+   [
+    "s12",
+    "Rythmo",
+    "hybride"
+   ],
+   [
+    "coro1",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro2",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro3",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "coroeto",
+    "ETO",
+    "coro"
+   ],
+   [
+    "endos1",
+    "Bougnol",
+    "endos"
+   ],
+   [
+    "endos2",
+    "Kouaouci",
+    "endos"
+   ],
+   [
+    "s1",
+    "Tourné",
+    "gyneco"
+   ],
+   [
+    "s2",
+    "Tourné",
+    "gyneco"
+   ],
+   [
+    "s3",
+    "Pelissier",
+    "ortho"
+   ],
+   [
+    "s4",
+    "Pelissier",
+    "ortho"
+   ],
+   [
+    "s5",
+    "Lanfrey",
+    "plastie"
+   ],
+   [
+    "s10",
+    "Peret",
+    "ctv"
+   ],
+   [
+    "s6",
+    "Peret",
+    "ctv"
+   ],
+   [
+    "s7",
+    "Dugue",
+    "digestif"
+   ],
+   [
+    "s8",
+    "Peru",
+    "digestif"
+   ],
+   [
+    "s9",
+    "Martinez Quentin",
+    "orl"
+   ],
+   [
+    "s11",
+    "Monassier",
+    "coeur"
+   ],
+   [
+    "s12",
+    "Tavi",
+    "hybride"
+   ],
+   [
+    "coro1",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro2",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro3",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "coroeto",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "endos1",
+    "Ponsoda",
+    "endos"
+   ],
+   [
+    "endos2",
+    "Kouaouci",
+    "endos"
+   ],
+   [
+    "s1",
+    "Tourné",
+    "gyneco"
+   ],
+   [
+    "s2",
+    "Tourné",
+    "gyneco"
+   ],
+   [
+    "s3",
+    "Pelissier",
+    "ortho"
+   ],
+   [
+    "s4",
+    "Pelissier",
+    "ortho"
+   ],
+   [
+    "s5",
+    "Lanfrey",
+    "plastie"
+   ],
+   [
+    "s10",
+    "Peret",
+    "ctv"
+   ],
+   [
+    "s6",
+    "Peret",
+    "ctv"
+   ],
+   [
+    "s7",
+    "Dugue",
+    "digestif"
+   ],
+   [
+    "s8",
+    "Peru",
+    "digestif"
+   ],
+   [
+    "s9",
+    "",
+    null
+   ],
+   [
+    "s11",
+    "Monassier",
+    "coeur"
+   ],
+   [
+    "s12",
+    "Monassier",
+    "hybride"
+   ],
+   [
+    "coro1",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro2",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro3",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "coroeto",
+    "ETO",
+    "coro"
+   ],
+   [
+    "endos1",
+    "",
+    "endos"
+   ],
+   [
+    "endos2",
+    "",
+    "endos"
+   ],
+   [
+    "s1",
+    "Baissas",
+    "gyneco"
+   ],
+   [
+    "s2",
+    "FIV Menard",
+    "gyneco"
+   ],
+   [
+    "s3",
+    "Berges",
+    "ortho"
+   ],
+   [
+    "s4",
+    "Berges",
+    "ortho"
+   ],
+   [
+    "s5",
+    "Lanfrey",
+    "plastie"
+   ],
+   [
+    "s10",
+    "Beaufigeau",
+    "ctv"
+   ],
+   [
+    "s6",
+    "Beaufigeau",
+    "ctv"
+   ],
+   [
+    "s7",
+    "Bardou",
+    "digestif"
+   ],
+   [
+    "s8",
+    "Fermée",
+    null
+   ],
+   [
+    "s9",
+    "Martinez Quentin",
+    "orl"
+   ],
+   [
+    "s11",
+    "Monassier",
+    "coeur"
+   ],
+   [
+    "s12",
+    "Tavi CH",
+    "hybride"
+   ],
+   [
+    "coro1",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro2",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro3",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "coroeto",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "endos1",
+    "Billes",
+    "endos"
+   ],
+   [
+    "endos2",
+    "Diaz",
+    "endos"
+   ],
+   [
+    "s1",
+    "Baissas",
+    "gyneco"
+   ],
+   [
+    "s2",
+    "Baissas",
+    "gyneco"
+   ],
+   [
+    "s3",
+    "Berges",
+    "ortho"
+   ],
+   [
+    "s4",
+    "Berges",
+    "ortho"
+   ],
+   [
+    "s5",
+    "Lanfrey",
+    "plastie"
+   ],
+   [
+    "s10",
+    "Beaufigeau",
+    "ctv"
+   ],
+   [
+    "s6",
+    "Beaufigeau",
+    "ctv"
+   ],
+   [
+    "s7",
+    "Bardou",
+    "digestif"
+   ],
+   [
+    "s8",
+    "Fermée",
+    null
+   ],
+   [
+    "s9",
+    "Martinez Quentin",
+    "orl"
+   ],
+   [
+    "s11",
+    "Monassier",
+    "coeur"
+   ],
+   [
+    "s12",
+    "Tavi CH",
+    "hybride"
+   ],
+   [
+    "coro1",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro2",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro3",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "coroeto",
+    "ETO",
+    "coro"
+   ],
+   [
+    "endos1",
+    "",
+    "endos"
+   ],
+   [
+    "endos2",
+    "Kouaouci",
+    "endos"
+   ],
+   [
+    "s1",
+    "Fermée",
+    null
+   ],
+   [
+    "s2",
+    "",
+    null
+   ],
+   [
+    "s3",
+    "Nicolau / Rizk",
+    "ortho"
+   ],
+   [
+    "s4",
+    "Nicolau / Rizk",
+    "ortho"
+   ],
+   [
+    "s5",
+    "Fermée (Martinez C absent)",
+    "gyneco"
+   ],
+   [
+    "s10",
+    "Peret",
+    "ctv"
+   ],
+   [
+    "s6",
+    "FIV / Lanfrey",
+    "gyneco"
+   ],
+   [
+    "s7",
+    "Benbrahem",
+    "digestif"
+   ],
+   [
+    "s8",
+    "Bonnet",
+    "digestif"
+   ],
+   [
+    "s9",
+    "Lassave / Martinez Q",
+    "orl"
+   ],
+   [
+    "s11",
+    "Flagiello",
+    "coeur"
+   ],
+   [
+    "s12",
+    "",
+    "hybride"
+   ],
+   [
+    "coro1",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro2",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro3",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "coroeto",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "endos1",
+    "Ponsoda",
+    "endos"
+   ],
+   [
+    "endos2",
+    "Diaz",
+    "endos"
+   ],
+   [
+    "s1",
+    "",
+    null
+   ],
+   [
+    "s2",
+    "",
+    null
+   ],
+   [
+    "s3",
+    "Berges / Pelissier",
+    "ortho"
+   ],
+   [
+    "s4",
+    "Berges / Pelissier",
+    "ortho"
+   ],
+   [
+    "s5",
+    "",
+    null
+   ],
+   [
+    "s10",
+    "",
+    null
+   ],
+   [
+    "s6",
+    "Lanfrey",
+    "plastie"
+   ],
+   [
+    "s7",
+    "Benbrahem",
+    "digestif"
+   ],
+   [
+    "s8",
+    "Bonnet",
+    "digestif"
+   ],
+   [
+    "s9",
+    "",
+    null
+   ],
+   [
+    "s11",
+    "Garde",
+    "coeur"
+   ],
+   [
+    "s12",
+    "",
+    "hybride"
+   ],
+   [
+    "coro1",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro2",
+    "Garde",
+    "coro"
+   ],
+   [
+    "coro3",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "coroeto",
+    "ETO",
+    "coro"
+   ],
+   [
+    "endos1",
+    "",
+    "endos"
+   ],
+   [
+    "endos2",
+    "",
+    "endos"
+   ],
+   [
+    "s1",
+    "Tourné",
+    "gyneco"
+   ],
+   [
+    "s2",
+    "FIV Tourné",
+    "gyneco"
+   ],
+   [
+    "s3",
+    "Berges",
+    "ortho"
+   ],
+   [
+    "s4",
+    "Berges",
+    "ortho"
+   ],
+   [
+    "s5",
+    "Bassil",
+    "gyneco"
+   ],
+   [
+    "s10",
+    "Peret",
+    "ctv"
+   ],
+   [
+    "s6",
+    "Peret",
+    "ctv"
+   ],
+   [
+    "s7",
+    "Bardou",
+    "digestif"
+   ],
+   [
+    "s8",
+    "Peru",
+    "digestif"
+   ],
+   [
+    "s9",
+    "Lassave",
+    "orl"
+   ],
+   [
+    "s11",
+    "Beaufigeau",
+    "coeur"
+   ],
+   [
+    "s12",
+    "Tavi",
+    "hybride"
+   ],
+   [
+    "coro1",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro2",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro3",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "coroeto",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "endos1",
+    "Ponsoda",
+    "endos"
+   ],
+   [
+    "endos2",
+    "Kouaouci",
+    "endos"
+   ],
+   [
+    "s1",
+    "Tourné",
+    "gyneco"
+   ],
+   [
+    "s2",
+    "Bassil",
+    "gyneco"
+   ],
+   [
+    "s3",
+    "Berges",
+    "ortho"
+   ],
+   [
+    "s4",
+    "Berges",
+    "ortho"
+   ],
+   [
+    "s5",
+    "Munetone",
+    "ortho"
+   ],
+   [
+    "s10",
+    "Peret",
+    "ctv"
+   ],
+   [
+    "s6",
+    "Peret",
+    "ctv"
+   ],
+   [
+    "s7",
+    "Bardou",
+    "digestif"
+   ],
+   [
+    "s8",
+    "Peru",
+    "digestif"
+   ],
+   [
+    "s9",
+    "Lassave",
+    "orl"
+   ],
+   [
+    "s11",
+    "Flagiello",
+    "coeur"
+   ],
+   [
+    "s12",
+    "Tavi",
+    "hybride"
+   ],
+   [
+    "coro1",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro2",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro3",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "coroeto",
+    "ETO",
+    "coro"
+   ],
+   [
+    "endos1",
+    "",
+    "endos"
+   ],
+   [
+    "endos2",
+    "Ponsoda",
+    "endos"
+   ],
+   [
+    "s1",
+    "Bassil (après FIV)",
+    "gyneco"
+   ],
+   [
+    "s2",
+    "FIV Lafont",
+    "gyneco"
+   ],
+   [
+    "s3",
+    "Nicolau",
+    "ortho"
+   ],
+   [
+    "s4",
+    "Munetone",
+    "ortho"
+   ],
+   [
+    "s5",
+    "Baissas",
+    "gyneco"
+   ],
+   [
+    "s10",
+    "Flagiello",
+    "ctv"
+   ],
+   [
+    "s6",
+    "Baissas",
+    "gyneco"
+   ],
+   [
+    "s7",
+    "Dugue",
+    "digestif"
+   ],
+   [
+    "s8",
+    "Bonnet",
+    "digestif"
+   ],
+   [
+    "s9",
+    "Maurice",
+    "orl"
+   ],
+   [
+    "s11",
+    "Beaufigeau",
+    "coeur"
+   ],
+   [
+    "s12",
+    "Mitraclips / Tavi",
+    "hybride"
+   ],
+   [
+    "coro1",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro2",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro3",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "coroeto",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "endos1",
+    "Ponsoda",
+    "endos"
+   ],
+   [
+    "endos2",
+    "Diaz",
+    "endos"
+   ],
+   [
+    "s1",
+    "Bassil",
+    "gyneco"
+   ],
+   [
+    "s2",
+    "Bassil",
+    "gyneco"
+   ],
+   [
+    "s3",
+    "Nicolau",
+    "ortho"
+   ],
+   [
+    "s4",
+    "Munetone",
+    "ortho"
+   ],
+   [
+    "s5",
+    "Baissas",
+    "gyneco"
+   ],
+   [
+    "s10",
+    "Flagiello",
+    "ctv"
+   ],
+   [
+    "s6",
+    "Baissas",
+    "gyneco"
+   ],
+   [
+    "s7",
+    "Dugue",
+    "digestif"
+   ],
+   [
+    "s8",
+    "Bonnet",
+    "digestif"
+   ],
+   [
+    "s9",
+    "Maurice",
+    "orl"
+   ],
+   [
+    "s11",
+    "Monassier",
+    "coeur"
+   ],
+   [
+    "s12",
+    "Rythmo",
+    "hybride"
+   ],
+   [
+    "coro1",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro2",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro3",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "coroeto",
+    "ETO",
+    "coro"
+   ],
+   [
+    "endos1",
+    "Bougnol",
+    "endos"
+   ],
+   [
+    "endos2",
+    "Kouaouci",
+    "endos"
+   ],
+   [
+    "s1",
+    "Tourné",
+    "gyneco"
+   ],
+   [
+    "s2",
+    "FIV Petit",
+    "gyneco"
+   ],
+   [
+    "s3",
+    "Pelissier",
+    "ortho"
+   ],
+   [
+    "s4",
+    "Pelissier",
+    "ortho"
+   ],
+   [
+    "s5",
+    "Lanfrey",
+    "plastie"
+   ],
+   [
+    "s10",
+    "Peret",
+    "ctv"
+   ],
+   [
+    "s6",
+    "Peret",
+    "ctv"
+   ],
+   [
+    "s7",
+    "Dugue",
+    "digestif"
+   ],
+   [
+    "s8",
+    "Peru",
+    "digestif"
+   ],
+   [
+    "s9",
+    "Martinez Quentin",
+    "orl"
+   ],
+   [
+    "s11",
+    "Monassier",
+    "coeur"
+   ],
+   [
+    "s12",
+    "Tavi",
+    "hybride"
+   ],
+   [
+    "coro1",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro2",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro3",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "coroeto",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "endos1",
+    "Ponsoda",
+    "endos"
+   ],
+   [
+    "endos2",
+    "Kouaouci",
+    "endos"
+   ],
+   [
+    "s1",
+    "Tourné",
+    "gyneco"
+   ],
+   [
+    "s2",
+    "Tourné",
+    "gyneco"
+   ],
+   [
+    "s3",
+    "Pelissier",
+    "ortho"
+   ],
+   [
+    "s4",
+    "Pelissier",
+    "ortho"
+   ],
+   [
+    "s5",
+    "Lanfrey",
+    "plastie"
+   ],
+   [
+    "s10",
+    "Peret",
+    "ctv"
+   ],
+   [
+    "s6",
+    "Peret",
+    "ctv"
+   ],
+   [
+    "s7",
+    "Dugue",
+    "digestif"
+   ],
+   [
+    "s8",
+    "Peru",
+    "digestif"
+   ],
+   [
+    "s9",
+    "",
+    null
+   ],
+   [
+    "s11",
+    "Monassier",
+    "coeur"
+   ],
+   [
+    "s12",
+    "Monassier",
+    "hybride"
+   ],
+   [
+    "coro1",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro2",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro3",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "coroeto",
+    "ETO",
+    "coro"
+   ],
+   [
+    "endos1",
+    "",
+    "endos"
+   ],
+   [
+    "endos2",
+    "",
+    "endos"
+   ],
+   [
+    "s1",
+    "Baissas",
+    "gyneco"
+   ],
+   [
+    "s2",
+    "FIV Menard",
+    "gyneco"
+   ],
+   [
+    "s3",
+    "Nicolau",
+    "ortho"
+   ],
+   [
+    "s4",
+    "Nicolau",
+    "ortho"
+   ],
+   [
+    "s5",
+    "Lanfrey",
+    "plastie"
+   ],
+   [
+    "s10",
+    "Beaufigeau",
+    "ctv"
+   ],
+   [
+    "s6",
+    "Flagiello",
+    "ctv"
+   ],
+   [
+    "s7",
+    "Bardou",
+    "digestif"
+   ],
+   [
+    "s8",
+    "Fermée",
+    null
+   ],
+   [
+    "s9",
+    "Martinez Quentin",
+    "orl"
+   ],
+   [
+    "s11",
+    "Monassier",
+    "coeur"
+   ],
+   [
+    "s12",
+    "Tavi CH",
+    "hybride"
+   ],
+   [
+    "coro1",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro2",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro3",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "coroeto",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "endos1",
+    "Billes",
+    "endos"
+   ],
+   [
+    "endos2",
+    "Berges",
+    "endos"
+   ],
+   [
+    "s1",
+    "Baissas",
+    "gyneco"
+   ],
+   [
+    "s2",
+    "Baissas",
+    "gyneco"
+   ],
+   [
+    "s3",
+    "Nicolau",
+    "ortho"
+   ],
+   [
+    "s4",
+    "Nicolau",
+    "ortho"
+   ],
+   [
+    "s5",
+    "Lanfrey",
+    "plastie"
+   ],
+   [
+    "s10",
+    "Beaufigeau",
+    "ctv"
+   ],
+   [
+    "s6",
+    "Flagiello",
+    "ctv"
+   ],
+   [
+    "s7",
+    "Bardou",
+    "digestif"
+   ],
+   [
+    "s8",
+    "Fermée",
+    null
+   ],
+   [
+    "s9",
+    "Martinez Quentin",
+    "orl"
+   ],
+   [
+    "s11",
+    "Monassier",
+    "coeur"
+   ],
+   [
+    "s12",
+    "Tavi CH",
+    "hybride"
+   ],
+   [
+    "coro1",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro2",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro3",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "coroeto",
+    "ETO",
+    "coro"
+   ],
+   [
+    "endos1",
+    "",
+    "endos"
+   ],
+   [
+    "endos2",
+    "Kouaouci",
+    "endos"
+   ],
+   [
+    "s1",
+    "Fermée",
+    null
+   ],
+   [
+    "s2",
+    "",
+    null
+   ],
+   [
+    "s3",
+    "Berges / Pelissier",
+    "ortho"
+   ],
+   [
+    "s4",
+    "Berges / Pelissier",
+    "ortho"
+   ],
+   [
+    "s5",
+    "FIV Martinez",
+    "gyneco"
+   ],
+   [
+    "s10",
+    "Peret",
+    "ctv"
+   ],
+   [
+    "s6",
+    "Lanfrey",
+    "plastie"
+   ],
+   [
+    "s7",
+    "Benbrahem",
+    "digestif"
+   ],
+   [
+    "s8",
+    "Bonnet",
+    "digestif"
+   ],
+   [
+    "s9",
+    "Lassave / Martinez Q",
+    "orl"
+   ],
+   [
+    "s11",
+    "Flagiello",
+    "coeur"
+   ],
+   [
+    "s12",
+    "",
+    "hybride"
+   ],
+   [
+    "coro1",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro2",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro3",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "coroeto",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "endos1",
+    "Ponsoda",
+    "endos"
+   ],
+   [
+    "endos2",
+    "Diaz",
+    "endos"
+   ],
+   [
+    "s1",
+    "",
+    null
+   ],
+   [
+    "s2",
+    "",
+    null
+   ],
+   [
+    "s3",
+    "Berges / Pelissier",
+    "ortho"
+   ],
+   [
+    "s4",
+    "Berges / Pelissier",
+    "ortho"
+   ],
+   [
+    "s5",
+    "",
+    null
+   ],
+   [
+    "s10",
+    "",
+    null
+   ],
+   [
+    "s6",
+    "Lanfrey 18H",
+    "plastie"
+   ],
+   [
+    "s7",
+    "Benbrahem",
+    "digestif"
+   ],
+   [
+    "s8",
+    "Bonnet",
+    "digestif"
+   ],
+   [
+    "s9",
+    "",
+    null
+   ],
+   [
+    "s11",
+    "Garde",
+    "coeur"
+   ],
+   [
+    "s12",
+    "",
+    "hybride"
+   ],
+   [
+    "coro1",
+    "Cardio",
+    "coro"
+   ],
+   [
+    "coro2",
+    "Garde",
+    "coro"
+   ],
+   [
+    "coro3",
+    "Rythmo",
+    "coro"
+   ],
+   [
+    "coroeto",
+    "ETO",
+    "coro"
+   ],
+   [
+    "endos1",
+    "",
+    "endos"
+   ],
+   [
+    "endos2",
+    "",
+    "endos"
+   ]
+  ],
+  "isClosedLabel": [
+   [
+    "Tourné",
+    false
+   ],
+   [
+    "FIV Tourné",
+    false
+   ],
+   [
+    "Berges",
+    false
+   ],
+   [
+    "Bassil",
+    false
+   ],
+   [
+    "Peret",
+    false
+   ],
+   [
+    "Bardou",
+    false
+   ],
+   [
+    "Peru",
+    false
+   ],
+   [
+    "Lassave",
+    false
+   ],
+   [
+    "Beaufigeau",
+    false
+   ],
+   [
+    "Tavi",
+    false
+   ],
+   [
+    "Cardio",
+    false
+   ],
+   [
+    "Rythmo",
+    false
+   ],
+   [
+    "Ponsoda",
+    false
+   ],
+   [
+    "Kouaouci",
+    false
+   ],
+   [
+    "Munetone",
+    false
+   ],
+   [
+    "Flagiello",
+    false
+   ],
+   [
+    "ETO",
+    false
+   ],
+   [
+    "",
+    false
+   ],
+   [
+    "Bassil (après FIV)",
+    false
+   ],
+   [
+    "FIV Lafont",
+    false
+   ],
+   [
+    "Nicolau",
+    false
+   ],
+   [
+    "Baissas",
+    false
+   ],
+   [
+    "Dugue",
+    false
+   ],
+   [
+    "Bonnet",
+    false
+   ],
+   [
+    "Maurice",
+    false
+   ],
+   [
+    "Mitraclips / Tavi",
+    false
+   ],
+   [
+    "Diaz",
+    false
+   ],
+   [
+    "Monassier",
+    false
+   ],
+   [
+    "Bougnol",
+    false
+   ],
+   [
+    "Pelissier",
+    false
+   ],
+   [
+    "Lanfrey",
+    false
+   ],
+   [
+    "Martinez Quentin",
+    false
+   ],
+   [
+    "FIV Menard",
+    false
+   ],
+   [
+    "Fermée",
+    true
+   ],
+   [
+    "Tavi CH",
+    false
+   ],
+   [
+    "Billes",
+    false
+   ],
+   [
+    "Nicolau / Rizk",
+    false
+   ],
+   [
+    "Fermée (Martinez C absent)",
+    true
+   ],
+   [
+    "FIV / Lanfrey",
+    false
+   ],
+   [
+    "Benbrahem",
+    false
+   ],
+   [
+    "Lassave / Martinez Q",
+    false
+   ],
+   [
+    "Berges / Pelissier",
+    false
+   ],
+   [
+    "Garde",
+    false
+   ],
+   [
+    "FIV Petit",
+    false
+   ],
+   [
+    "FIV Martinez",
+    false
+   ],
+   [
+    "Lanfrey 18H",
+    false
+   ],
+   [
+    "Salle fermée — Bassil (absent)",
+    true
+   ],
+   [
+    "  fermé",
+    true
+   ],
+   [
+    "Salle 3",
+    false
+   ]
+  ],
+  "chirNamesLive": [
+   "Baissas",
+   "Bardou",
+   "Bassil",
+   "Beaufigeau",
+   "Belardi",
+   "Benbrahem",
+   "Benkemoun",
+   "Berges",
+   "Billes",
+   "Bonnet",
+   "Bougnol",
+   "Cabrol",
+   "Chirurgien Remplaçant",
+   "Condrea",
+   "Diaz",
+   "Dugue",
+   "Flagiello",
+   "Khouiery",
+   "Kouaouci",
+   "Lanfrey",
+   "Lassave",
+   "Martinez C",
+   "Martinez Q",
+   "Maurice",
+   "Monassier",
+   "Muneton",
+   "Nicolau",
+   "Pelissier",
+   "Peret",
+   "Peru",
+   "Ponsoda",
+   "Rizk",
+   "Targosz",
+   "Tourné"
+  ],
+  "horaireInfo": [
+   [
+    "14H",
+    {
+     "code": "14H",
+     "desc": "7h45 → 14h00",
+     "dur": "6h15",
+     "note": "créneau ouvert le matin seulement"
+    }
+   ],
+   [
+    "20H",
+    {
+     "code": "20H",
+     "desc": "7h45 → 19h45",
+     "dur": "12h00",
+     "note": "créneau ouvert matin + après-midi"
+    }
+   ],
+   [
+    "17H",
+    null
+   ],
+   [
+    "",
+    null
+   ]
+  ],
+  "durToHours": [
+   [
+    "6h15",
+    6.25
+   ],
+   [
+    "6h15",
+    6.25
+   ],
+   [
+    "8h15",
+    8.25
+   ],
+   [
+    "10h15",
+    10.25
+   ],
+   [
+    "12h00",
+    12
+   ],
+   [
+    "",
+    0
+   ],
+   [
+    "7h",
+    0
+   ],
+   [
+    "0h30",
+    0.5
+   ]
+  ],
+  "fmtHours": [
+   [
+    0,
+    "0h"
+   ],
+   [
+    1,
+    "1h"
+   ],
+   [
+    6.25,
+    "6h15"
+   ],
+   [
+    10.25,
+    "10h15"
+   ],
+   [
+    -1.5,
+    "−1h30"
+   ],
+   [
+    0.99999,
+    "1h"
+   ],
+   [
+    35,
+    "35h"
+   ],
+   [
+    30.75,
+    "30h45"
+   ],
+   [
+    -0.25,
+    "−0h15"
+   ]
+  ],
+  "specialtyById": [
+   [
+    "ortho",
+    {
+     "id": "ortho",
+     "label": "Orthopédie",
+     "color": "#1D5FA5",
+     "bg": "#E1EEF7"
+    }
+   ],
+   [
+    "esthetique",
+    null
+   ]
+  ]
+ }
+}

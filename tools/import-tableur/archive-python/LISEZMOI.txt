@@ -1,0 +1,20 @@
+OUTIL DE CONVERSION DU TABLEUR (21/10/2026)
+1. Exporter le Google Sheets « PLANNING 2026 » en .xlsx (connecteur Google Drive, download_file_content, format xlsx).
+2. REEL_JSON=<app>/data/reel2026.json python3 tests/outil-tableur/convertir.py PLANNING.xlsx 8,9,10,11 nouveau.json
+3. Copier nouveau.json sur data/reel2026.json, rejouer les tests, republier.
+xparse.py lit les onglets mois (cellules, barrés, colonnes d'absence repérées par les en-têtes OFF/CA/REC/ARRET MALADIE) ;
+conv.py / conv2.py rangent les colonnes du tableur par salle (même règles que l'analyse des PDF du 05/10/2026).
+Les jours dont les salles n'ont pas changé gardent leur rangement précédent. Ne jamais afficher les données (noms).
+
+PLANNING 2027 (09/11/2026) — classeur « Planning_2027_Equipe11_vNN.xlsx » (Google Drive, téléchargé tel quel en .xlsx).
+  python3 -I tests/outil-tableur/convertir2027.py Planning_2027_Equipe11_vNN.xlsx data/reel2027.json
+  Indépendant des scripts 2026. Chaque jour : 4 lignes (chirurgiens / anesthésie, matin puis après-midi), colonnes C à T = salles
+  dans l'ordre de l'application ; repos (W), férié posé (X), CP (Z), HS/récup (AB-AD) ; tableau « Congés » lignes 20-34 (arrêts, CP, récup férié).
+  Mettre à jour R27_SRC (js/05-reel2026.js), rejouer les tests, réenregistrer les références, republier data/reel2027.json (+ fichiers modifiés).
+  Les « MAR n » restent affichés tels quels ; un nom de MAR connu (liste MAR du script) est repris dès qu'il est saisi dans le classeur.
+
+VACATIONS MAR 2027 (07/12/2026) — Google Sheets « Planning MAR 2027 » (onglets « Janvier 2027 »…, export .xlsx).
+  python3 -I tests/outil-tableur/convertirMar2027.py "Planning MAR 2027.xlsx" data/mar2027.json "Planning MAR 2027 (JJ/MM/AAAA)"
+  astreinte -> Astreinte op, astreinte II -> Astreinte 2, coro-cs -> Coro / CS, cs-coro -> CS / Coro, endo-cs -> CS après-midi,
+  cs-J -> CS journée, OFF -> OFF. Noms entre parenthèses retirés, fautes de frappe rapprochées de la liste MAR.
+  L'application ne remplit que les cases vides ; changer le 3e argument (source) pour reprendre une nouvelle version.

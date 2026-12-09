@@ -26,18 +26,21 @@ flowchart LR
    Le web et l'API l'importent ; on ne duplique jamais une règle.
 2. **Le serveur fait foi** : droits, mots de passe (argon2) et données sont contrôlés côté API, jamais seulement dans le navigateur.
 3. **Validation aux frontières** : toute donnée entrante est validée (Zod) avant d'atteindre le métier.
-4. **Migration progressive** : chaque module de l'ancienne appli est porté avec des tests qui figent son comportement
-   (tests de caractérisation à partir de `tests/reference.json` de l'artifact).
+4. **Migration progressive** : chaque module de l'ancienne appli est porté avec des tests qui figent son comportement.
+   `tests/reference.json` de l'artifact ne contient que des empreintes d'écrans : pour le métier, on exécute l'ancien
+   fichier dans Node et on fige ses sorties (`tools/caracterisation/`, fixtures dans `__fixtures__/`).
+5. **Pas de données personnelles dans le dépôt** : téléphones, courriels et adresses iront en base (étape 4).
 
 ## Correspondance avec l'ancienne appli
 
-| Ancien fichier            | Nouveau module                   | Statut                         |
-| ------------------------- | -------------------------------- | ------------------------------ |
-| js/02-calendrier.js       | packages/domain/src/calendrier   | ✅ porté (hors affichage HTML) |
-| js/01-donnees.js          | packages/domain/src/referentiels | étape 2                        |
-| js/03 → 05                | domain/salles, repartition, reel | étape 3                        |
-| js/12-comptes.js          | apps/api (auth, rôles)           | étape 4                        |
-| js/09, 10                 | apps/web (écrans)                | étape 5                        |
-| js/06, 07, 08, 11, 13, 14 | domain + web                     | étape 6                        |
+| Ancien fichier            | Nouveau module                   | Statut                          |
+| ------------------------- | -------------------------------- | ------------------------------- |
+| js/02-calendrier.js       | packages/domain/src/calendrier   | ✅ porté (hors affichage HTML)  |
+| js/01-donnees.js          | packages/domain/src/referentiels | ✅ porté (sans les coordonnées) |
+| tests/outil-tableur/*.py  | tools/import-tableur             | ✅ 2027 porté, 2026 archivé     |
+| js/03 → 05                | domain/salles, repartition, reel | étape 3                         |
+| js/12-comptes.js          | apps/api (auth, rôles)           | étape 4                         |
+| js/09, 10                 | apps/web (écrans)                | étape 5                         |
+| js/06, 07, 08, 11, 13, 14 | domain + web                     | étape 6                         |
 
 Les décisions structurantes sont dans [adr/](adr/).
