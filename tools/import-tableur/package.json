@@ -1,0 +1,20 @@
+{
+  "name": "@planning/import-tableur",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "planning2027": "tsx src/cli.ts planning2027",
+    "mar2027": "tsx src/cli.ts mar2027",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@planning/domain": "workspace:*",
+    "exceljs": "^4.4.0",
+    "tsx": "^4.19.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2"
+  }
+}
