@@ -1,0 +1,43 @@
+# Architecture
+
+## Contexte (C4 niveau 1)
+
+```mermaid
+flowchart LR
+  IADE[IADE / MAR<br/>lecteurs] --> APP[Planning Bloc]
+  CADRES[Cadres IADE, MAR référent<br/>éditeurs] --> APP
+  APP --> EXPORTS[Exports PDF / Excel / ICS]
+  TABLEURS[Tableurs de planning<br/>2026, 2027, MAR] -. import .-> APP
+```
+
+## Conteneurs (C4 niveau 2)
+
+```mermaid
+flowchart LR
+  WEB[apps/web<br/>React + Vite] -->|HTTP JSON /api| API[apps/api<br/>Fastify]
+  API --> DB[(PostgreSQL)]
+  WEB --> DOMAIN[packages/domain<br/>règles métier]
+  API --> DOMAIN
+```
+
+## Principes
+
+1. **Le métier est isolé** dans `packages/domain` : fonctions pures, sans écran ni base, testées à ≥ 90 %.
+   Le web et l'API l'importent ; on ne duplique jamais une règle.
+2. **Le serveur fait foi** : droits, mots de passe (argon2) et données sont contrôlés côté API, jamais seulement dans le navigateur.
+3. **Validation aux frontières** : toute donnée entrante est validée (Zod) avant d'atteindre le métier.
+4. **Migration progressive** : chaque module de l'ancienne appli est porté avec des tests qui figent son comportement
+   (tests de caractérisation à partir de `tests/reference.json` de l'artifact).
+
+## Correspondance avec l'ancienne appli
+
+| Ancien fichier            | Nouveau module                   | Statut                         |
+| ------------------------- | -------------------------------- | ------------------------------ |
+| js/02-calendrier.js       | packages/domain/src/calendrier   | ✅ porté (hors affichage HTML) |
+| js/01-donnees.js          | packages/domain/src/referentiels | étape 2                        |
+| js/03 → 05                | domain/salles, repartition, reel | étape 3                        |
+| js/12-comptes.js          | apps/api (auth, rôles)           | étape 4                        |
+| js/09, 10                 | apps/web (écrans)                | étape 5                        |
+| js/06, 07, 08, 11, 13, 14 | domain + web                     | étape 6                        |
+
+Les décisions structurantes sont dans [adr/](adr/).
