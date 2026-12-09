@@ -15,6 +15,13 @@ Plan en 7 étapes : voir `docs/architecture.md` (tableau de correspondance). Une
 - Ne jamais lire en entier `data/*.json` de l'artifact (très gros) : seulement leur structure.
 - Toujours terminer par lint + typecheck + test verts, mettre à jour CHANGELOG et le tableau de `docs/architecture.md`.
 
+## Environnement
+
+- Développement **en local sur Windows** : `C:\Users\Tinou\code\planning-bloc` (Claude Code desktop). Commandes PowerShell.
+- **Pas de Docker** : à l'étape 4, base **SQLite** (fichier) via Drizzle ; supprimer `docker-compose.yml`,
+  `apps/*/Dockerfile`, `.dockerignore`, variables Postgres de `.env.example`, et écrire `docs/adr/0002-sqlite.md`.
+- pnpm installé par `npm install -g pnpm` (Node récent sans corepack).
+
 ## État
 
 - Étape 1 (socle) : faite. Prochaine : étape 2 — `js/01-donnees.js` → `packages/domain/src/referentiels`,

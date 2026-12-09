@@ -4,22 +4,22 @@ Application web de planification du bloc opératoire (salles, IADE, MAR, congés
 
 ## Prérequis (une seule fois)
 
-- [Node.js 22](https://nodejs.org) (LTS)
-- pnpm : `corepack enable`
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (pour la base de données)
+Windows (PowerShell) :
+
+```powershell
+winget install Git.Git OpenJS.NodeJS.LTS Microsoft.VisualStudioCode
+# fermer puis rouvrir PowerShell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+npm install -g pnpm
+```
+
+Pas de Docker : la base de données sera un simple fichier SQLite (étape 4).
 
 ## Démarrer en local
 
 ```bash
 pnpm install
 pnpm dev            # API sur http://localhost:3000, site sur http://localhost:5173
-```
-
-Ou tout dans Docker (base PostgreSQL comprise) :
-
-```bash
-cp .env.example .env
-docker compose up --build
 ```
 
 ## Vérifier le code
