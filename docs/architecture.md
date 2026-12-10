@@ -39,7 +39,7 @@ flowchart LR
 | js/02-calendrier.js       | packages/domain/src/calendrier          | ✅ porté (hors affichage HTML)                      |
 | js/01-donnees.js          | packages/domain/src/referentiels        | ✅ porté (sans les coordonnées)                     |
 | tests/outil-tableur/*.py  | tools/import-tableur                    | ✅ 2027 porté, 2026 archivé                         |
-| js/03 → 05                | domain/salles, repartition, reel        | étape 3                                             |
+| js/03 → 05                | packages/domain/src/planning            | ✅ porté (hors HTML ; fiche 2028+ à l'étape 6)      |
 | js/12-comptes.js          | apps/api (auth, rôles) + domain/comptes | ✅ porté (hors HTML ; « Mon planning » à l'étape 5) |
 | js/09, 10                 | apps/web (écrans)                       | étape 5                                             |
 | js/06, 07, 08, 11, 13, 14 | domain + web                            | étape 6                                             |

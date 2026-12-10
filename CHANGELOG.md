@@ -14,6 +14,13 @@
   avec tests de caractérisation générés depuis l'ancien `js/01-donnees.js` (`tools/caracterisation/donnees-legacy.mjs`).
 - `tools/import-tableur` : conversion des classeurs « Planning 2027 » et « Planning MAR 2027 » (.xlsx → JSON),
   port TypeScript des scripts Python (sortie identique, sauf correction des noms de l’onglet « Congés ») ; scripts d'origine archivés, chaîne 2026 non portée.
+- `packages/domain/src/planning` : planning daté porté de `js/03-salles.js`, `js/04-repartition.js` et
+  `js/05-reel2026.js` (hors HTML) — lecture d'une salle à une date (gabarit, modifications récurrentes et ponctuelles,
+  échanges, vacances des chirurgiens, planning réel), répartition automatique des IADE, repères éditeur, remplaçants
+  compatibles, bilan annuel et volant, alerte de congé, fiche horaire et bilan réel du mois. Les globaux deviennent un
+  `EtatPlanning` explicite et `creerPlanning(etat)` ; les modifications renvoient le nouvel état et les lignes du journal.
+  Tests de caractérisation générés en exécutant les anciens fichiers sur un scénario synthétique
+  (`tools/caracterisation/planning-legacy.mjs`) : aucune donnée réelle du tableur (absences, arrêts) dans le dépôt.
 - `apps/api` : comptes et droits portés de `js/12-comptes.js` (hors HTML) — connexion par identifiant et mot de passe
   (session dans un cookie httpOnly SameSite=Strict, jeton haché en base, 12 h), déconnexion, changement de son mot de
   passe ; fiches des personnes (mode / droits, téléphone, courriel, adresse, date d'entrée, reprise d'ancienneté) en
@@ -53,3 +60,13 @@
   « alexandre » → Alex ; pour « Berges / Pelissier », seul le premier chirurgien de la liste est retenu).
 - `durToHours` renvoie 0 pour une durée sans minutes (« 7h »).
 - L'esthétique s'appelle `plastie` dans les spécialités et `esthetique` dans les compétences.
+- Modification d'un IADE à partir du 4 janvier 2027 : le journal note la correction même quand la personne ne change
+  pas (« IADE : Sylvain → Sylvain »).
+- Deux modifications récurrentes de même date d'effet sur la même case : le tri ne départage pas (ordre dépendant du
+  moteur JavaScript).
+- `applyMarExchange` crée une journée de vacations vide pour une date sans vacation.
+
+### Reporté
+
+- Fiche horaire à partir du 3 janvier 2028 : elle dépend du planning du mois (`js/10`) et de la paie (`js/06`),
+  portés à l'étape 6 ; d'ici là, `creerPlanning(etat, { ficheApresReel })` permet de la brancher.

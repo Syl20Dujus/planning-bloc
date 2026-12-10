@@ -18,14 +18,17 @@ Plan en 7 étapes : voir `docs/architecture.md` (tableau de correspondance). Une
 ## Environnement
 
 - Développement **en local sur Windows** : `C:\Users\Tinou\code\planning-bloc` (Claude Code desktop). Commandes PowerShell.
-- **Pas de Docker** : à l'étape 4, base **SQLite** (fichier) via Drizzle ; supprimer `docker-compose.yml`,
-  `apps/*/Dockerfile`, `.dockerignore`, variables Postgres de `.env.example`, et écrire `docs/adr/0002-sqlite.md`.
+- **Pas de Docker** : base **SQLite** (fichier `apps/api/data/planning.db`, hors git) via Drizzle + libsql (ADR 0002).
+  Après une modification de `apps/api/src/db/schema.ts` : `pnpm --filter @planning/api db:generer` (migration versionnée).
 - pnpm installé par `npm install -g pnpm` (Node récent sans corepack).
 
 ## État
 
-- Étapes 1 (socle), 2 (référentiels, import tableur), 3 (js/03 → 05 → `packages/domain/src/planning`, PR #6) et
+- Étapes 1 (socle), 2 (référentiels, import tableur), 3 (js/03 → 05 → `packages/domain/src/planning`) et
   4 (js/12 → `apps/api` + `packages/domain/src/comptes`) : faites. Prochaine : étape 5 — js/09, 10 → `apps/web` (écrans).
+- Planning daté : `creerPlanning(etat)` (moteur.ts) regroupe les fonctions mutuellement récursives de l'ancienne appli ;
+  l'état n'est jamais modifié. js/03 → 05 lisent aussi des globaux de 06 → 13 : le script de caractérisation charge
+  01 → 08, 10 et 13. Données « réel » des tests = synthétiques (pas d'absences réelles dans le dépôt).
 - Comptes : sessions par cookie httpOnly (`/api/auth/*`), droits = `estEditeur(mode)`, fiches `/api/personnes`.
   Coordonnées personnelles en base seulement, renvoyées aux éditeurs et à la personne elle-même.
   « Mon planning » (fin de js/12) reste à faire côté web.
