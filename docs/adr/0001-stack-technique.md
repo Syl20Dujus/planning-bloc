@@ -1,6 +1,6 @@
 # ADR 0001 — Stack technique
 
-- Statut : accepté
+- Statut : accepté, en partie remplacé par [0002](0002-sqlite.md) (SQLite, pas de Docker)
 - Date : 2026-12-09
 
 ## Contexte

@@ -1,7 +1,11 @@
-import { afterAll, describe, expect, it } from 'vitest';
-import { buildApp } from './app.js';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import type { FastifyInstance } from 'fastify';
+import { appDeTest } from './test-outils.js';
 
-const app = buildApp();
+let app: FastifyInstance;
+beforeAll(async () => {
+  ({ app } = await appDeTest());
+});
 afterAll(() => app.close());
 
 describe('API', () => {
@@ -21,5 +25,14 @@ describe('API', () => {
   it('route inconnue → 404', async () => {
     const res = await app.inject({ method: 'GET', url: '/inconnue' });
     expect(res.statusCode).toBe(404);
+  });
+  it('JSON mal formé → 400', async () => {
+    const res = await app.inject({
+      method: 'POST',
+      url: '/api/auth/connexion',
+      headers: { 'content-type': 'application/json' },
+      payload: '{',
+    });
+    expect(res.statusCode).toBe(400);
   });
 });

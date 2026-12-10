@@ -17,3 +17,5 @@ export * from './planning/algorithmes.js';
 export * from './planning/reel.js';
 export * from './planning/moteur.js';
 export * from './planning/modifications.js';
+export * from './comptes/droits.js';
+export * from './comptes/reference.js';
