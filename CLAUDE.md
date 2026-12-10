@@ -24,8 +24,11 @@ Plan en 7 étapes : voir `docs/architecture.md` (tableau de correspondance). Une
 
 ## État
 
-- Étapes 1 (socle) et 2 (référentiels, import tableur) : faites. Prochaine : étape 3 — js/03 → 05
-  (salles, répartition, réel) → `packages/domain`.
+- Étapes 1 (socle), 2 (référentiels, import tableur) et 3 (js/03 → 05 → `packages/domain/src/planning`) : faites.
+  Prochaine : étape 4 — js/12 (comptes) → `apps/api`, base SQLite.
+- Planning daté : `creerPlanning(etat)` (moteur.ts) regroupe les fonctions mutuellement récursives de l'ancienne appli ;
+  l'état n'est jamais modifié. js/03 → 05 lisent aussi des globaux de 06 → 13 : le script de caractérisation charge
+  01 → 08, 10 et 13. Données « réel » des tests = synthétiques (pas d'absences réelles dans le dépôt).
 - Caractérisation : `tests/reference.json` = empreintes d'écrans, inutilisable pour le métier. Méthode : exécuter l'ancien
   fichier js/ dans une VM Node et figer ses sorties (modèle : `tools/caracterisation/donnees-legacy.mjs`).
   Les fichiers js/ dépendent des précédents (globaux) : charger 01, 02… avant le fichier porté.
