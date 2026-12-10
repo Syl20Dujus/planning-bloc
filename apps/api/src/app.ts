@@ -3,10 +3,36 @@
  * pour pouvoir la tester sans ouvrir de port (app.inject).
  */
 import Fastify, { type FastifyInstance } from 'fastify';
+import cookie from '@fastify/cookie';
 import { parityFromDate, toIso } from '@planning/domain';
+import type { Base } from './db/client.js';
+import { routesAuth } from './routes/auth.js';
+import { routesPersonnes } from './routes/personnes.js';
+import { ErreurHttp, chargerSession } from './routes/outils.js';
 
-export function buildApp(opts: { logger?: boolean } = {}): FastifyInstance {
+export interface OptionsApp {
+  db: Base;
+  logger?: boolean;
+  cookieSecurise?: boolean;
+}
+
+export function buildApp(opts: OptionsApp): FastifyInstance {
   const app = Fastify({ logger: opts.logger ?? false });
+  app.register(cookie);
+  app.decorateRequest('personne', null);
+  app.addHook('preHandler', chargerSession(opts.db));
+
+  app.setErrorHandler((err, req, reply) => {
+    if (err instanceof ErreurHttp) {
+      return reply
+        .code(err.statusCode)
+        .send({ erreur: err.message, ...(err.details ? { details: err.details } : {}) });
+    }
+    const code = (err as { statusCode?: number }).statusCode;
+    if (code && code < 500) return reply.code(code).send({ erreur: (err as Error).message });
+    req.log.error(err);
+    return reply.code(500).send({ erreur: 'Erreur interne' });
+  });
 
   app.get('/health', async () => ({ status: 'ok' }));
 
@@ -15,6 +41,9 @@ export function buildApp(opts: { logger?: boolean } = {}): FastifyInstance {
     const now = new Date();
     return { date: toIso(now), parite: parityFromDate(now) };
   });
+
+  routesAuth(app, opts.db, opts.cookieSecurise ?? false);
+  routesPersonnes(app, opts.db);
 
   return app;
 }

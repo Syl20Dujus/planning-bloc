@@ -9,3 +9,5 @@ export * from './referentiels/equipes.js';
 export * from './referentiels/personnes.js';
 export * from './referentiels/competences.js';
 export * from './referentiels/demandes.js';
+export * from './comptes/droits.js';
+export * from './comptes/reference.js';

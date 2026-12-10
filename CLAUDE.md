@@ -24,8 +24,11 @@ Plan en 7 étapes : voir `docs/architecture.md` (tableau de correspondance). Une
 
 ## État
 
-- Étapes 1 (socle) et 2 (référentiels, import tableur) : faites. Prochaine : étape 3 — js/03 → 05
-  (salles, répartition, réel) → `packages/domain`.
+- Étapes 1 (socle), 2 (référentiels, import tableur), 3 (js/03 → 05 → `packages/domain/src/planning`, PR #6) et
+  4 (js/12 → `apps/api` + `packages/domain/src/comptes`) : faites. Prochaine : étape 5 — js/09, 10 → `apps/web` (écrans).
+- Comptes : sessions par cookie httpOnly (`/api/auth/*`), droits = `estEditeur(mode)`, fiches `/api/personnes`.
+  Coordonnées personnelles en base seulement, renvoyées aux éditeurs et à la personne elle-même.
+  « Mon planning » (fin de js/12) reste à faire côté web.
 - Caractérisation : `tests/reference.json` = empreintes d'écrans, inutilisable pour le métier. Méthode : exécuter l'ancien
   fichier js/ dans une VM Node et figer ses sorties (modèle : `tools/caracterisation/donnees-legacy.mjs`).
   Les fichiers js/ dépendent des précédents (globaux) : charger 01, 02… avant le fichier porté.

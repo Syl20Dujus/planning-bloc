@@ -1,9 +1,12 @@
 import { buildApp } from './app.js';
+import { lireConfig } from './config.js';
+import { ouvrirBase } from './db/client.js';
 
-const port = Number(process.env.API_PORT ?? 3000);
-const app = buildApp({ logger: true });
+const config = lireConfig();
+const db = await ouvrirBase(config.DATABASE_FILE);
+const app = buildApp({ db, logger: true, cookieSecurise: config.COOKIE_SECURE });
 
-app.listen({ port, host: '0.0.0.0' }).catch((err: unknown) => {
+app.listen({ port: config.API_PORT, host: 'localhost' }).catch((err: unknown) => {
   app.log.error(err);
   process.exit(1);
 });

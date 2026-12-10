@@ -1,0 +1,38 @@
+/**
+ * Schéma SQLite (Drizzle). Les coordonnées personnelles (téléphone, courriel, adresse) ne vivent qu'ici, en base :
+ * jamais dans le dépôt.
+ */
+import { sql } from 'drizzle-orm';
+import { integer, real, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import type { Categorie, Mode } from '@planning/domain';
+
+export const personnes = sqliteTable('personnes', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  nom: text('nom').notNull(),
+  categorie: text('categorie').$type<Categorie>().notNull(),
+  mode: text('mode').$type<Mode>().notNull(),
+  /** Identifiant de connexion, unique sans distinction de casse (stocké en minuscules). */
+  identifiant: text('identifiant').notNull().unique(),
+  /** Empreinte argon2id, ou empreinte SHA-256 héritée de l'ancienne appli (convertie à la première connexion). */
+  motDePasseHash: text('mot_de_passe_hash'),
+  doitChangerMotDePasse: integer('doit_changer_mot_de_passe', { mode: 'boolean' }).notNull().default(false),
+  telephone: text('telephone').notNull().default(''),
+  courriel: text('courriel').notNull().default(''),
+  adresse: text('adresse').notNull().default(''),
+  dateEntree: text('date_entree').notNull().default(''),
+  anciennetePrecedente: real('anciennete_precedente').notNull().default(0),
+  creeLe: text('cree_le')
+    .notNull()
+    .default(sql`CURRENT_TIMESTAMP`),
+});
+
+export const sessions = sqliteTable('sessions', {
+  /** SHA-256 du jeton envoyé dans le cookie : le jeton lui-même n'est jamais stocké. */
+  id: text('id').primaryKey(),
+  personneId: integer('personne_id')
+    .notNull()
+    .references(() => personnes.id, { onDelete: 'cascade' }),
+  expireLe: integer('expire_le').notNull(),
+});
+
+export type Personne = typeof personnes.$inferSelect;

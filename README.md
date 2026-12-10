@@ -13,12 +13,14 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 npm install -g pnpm
 ```
 
-Pas de Docker : la base de données sera un simple fichier SQLite (étape 4).
+Pas de Docker : la base de données est un simple fichier SQLite ([ADR 0002](docs/adr/0002-sqlite.md)).
 
 ## Démarrer en local
 
-```bash
+```powershell
 pnpm install
+Copy-Item .env.example .env              # puis adapter si besoin
+pnpm --filter @planning/api amorcer      # une seule fois : crée la base et affiche les mots de passe temporaires des éditeurs
 pnpm dev            # API sur http://localhost:3000, site sur http://localhost:5173
 ```
 
