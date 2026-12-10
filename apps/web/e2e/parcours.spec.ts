@@ -1,0 +1,83 @@
+import { expect, test, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { EDITEUR, LECTEUR } from './comptes';
+
+/** Aucun problème d'accessibilité détecté par axe (WCAG 2.1 A et AA) sur la page courante. */
+async function accessible(page: Page) {
+  const { violations } = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(violations.map((v) => `${v.id} : ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+}
+
+async function connecter(page: Page, identifiant: string, motDePasse: string) {
+  await page.goto('/');
+  await page.getByLabel('Identifiant').fill(identifiant);
+  await page.getByLabel('Mot de passe').fill(motDePasse);
+  await page.getByRole('button', { name: 'Se connecter' }).click();
+}
+
+test.describe.configure({ mode: 'serial' });
+
+test('éditeur : mot de passe temporaire, onglets d’édition, écrans de planning', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Planning Bloc Opératoire' })).toBeVisible();
+  await accessible(page);
+
+  await connecter(page, EDITEUR.identifiant, 'pas-le-bon');
+  await expect(page.getByRole('alert')).toHaveText('Identifiant ou mot de passe incorrect');
+
+  await page.getByLabel('Mot de passe').fill(EDITEUR.temporaire);
+  await page.getByRole('button', { name: 'Se connecter' }).click();
+  await expect(page.getByRole('heading', { name: 'Nouveau mot de passe' })).toBeVisible();
+  await accessible(page);
+  await page.getByLabel('Mot de passe temporaire').fill(EDITEUR.temporaire);
+  await page.getByRole('textbox', { name: 'Nouveau mot de passe', exact: true }).fill(EDITEUR.nouveau);
+  await page.getByLabel('Confirmation du nouveau mot de passe').fill(EDITEUR.nouveau);
+  await page.getByRole('button', { name: 'Enregistrer' }).click();
+
+  const nav = page.getByRole('navigation', { name: 'Écrans' });
+  await expect(nav).toBeVisible();
+  await expect(page.getByText('Sylvain · Éditeur Cadre IADE 1')).toBeVisible();
+  await expect(nav.getByRole('button', { name: 'Programmation' })).toBeVisible();
+  await expect(nav.getByRole('button', { name: 'Droits d’accès' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Bloc général' })).toBeVisible();
+  await accessible(page);
+
+  await nav.getByRole('button', { name: 'Planning global' }).click();
+  await page.getByRole('button', { name: 'Semaine', exact: true }).click();
+  await expect(page.getByRole('table')).toBeVisible();
+  await accessible(page);
+
+  await nav.getByRole('button', { name: 'Planning du mois' }).click();
+  await expect(page.getByRole('rowheader', { name: 'Postes sans IADE' })).toBeVisible();
+  await accessible(page);
+
+  await nav.getByRole('button', { name: 'Mon planning' }).click();
+  await expect(page.getByRole('heading', { name: 'Mon planning — Sylvain' })).toBeVisible();
+  await accessible(page);
+
+  // La session survit au rechargement (cookie httpOnly), puis la déconnexion la ferme.
+  await page.reload();
+  await expect(nav).toBeVisible();
+  await page.getByRole('button', { name: 'Se déconnecter' }).click();
+  await expect(page.getByRole('button', { name: 'Se connecter' })).toBeVisible();
+
+  // Le nouveau mot de passe est désormais le seul valable.
+  await connecter(page, EDITEUR.identifiant, EDITEUR.nouveau);
+  await expect(nav).toBeVisible();
+});
+
+test('lecteur : onglets de lecture seulement', async ({ page }) => {
+  await connecter(page, LECTEUR.identifiant, LECTEUR.motDePasse);
+  const nav = page.getByRole('navigation', { name: 'Écrans' });
+  await expect(nav).toBeVisible();
+  await expect(page.getByText('(lecture seule)')).toBeVisible();
+  await expect(nav.getByRole('button', { name: 'Programmation' })).toHaveCount(0);
+  await nav.getByRole('button', { name: 'Planning du mois' }).click();
+  await expect(page.getByRole('rowheader', { name: 'IADE présents' })).toBeVisible();
+  await expect(page.getByRole('rowheader', { name: 'Postes sans IADE' })).toHaveCount(0);
+  await nav.getByRole('button', { name: 'Coro' }).click();
+  await expect(page.getByRole('heading', { name: 'Coronarographie' })).toBeVisible();
+  await accessible(page);
+});
