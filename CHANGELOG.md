@@ -31,6 +31,18 @@
 - `packages/domain/src/comptes` : modes autorisés par équipe, éditeur, personnes non retirables, mot de passe
   temporaire, comptes de référence ; tests de caractérisation générés depuis l'ancien `js/12-comptes.js`
   (`tools/caracterisation/comptes-legacy.mjs`).
+- Étape 5a — `apps/web` : écrans en lecture portés de `js/09-ecrans.js`, `js/10-planning-mois.js` et de la fin de
+  `js/12-comptes.js` : connexion, changement obligatoire du mot de passe temporaire (ou à la demande), déconnexion ;
+  barre d'onglets selon le mode de la personne ; salles du jour (bloc, coro, endoscopie) par demi-journée ; planning
+  global du jour ou de la semaine (vacances scolaires, fériés) ; planning du mois IADE / MAR (ligne « Postes sans
+  IADE » réservée aux éditeurs, ouverture d'un jour) ; « Mon planning » (semaine IADE ou MAR). Les écrans non encore
+  portés annoncent leur étape. Tests de composants (Vitest + Testing Library) et parcours Playwright + axe contre
+  l'API sur base en mémoire (`pnpm --filter @planning/api e2e`, comptes de test fictifs).
+- `packages/domain/src/ecrans` : règles des écrans, sans HTML — onglets visibles par mode (`ongletsVisibles`), données
+  du planning du mois (`pmData`), semaine de « Mon planning » (`semaineIade`, `semaineMar`, `mpAssignments`,
+  `ferieStatusIade`, `souhaitFor`), vues de salles (`jourSalles`, `vueGlobaleJour`, `vueGlobaleSemaine`) ;
+  `referentiels/mar.ts` : vacations et statuts MAR repris de `js/08-mar.js`. Caractérisation de `pmData` et des
+  onglets contre l'ancien code (`tools/caracterisation/ecrans-legacy.mjs`).
 
 ### Modifié
 
