@@ -119,7 +119,7 @@ describe('Planning du mois', () => {
     expect(screen.queryByRole('rowheader', { name: /Postes sans IADE/ })).toBeNull();
     const sylvain = screen.getByRole('rowheader', { name: /Sylvain/ }).closest('tr')!;
     expect(within(sylvain).getAllByRole('cell')[8]).toHaveTextContent('CA');
-    await u.click(screen.getByRole('button', { name: 'Ouvrir le 03/02/2028' }));
+    await u.click(screen.getByRole('button', { name: /ouvrir le 03\/02\/2028/ }));
     expect(ouvrir).toHaveBeenCalledWith('2028-02-03');
     await u.click(screen.getByRole('button', { name: 'MAR' }));
     const wolter = screen.getByRole('rowheader', { name: /Wolter/ }).closest('tr')!;

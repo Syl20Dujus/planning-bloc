@@ -108,11 +108,11 @@ export function PlanningMois({
                     type="button"
                     className="pm-jour"
                     title={`${d.ferie ? d.ferie + ' — ' : ''}Ouvrir le ${formatDateFr(d.iso)}`}
-                    aria-label={`Ouvrir le ${formatDateFr(d.iso)}`}
                     onClick={() => onOuvrirJour(d.iso)}
                   >
                     <span className="pm-dow">{d.dow}</span>
                     <span>{d.n}</span>
+                    <span className="visuellement-cache"> — ouvrir le {formatDateFr(d.iso)}</span>
                   </button>
                 </th>
               ))}

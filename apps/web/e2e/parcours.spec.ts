@@ -41,7 +41,7 @@ test('éditeur : mot de passe temporaire, onglets d’édition, écrans de plann
   await expect(page.getByText('Sylvain · Éditeur Cadre IADE 1')).toBeVisible();
   await expect(nav.getByRole('button', { name: 'Programmation' })).toBeVisible();
   await expect(nav.getByRole('button', { name: 'Droits d’accès' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Bloc général' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Bloc général', exact: true })).toBeVisible();
   await accessible(page);
 
   await nav.getByRole('button', { name: 'Planning global' }).click();
@@ -50,6 +50,8 @@ test('éditeur : mot de passe temporaire, onglets d’édition, écrans de plann
   await accessible(page);
 
   await nav.getByRole('button', { name: 'Planning du mois' }).click();
+  // La répartition automatique (et sa ligne d'alerte) commence le 4 janvier 2027.
+  if (new Date() < new Date(2027, 0, 1)) await page.getByRole('button', { name: /Mois suivant/ }).click();
   await expect(page.getByRole('rowheader', { name: 'Postes sans IADE' })).toBeVisible();
   await accessible(page);
 
@@ -78,6 +80,6 @@ test('lecteur : onglets de lecture seulement', async ({ page }) => {
   await expect(page.getByRole('rowheader', { name: 'IADE présents' })).toBeVisible();
   await expect(page.getByRole('rowheader', { name: 'Postes sans IADE' })).toHaveCount(0);
   await nav.getByRole('button', { name: 'Coro' }).click();
-  await expect(page.getByRole('heading', { name: 'Coronarographie' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Coronarographie', exact: true })).toBeVisible();
   await accessible(page);
 });

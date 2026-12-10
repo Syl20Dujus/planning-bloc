@@ -173,7 +173,7 @@ describe('coquille', () => {
     render(<App aujourdhui={AUJOURDHUI} />);
     await u.click(await screen.findByRole('button', { name: 'Planning du mois' }));
     expect(screen.getByRole('heading', { name: /Planning du mois — février 2028/ })).toBeInTheDocument();
-    await u.click(screen.getByRole('button', { name: 'Ouvrir le 14/02/2028' }));
+    await u.click(screen.getByRole('button', { name: /ouvrir le 14\/02\/2028/ }));
     expect(screen.getByRole('heading', { name: 'Bloc général' })).toBeInTheDocument();
     expect(screen.getByLabelText('Date')).toHaveValue('2028-02-14');
   });
