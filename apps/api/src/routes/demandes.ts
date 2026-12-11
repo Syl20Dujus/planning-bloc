@@ -20,7 +20,6 @@ import {
   deposerSouhait,
   estEditeurIade,
   estEditeurMar,
-  etatDepuisDonnees,
   peutDecider,
   peutDeposerPour,
   professionDuMode,
@@ -101,7 +100,8 @@ export function routesDemandes(app: FastifyInstance, magasin: Magasin, aujourdhu
       const req0 = donnees.leaveRequests.find((r) => r.id === id);
       if (!req0) throw new ErreurHttp(404, 'Demande introuvable');
       exigerDecision(moi, req0.role);
-      const r = metier(() => deciderDemande(etatDepuisDonnees(donnees), id, decision, forcer));
+      const etat = await magasin.etat(donnees);
+      const r = metier(() => deciderDemande(etat, id, decision, forcer));
       if (!r) throw new ErreurHttp(409, 'Cette demande a déjà été traitée.');
       return { donnees: await ecrire(donnees, { leaveRequests: r.leaveRequests }, moi, r.journal) };
     });
@@ -132,7 +132,7 @@ export function routesDemandes(app: FastifyInstance, magasin: Magasin, aujourdhu
     if (!membres(role).includes(x.to)) throw new ErreurHttp(409, `${x.to} ne fait pas partie de l'équipe.`);
     return enSerie(async () => {
       const donnees = await lire();
-      const P = creerPlanning(etatDepuisDonnees(donnees));
+      const P = creerPlanning(await magasin.etat(donnees));
       const r = metier(() => deposerEchange(P, donnees.exchanges, { ...x, role }));
       return { donnees: await ecrire(donnees, { exchanges: r.exchanges }, moi, r.journal) };
     });

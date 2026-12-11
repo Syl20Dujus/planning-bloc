@@ -107,6 +107,9 @@ test('éditeur : modification d’une case enregistrée par l’API, programmati
     ['Équipe IADE', 'Équipe IADE'],
     ['Compétences IADE', 'Compétences IADE'],
     ['Compétences MAR', 'Compétences MAR'],
+    ['Mon contrat', 'Mon contrat'],
+    ['Compta', 'Compta'],
+    ['Alertes', 'Alertes'],
   ] as const) {
     await nav.getByRole('button', { name: onglet, exact: true }).click();
     await expect(page.getByRole('heading', { name: titre, level: 2 })).toBeVisible();

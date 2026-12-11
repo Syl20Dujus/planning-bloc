@@ -161,3 +161,29 @@ export const ConfigSouhaits = z
     max: z.number().int().min(1).max(10).optional(),
   })
   .strict();
+
+// ===================== PAIE (étape 6b) =====================
+
+const mois = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Mois au format AAAA-MM');
+
+export const NouvelleEcriture = z
+  .object({
+    name: nom,
+    date,
+    kind: z.enum(['credit', 'paiement', 'recup']),
+    heures: z.number().positive().max(500),
+    note: texte(200).default(''),
+  })
+  .strict();
+
+export const ParamIdEcriture = z.object({ id: z.string().min(1).max(40) });
+
+export const SoldeDepart = z.object({ name: nom, solde: texte(12) }).strict();
+
+export const ClotureMois = z.object({ ym: mois }).strict();
+
+export const ParamMois = z.object({ ym: mois });
+
+export const Visa = z.object({ ym: mois, name: nom, vise: z.boolean() }).strict();
+
+export const CorrectionFiche = z.object({ date, name: nom, saisie: texte(40) }).strict();

@@ -79,6 +79,26 @@
   (`tools/caracterisation/demandes-legacy.mjs`, scénario synthétique). API : `/api/demandes`, `/api/echanges`,
   `/api/souhaits` ; le serveur rejoue les règles et enregistre demandes, échanges, souhaits, paramètres du recueil et
   vacations MAR dans `planning_donnees`. Web : onglets « Demandes », « Échanges » et « Souhaits ».
+- Étape 6b — paie (`js/06-paie.js`, hors HTML et PDF) :
+  - `packages/domain/src/paie` : ancienneté (années, prochain palier, congés supplémentaires, prime, reprise
+    d'ancienneté, alertes des 60 prochains jours), compteur des heures en plus (écritures du planning et des cadres,
+    majorations 25 % / 50 %, solde de départ, paiements et récupérations), heures dues mensualisées et heures
+    assimilées, résumé de paie du mois (absences, arrêt, écart, cumul, à payer), clôture et annulation de la dernière
+    clôture, régularisations, visas des relevés, export CSV, relevé jour par jour, récupérations de fériés ; corrections
+    de la fiche horaire (`corrigerFiche`, refusées sur un mois clôturé). Caractérisé contre l'ancien code
+    (`tools/caracterisation/paie-legacy.mjs`, scénario synthétique, soldes de départ fictifs).
+  - Planning réel et corrections de fiche en base : `ficheCorrections` rejoint l'état du planning ; le réel 2026–2027
+    est une clé `reel` de `planning_donnees`, chargée par `pnpm --filter @planning/api reel:importer <reel2026.json>
+[reel2027.json]` (fichiers produits par `tools/import-tableur`, jamais dans le dépôt) ; le serveur l'utilise pour
+    rejouer les règles (demandes, échanges, affectations).
+  - API : `GET /api/reel`, `GET /api/paie` (tout pour un cadre IADE, ses propres écritures, solde et visas pour un
+    IADE, rien pour les autres), `POST|DELETE /api/paie/ecritures`, `PUT /api/paie/soldes-depart`,
+    `POST|DELETE /api/paie/clotures`, `PUT /api/paie/visas`, `PUT /api/planning/fiche` ; écriture réservée aux
+    cadres IADE (éditeurs IADE 1 et 2), journalisée.
+  - Web : onglets « Mon contrat » (fiche IADE : semaine type, règles, compteurs, ancienneté ; compteur et historique des
+    heures en plus, saisie avec aperçu par les cadres), « Compta » (fiche horaire du mois corrigeable case par case,
+    résumé de paie avec visas, clôture, régularisations et export CSV) et « Alertes » (congé d'été non posé, paliers
+    d'ancienneté).
 
 ### Modifié
 
@@ -96,6 +116,9 @@
   Une date de fin antérieure au début est refusée.
 - Validation d'un congé qui laisse des postes sans IADE : le serveur refuse (409, postes listés) sans confirmation
   explicite (`forcer`), au lieu du double clic de l'ancienne appli.
+- Soldes de départ des heures au 30/09/2026 : saisis en base par les cadres IADE (« Mon contrat ») au lieu d'être écrits
+  dans le code (`OT_DEPART`) ; un IADE ne voit que son compteur.
+- Clôture d'un mois : confirmation dans la page au lieu d'une boîte de dialogue ; seuls les cadres IADE clôturent.
 
 ### Corrigé
 
@@ -128,5 +151,7 @@
 
 ### Reporté
 
-- Fiche horaire à partir du 3 janvier 2028 : elle dépend du planning du mois (`js/10`) et de la paie (`js/06`),
-  portés à l'étape 6 ; d'ici là, `creerPlanning(etat, { ficheApresReel })` permet de la brancher.
+- Fiche horaire à partir du 3 janvier 2028 (déduite du planning du mois prévisionnel) : il faut extraire la cellule
+  IADE prévisionnelle de `pmData` ; `creerPlanning(etat, { ficheApresReel })` permet de la brancher. D'ici là, ces
+  cases sont vides.
+- Relevés et fiche horaire en PDF (`js/06`) : avec les exports, étape 6d. « Mon contrat » des MAR : étape 6c.
