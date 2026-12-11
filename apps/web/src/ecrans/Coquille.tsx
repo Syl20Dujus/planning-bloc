@@ -11,13 +11,33 @@ import {
   type Onglet,
 } from '@planning/domain';
 import type { Moi } from '../api';
+import { FournisseurPlanning } from '../planning';
+import { Conformite } from './Conformite';
+import { Competences, EquipeIade } from './Equipes';
 import { MonPlanning } from './MonPlanning';
 import { PlanningMois } from './PlanningMois';
+import { PlanningTypes } from './PlanningTypes';
+import { Programmation } from './Programmation';
 import { Salles } from './Salles';
+import { VueEnsemble } from './VueEnsemble';
 import { VueGlobale } from './VueGlobale';
 
 /** Onglets dont l'écran est porté dans cette version ; les autres annoncent leur étape. */
-const PORTES: readonly Onglet[] = ['bloc', 'crori', 'endo', 'vueglobale', 'planningmois', 'monplanning'];
+const PORTES: readonly Onglet[] = [
+  'bloc',
+  'crori',
+  'endo',
+  'vueglobale',
+  'planningmois',
+  'monplanning',
+  'planningtypes',
+  'dashboard',
+  'conformite',
+  'equipe',
+  'competences',
+  'competencesmar',
+  'programmation',
+];
 
 /** Application connectée : en-tête, onglets autorisés par le mode de la personne, écran courant. */
 export function Coquille({
@@ -41,7 +61,7 @@ export function Coquille({
   const secteur = secteurDeOnglet(actif);
 
   return (
-    <>
+    <FournisseurPlanning>
       <header className="entete">
         <div>
           <p className="titre-appli">Planning Bloc Opératoire</p>
@@ -85,7 +105,7 @@ export function Coquille({
       </nav>
       <main className="contenu">
         <h1 className="visuellement-cache">Planning Bloc Opératoire — {libelle}</h1>
-        {secteur && <Salles key={secteur} secteur={secteur} date={date} onDate={setDate} />}
+        {secteur && <Salles key={secteur} secteur={secteur} date={date} onDate={setDate} editeur={editeur} />}
         {actif === 'vueglobale' && <VueGlobale date={date} onDate={setDate} />}
         {actif === 'planningmois' && (
           <PlanningMois
@@ -100,6 +120,13 @@ export function Coquille({
           />
         )}
         {actif === 'monplanning' && <MonPlanning moi={moi} date={date} />}
+        {actif === 'planningtypes' && <PlanningTypes />}
+        {actif === 'programmation' && <Programmation date={date} />}
+        {actif === 'conformite' && <Conformite date={date} onDate={setDate} />}
+        {actif === 'dashboard' && <VueEnsemble date={date} onDate={setDate} />}
+        {actif === 'equipe' && <EquipeIade />}
+        {actif === 'competences' && <Competences type="iade" />}
+        {actif === 'competencesmar' && <Competences type="mar" />}
         {!PORTES.includes(actif) && (
           <section aria-labelledby="titre-a-venir">
             <h2 id="titre-a-venir">{libelle}</h2>
@@ -107,6 +134,6 @@ export function Coquille({
           </section>
         )}
       </main>
-    </>
+    </FournisseurPlanning>
   );
 }

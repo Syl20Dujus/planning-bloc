@@ -70,6 +70,50 @@ test('éditeur : mot de passe temporaire, onglets d’édition, écrans de plann
   await expect(nav).toBeVisible();
 });
 
+test('éditeur : modification d’une case enregistrée par l’API, programmation, gabarit, suivi', async ({
+  page,
+}) => {
+  await connecter(page, EDITEUR.identifiant, EDITEUR.nouveau);
+  const nav = page.getByRole('navigation', { name: 'Écrans' });
+  const lundi = '2026-12-07';
+  const chirSalle1 = page.getByRole('combobox', { name: 'Chirurgien — Salle 1', exact: true });
+
+  await page.getByLabel('Date', { exact: true }).fill(lundi);
+  await expect(chirSalle1).toBeEnabled();
+  await chirSalle1.selectOption('Bassil');
+  await expect(chirSalle1).toHaveValue('Bassil');
+  await accessible(page);
+
+  // Enregistré côté serveur : la modification survit au rechargement.
+  await page.reload();
+  await page.getByLabel('Date', { exact: true }).fill(lundi);
+  await expect(chirSalle1).toHaveValue('Bassil');
+
+  await nav.getByRole('button', { name: 'Programmation' }).click();
+  await expect(page.getByRole('heading', { name: /^Salle 1 · Lundi matin$/ })).toBeVisible();
+  await accessible(page);
+  await page.getByRole('button', { name: 'Supprimer cette modification' }).click();
+  await expect(page.getByText('Aucune modification active pour le moment.')).toBeVisible();
+
+  await nav.getByRole('button', { name: 'Planning types' }).click();
+  await expect(page.getByRole('combobox', { name: 'Chirurgien — Salle 1', exact: true })).toHaveValue(
+    'Tourné',
+  );
+  await accessible(page);
+
+  for (const [onglet, titre] of [
+    ['Conformité', /^Conformité — /],
+    ['Vue d’ensemble', 'Vue d’ensemble'],
+    ['Équipe IADE', 'Équipe IADE'],
+    ['Compétences IADE', 'Compétences IADE'],
+    ['Compétences MAR', 'Compétences MAR'],
+  ] as const) {
+    await nav.getByRole('button', { name: onglet, exact: true }).click();
+    await expect(page.getByRole('heading', { name: titre, level: 2 })).toBeVisible();
+    await accessible(page);
+  }
+});
+
 test('lecteur : onglets de lecture seulement', async ({ page }) => {
   await connecter(page, LECTEUR.identifiant, LECTEUR.motDePasse);
   const nav = page.getByRole('navigation', { name: 'Écrans' });
@@ -81,5 +125,6 @@ test('lecteur : onglets de lecture seulement', async ({ page }) => {
   await expect(page.getByRole('rowheader', { name: 'Postes sans IADE' })).toHaveCount(0);
   await nav.getByRole('button', { name: 'Coro' }).click();
   await expect(page.getByRole('heading', { name: 'Coronarographie', exact: true })).toBeVisible();
+  await expect(page.getByRole('combobox')).toHaveCount(0);
   await accessible(page);
 });

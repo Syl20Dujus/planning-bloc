@@ -38,6 +38,26 @@
   IADE » réservée aux éditeurs, ouverture d'un jour) ; « Mon planning » (semaine IADE ou MAR). Les écrans non encore
   portés annoncent leur étape. Tests de composants (Vitest + Testing Library) et parcours Playwright + axe contre
   l'API sur base en mémoire (`pnpm --filter @planning/api e2e`, comptes de test fictifs).
+- Étape 5b — édition des plannings par les éditeurs (portée de `js/09-ecrans.js`, du formulaire « Programmation »
+  de `js/99-demarrage.js` et de `flagsText` de `js/07-conges.js`) :
+  - `packages/domain/src/edition` : menus d'affectation (chirurgien, personnel d'une case datée regroupé par situation
+    avec horaire, demandes et échanges, personnel du gabarit), affectation d'une case datée (refus le week-end, les
+    jours fériés et sur le planning réel), programmation récurrente, suppression d'une modification, gabarit modifié
+    case par case (`CasesGabarit`, fusionné au gabarit de référence ; le moteur lit `etat.gabarit`), conformité du
+    jour, présence des IADE et demandes en attente, tableaux d'équipe et de compétences.
+  - `apps/api` : état du planning servi et enregistré par l'API (`GET /api/planning`, `POST /api/planning/affectations`,
+    `POST|DELETE /api/planning/modifications`, `POST /api/planning/gabarit`), réservé aux éditeurs en écriture ; le
+    serveur relit la case et applique lui-même les règles métier ; modifications sérialisées ; journal des
+    modifications en base (`GET /api/planning/journal`, éditeurs). Tables `planning_donnees` et `journal`
+    (migration `0001_planning`).
+  - `apps/web` : menus d'édition sur les salles (avec repères éditeur et remplaçants compatibles pour un poste à
+    pourvoir), écrans Programmation, Planning types, Conformité, Vue d'ensemble, Équipe IADE, Compétences IADE / MAR ;
+    les écrans partent désormais de l'état servi par l'API.
+  - Différences assumées avec l'ancienne appli : la suppression d'une modification est journalisée ; la valeur en
+    cours n'apparaît plus deux fois dans le menu du chirurgien.
+  - Reportés à l'étape 6 (dépendent de js/04, 06, 08) : fiche personne (« Mon contrat »), tableau d'ancienneté et heures
+    dues par mois, carte de la répartition automatique et ajustement du roulement dans Conformité, règles MAR de la
+    semaine, écran Historique.
 - `packages/domain/src/ecrans` : règles des écrans, sans HTML — onglets visibles par mode (`ongletsVisibles`), données
   du planning du mois (`pmData`), semaine de « Mon planning » (`semaineIade`, `semaineMar`, `mpAssignments`,
   `ferieStatusIade`, `souhaitFor`), vues de salles (`jourSalles`, `vueGlobaleJour`, `vueGlobaleSemaine`) ;

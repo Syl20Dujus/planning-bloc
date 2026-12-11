@@ -322,9 +322,9 @@ export function creerPlanning(etat: EtatPlanning, options: OptionsPlanning = {})
     const parity = parityFromDate(parseIsoDate(iso));
     const rooms = ROOMS.filter((r) => r.sector === sector);
     const result: CellulesSecteur = {};
-    const jourGabarit = (PLANNING[parity] as Partial<Record<Jour, Record<Demi, Record<string, Slot>>>>)[
-      dayKey
-    ];
+    const jourGabarit = (
+      (etat.gabarit ?? PLANNING)[parity] as Partial<Record<Jour, Record<Demi, Record<string, Slot>>>>
+    )[dayKey];
     if (!jourGabarit) {
       rooms.forEach((r) => (result[r.id] = { chir: '', staff: '' }));
       return result;

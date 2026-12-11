@@ -555,3 +555,136 @@ label {
   margin-top: 1rem;
   font-size: 1rem;
 }
+
+/* ---------- édition (étape 5b) ---------- */
+.menu-affectation {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.35rem 0.4rem;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--encre);
+}
+.menu-affectation.chirurgien {
+  font-weight: 600;
+}
+.menu-affectation.iade {
+  border-color: var(--iade);
+  color: var(--iade);
+}
+.menu-affectation.mar {
+  border-color: var(--mar);
+  color: var(--mar);
+}
+.reperes {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.repere {
+  font-size: 0.8rem;
+  border-radius: 6px;
+  padding: 0.1rem 0.4rem;
+  background: var(--ambre-fond);
+  color: var(--ambre);
+}
+.repere-conf,
+.repere-vide {
+  background: var(--danger-fond);
+  color: var(--danger);
+}
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+}
+.suggestions button,
+button.petit {
+  padding: 0.2rem 0.5rem;
+  font-size: 0.85rem;
+  margin-top: 0.4rem;
+}
+button.danger {
+  background: var(--surface);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+.grille-formulaire {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  align-items: end;
+}
+.grille-formulaire label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.bord-iade {
+  border-left: 4px solid var(--iade);
+}
+.bord-mar {
+  border-left: 4px solid var(--mar);
+}
+.carte.alerte {
+  border-color: var(--danger);
+}
+.bandeau.ok {
+  background: var(--primaire-fond);
+  color: var(--primaire);
+}
+.compteurs {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.compteur {
+  display: flex;
+  flex-direction: column;
+  min-width: 11rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.compteur strong {
+  font-size: 1.5rem;
+}
+.liste-presence {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+  max-width: 36rem;
+}
+.presence {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.presence.repos {
+  color: var(--attenue);
+  background: var(--fond);
+}
+.presence.ferie {
+  background: var(--danger-fond);
+}
+.etiquette.iade {
+  color: var(--iade);
+  font-weight: 600;
+}
+.centre {
+  text-align: center;
+}
