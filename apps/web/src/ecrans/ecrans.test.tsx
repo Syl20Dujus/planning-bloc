@@ -5,6 +5,7 @@ import {
   ETAT_VIDE,
   IADE_TEAM,
   creerPlanning,
+  fmtHours,
   parityFromDate,
   parseIsoDate,
   type IsoDate,
@@ -145,7 +146,7 @@ describe('Mon planning', () => {
   it('IADE : horaires, congé, souhait, total et semaines', async () => {
     const u = userEvent.setup();
     avecPlanning(<MonPlanning moi={moiFictif()} date={MARDI} aujourdhui={MARDI} />);
-    expect(screen.getByRole('heading', { name: 'Mon planning — Sylvain' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Ma semaine' })).toBeInTheDocument();
     const jours = screen.getAllByRole('listitem');
     expect(jours).toHaveLength(7);
     expect(jours[2]).toHaveTextContent('Congé annuel');
@@ -156,12 +157,19 @@ describe('Mon planning', () => {
     expect(jours[1]).toHaveTextContent('Aujourd’hui');
     expect(jours.filter((j) => j.getAttribute('aria-current'))).toHaveLength(1);
     expect(screen.getByText(/Total de la semaine/)).toHaveTextContent(
-      `contrat ${IADE_TEAM.find((p) => p.name === 'Sylvain')!.contrat} h/sem`,
+      `/ ${fmtHours(Number(IADE_TEAM.find((p) => p.name === 'Sylvain')!.contrat))} au contrat`,
     );
-    await u.click(screen.getByRole('button', { name: /Semaine suivante/ }));
+    // Mois en minuscule ; jours sans information en ligne compacte, sauf aujourd'hui.
+    expect(within(jours[1]!).getByRole('heading', { level: 3 })).toHaveTextContent(/^Mardi 8 février/);
+    expect(jours[6]).toHaveClass('compacte');
+    expect(jours[1]).not.toHaveClass('compacte');
+    expect(screen.queryByRole('button', { name: 'Revenir à cette semaine' })).toBeNull();
+    await u.click(screen.getByRole('button', { name: 'Semaine suivante' }));
     expect(screen.getByText(/14\/02 → 20\/02/)).toBeInTheDocument();
-    await u.click(screen.getByRole('button', { name: /Semaine précédente/ }));
+    await u.click(screen.getByRole('button', { name: 'Revenir à cette semaine' }));
     expect(screen.getByText(/07\/02 → 13\/02/)).toBeInTheDocument();
+    await u.click(screen.getByRole('button', { name: 'Semaine précédente' }));
+    expect(screen.getByText(/31\/01 → 06\/02/)).toBeInTheDocument();
   });
   it('IADE : férié', () => {
     avecPlanning(<MonPlanning moi={moiFictif()} date="2028-05-01" aujourdhui="2028-05-01" />);

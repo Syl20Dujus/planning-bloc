@@ -107,3 +107,57 @@ export const ModificationGabarit = z
     ]),
   })
   .strict();
+
+// ===================== DEMANDES, ÉCHANGES, SOUHAITS (étape 6a) =====================
+
+const profession = z.enum(['iade', 'mar']);
+const nom = texte(80).min(1);
+const date = z.iso.date();
+
+export const ParamIdDemande = z.object({ id: z.coerce.number().int().positive() });
+
+export const NouvelleDemande = z
+  .object({
+    role: profession,
+    name: nom,
+    type: texte(80).min(1),
+    debut: date,
+    fin: date,
+    heures: z.number().positive().max(500).optional(),
+  })
+  .strict();
+
+export const Decision = z
+  .object({ decision: z.enum(['validé', 'refusé']), forcer: z.boolean().default(false) })
+  .strict();
+
+export const NouvelEchange = z
+  .object({
+    from: nom,
+    dateFrom: date,
+    codeFrom: texte(20).min(1),
+    to: nom,
+    dateTo: date,
+    codeTo: texte(20).min(1),
+    motif: texte(300).default(''),
+  })
+  .strict();
+
+export const DecisionSimple = z.object({ decision: z.enum(['validé', 'refusé']) }).strict();
+
+export const NouveauSouhait = z
+  .object({ name: nom, date, type: texte(80).min(1), comment: texte(300).default('') })
+  .strict();
+
+export const DecisionSouhait = z.object({ decision: z.enum(['accepté', 'refusé']) }).strict();
+
+export const ConfigSouhaits = z
+  .object({
+    mois: z
+      .string()
+      .regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Mois au format AAAA-MM')
+      .optional(),
+    deadline: date.optional(),
+    max: z.number().int().min(1).max(10).optional(),
+  })
+  .strict();

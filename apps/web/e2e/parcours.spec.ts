@@ -56,7 +56,7 @@ test('éditeur : mot de passe temporaire, onglets d’édition, écrans de plann
   await accessible(page);
 
   await nav.getByRole('button', { name: 'Mon planning' }).click();
-  await expect(page.getByRole('heading', { name: 'Mon planning — Sylvain' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Ma semaine' })).toBeVisible();
   await accessible(page);
 
   // La session survit au rechargement (cookie httpOnly), puis la déconnexion la ferme.
@@ -134,7 +134,7 @@ test('lecteur sur téléphone : ouvre sa semaine, barre basse, menu « Plus »',
   await connecter(page, LECTEUR.identifiant, LECTEUR.motDePasse);
   const barre = page.getByRole('navigation', { name: 'Navigation principale' });
   await expect(barre).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Mon planning — Nadia' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Ma semaine' })).toBeVisible();
   await expect(page.locator('[aria-current="date"]')).toContainText('Aujourd’hui');
   await expect(page.getByRole('navigation', { name: 'Écrans' })).toHaveCount(0);
   await accessible(page);

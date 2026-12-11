@@ -34,14 +34,15 @@ flowchart LR
 
 ## Correspondance avec l'ancienne appli
 
-| Ancien fichier            | Nouveau module                           | Statut                                         |
-| ------------------------- | ---------------------------------------- | ---------------------------------------------- |
-| js/02-calendrier.js       | packages/domain/src/calendrier           | ✅ porté (hors affichage HTML)                 |
-| js/01-donnees.js          | packages/domain/src/referentiels         | ✅ porté (sans les coordonnées)                |
-| tests/outil-tableur/*.py  | tools/import-tableur                     | ✅ 2027 porté, 2026 archivé                    |
-| js/03 → 05                | packages/domain/src/planning             | ✅ porté (hors HTML ; fiche 2028+ à l'étape 6) |
-| js/12-comptes.js          | apps/api (auth, rôles) + domain/comptes  | ✅ porté (« Mon planning » : étape 5a)         |
-| js/09, 10                 | apps/web + domain/ecrans, domain/edition | ✅ 5a lecture, 5b édition (fiche personne : 6) |
-| js/06, 07, 08, 11, 13, 14 | domain + web                             | étape 6                                        |
+| Ancien fichier           | Nouveau module                           | Statut                                         |
+| ------------------------ | ---------------------------------------- | ---------------------------------------------- |
+| js/02-calendrier.js      | packages/domain/src/calendrier           | ✅ porté (hors affichage HTML)                 |
+| js/01-donnees.js         | packages/domain/src/referentiels         | ✅ porté (sans les coordonnées)                |
+| tests/outil-tableur/*.py | tools/import-tableur                     | ✅ 2027 porté, 2026 archivé                    |
+| js/03 → 05               | packages/domain/src/planning             | ✅ porté (hors HTML ; fiche 2028+ à l'étape 6) |
+| js/12-comptes.js         | apps/api (auth, rôles) + domain/comptes  | ✅ porté (« Mon planning » : étape 5a)         |
+| js/09, 10                | apps/web + domain/ecrans, domain/edition | ✅ 5a lecture, 5b édition (fiche personne : 6) |
+| js/07 (+ échanges de 03) | domain/demandes + api + web              | ✅ 6a : demandes, échanges, souhaits           |
+| js/06, 08, 11, 13, 14    | domain + web                             | étape 6 (suite : 6b et suivantes)              |
 
 Les décisions structurantes sont dans [adr/](adr/).

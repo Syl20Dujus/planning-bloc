@@ -15,10 +15,17 @@ import {
   type JourMp,
 } from '@planning/domain';
 import type { Moi } from '../api';
+import { Icone } from '../composants/navigation';
 import { usePlanning } from '../planning';
 
+/** Majuscule au premier mot seulement (« Lundi 7 décembre », pas « Lundi 7 Décembre »). */
+const initiale = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const dateLongue = (iso: IsoDate) =>
-  parseIsoDate(iso).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  initiale(parseIsoDate(iso).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }));
+const dateCourte = (iso: IsoDate) =>
+  initiale(parseIsoDate(iso).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric' }));
+const moisCourt = (iso: IsoDate) =>
+  parseIsoDate(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
 
 function Affectations({ liste }: { liste: AffectationMp[] }) {
   return (
@@ -55,13 +62,15 @@ function CarteJour({
   aujourdhui: boolean;
   children: ReactNode;
 }) {
+  // Jour sans information (non renseigné, repos, week-end…) : une ligne compacte, sauf aujourd'hui.
+  const compacte = attenue && !aujourdhui && !j.souhait;
   return (
     <li
-      className={`carte jour${attenue ? ' attenue' : ''}${aujourdhui ? ' aujourdhui' : ''}`}
+      className={`carte jour${attenue ? ' attenue' : ''}${compacte ? ' compacte' : ''}${aujourdhui ? ' aujourdhui' : ''}`}
       aria-current={aujourdhui ? 'date' : undefined}
     >
       <h3>
-        {dateLongue(j.w.iso)}
+        {compacte ? dateCourte(j.w.iso) : dateLongue(j.w.iso)}
         {aujourdhui && <span className="badge-aujourdhui">Aujourd’hui</span>}
       </h3>
       {children}
@@ -184,19 +193,40 @@ export function MonPlanning({ moi, date, aujourdhui }: { moi: Moi; date: IsoDate
   const mar = moi.categorie === 'mar' ? semaineMar(P, moi.nom, jours) : null;
   return (
     <section aria-labelledby="titre-mp">
-      <h2 id="titre-mp">Mon planning — {moi.nom}</h2>
-      <div className="barre">
-        <button type="button" className="secondaire" onClick={() => setDecalage(decalage - 1)}>
-          ← Semaine précédente
+      <h2 id="titre-mp">Ma semaine</h2>
+      <div className="nav-semaine">
+        <button
+          type="button"
+          className="secondaire icone-seule"
+          aria-label="Semaine précédente"
+          onClick={() => setDecalage(decalage - 1)}
+        >
+          <Icone nom="precedent" />
         </button>
-        <p className="semaine-mp">
-          Semaine {parityFromDate(parseIsoDate(lundi.iso))} · {formatDateFr(lundi.iso).slice(0, 5)} →{' '}
-          {formatDateFr(jours[6]!.iso).slice(0, 5)}
+        <p className="semaine-mp" aria-live="polite">
+          Semaine {parityFromDate(parseIsoDate(lundi.iso))}
+          <span>
+            {moisCourt(lundi.iso)} → {moisCourt(jours[6]!.iso)}
+            <span className="visuellement-cache">
+              {' '}
+              ({formatDateFr(lundi.iso).slice(0, 5)} → {formatDateFr(jours[6]!.iso).slice(0, 5)})
+            </span>
+          </span>
         </p>
-        <button type="button" className="secondaire" onClick={() => setDecalage(decalage + 1)}>
-          Semaine suivante →
+        <button
+          type="button"
+          className="secondaire icone-seule"
+          aria-label="Semaine suivante"
+          onClick={() => setDecalage(decalage + 1)}
+        >
+          <Icone nom="suivant" />
         </button>
       </div>
+      {decalage !== 0 && (
+        <button type="button" className="secondaire petit cette-semaine" onClick={() => setDecalage(0)}>
+          Revenir à cette semaine
+        </button>
+      )}
       {!iade && !mar && (
         <p className="note">
           Aucun planning personnel : votre fiche n’appartient ni à l’équipe IADE ni à l’équipe MAR.
@@ -218,8 +248,8 @@ export function MonPlanning({ moi, date, aujourdhui }: { moi: Moi; date: IsoDate
               ))}
             </ul>
             <p className="total">
-              Total de la semaine (hors congés) : <strong>{fmtHours(iade.total)}</strong> · contrat{' '}
-              {iade.contrat} h/sem
+              Total de la semaine (hors congés) : <strong>{fmtHours(iade.total)}</strong> /{' '}
+              {fmtHours(Number(iade.contrat))} au contrat
             </p>
           </>
         )}
