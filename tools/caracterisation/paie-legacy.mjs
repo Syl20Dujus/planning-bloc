@@ -33,7 +33,7 @@ const fx = JSON.parse(readFileSync('packages/domain/src/planning/__fixtures__/pl
 
 // Données fictives ajoutées au scénario.
 const ajouts = {
-  maintenant: '2027-03-15T10:00:00',
+  maintenant: '2027-03-15T10:00:00+01:00', // instant explicite : heure de Paris, quel que soit le fuseau de la machine
   soldesDepart: { Sylvain: '+12:30', Nadia: '-6:15', Alex: '-0:45', Cindy: '+3:00', Thibault: '0:00' },
   ecritures: [
     { id: 'e1', name: 'Sylvain', date: '2027-01-12', kind: 'credit', heures: 5, note: 'fictif' },
