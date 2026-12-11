@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T00:00:00Z",
+  "title": "Design System: Planning Bloc Opératoire",
+  "extensions": {
+    "colorMeta": {
+      "vert-bloc": {
+        "role": "primary",
+        "displayName": "Vert bloc",
+        "canonical": "#0b5d53",
+        "tonalRamp": ["#05302b", "#08453e", "#0b5d53", "#2f7d72", "#5c9e94", "#94c4bc", "#c4e0db", "#e3f1ee"]
+      },
+      "bleu-iade": {
+        "role": "secondary",
+        "displayName": "Bleu IADE",
+        "canonical": "#1f4e8c",
+        "tonalRamp": ["#0e2747", "#163a69", "#1f4e8c", "#4370a8", "#7096c3", "#a3bddc", "#cfdced", "#e9f0f8"]
+      },
+      "violet-mar": {
+        "role": "secondary",
+        "displayName": "Violet MAR",
+        "canonical": "#5e2f78",
+        "tonalRamp": ["#2e173c", "#45235a", "#5e2f78", "#7d5194", "#9e7bb2", "#c4aed2", "#e1d4ea", "#f1e8f7"]
+      },
+      "rouge-alerte": {
+        "role": "tertiary",
+        "displayName": "Rouge alerte",
+        "canonical": "#a3202a",
+        "tonalRamp": ["#4a0e13", "#73161d", "#a3202a", "#c2474f", "#d6777d", "#e8a9ad", "#f4d2d4", "#fbe4e4"]
+      },
+      "ambre-conge": {
+        "role": "tertiary",
+        "displayName": "Ambre congé",
+        "canonical": "#7a4a00",
+        "tonalRamp": ["#3a2300", "#583500", "#7a4a00", "#9c6a1c", "#c09146", "#dcbd83", "#f0dcb4", "#fdf0d5"]
+      },
+      "encre": { "role": "neutral", "displayName": "Encre", "canonical": "#1c2422" },
+      "encre-attenuee": { "role": "neutral", "displayName": "Encre atténuée", "canonical": "#4f5c58" },
+      "fond-salle": { "role": "neutral", "displayName": "Fond salle", "canonical": "#f5f7f6" },
+      "surface": { "role": "neutral", "displayName": "Surface", "canonical": "#ffffff" },
+      "bordure": { "role": "neutral", "displayName": "Bordure", "canonical": "#d3dbd8" },
+      "gris-repos": { "role": "neutral", "displayName": "Gris repos", "canonical": "#eceeed" },
+      "gris-pied": { "role": "neutral", "displayName": "Gris pied", "canonical": "#f0f3f2" },
+      "anneau-focus": { "role": "neutral", "displayName": "Anneau de focus", "canonical": "#f0a000" }
+    },
+    "typographyMeta": {
+      "titre-appli": { "displayName": "Titre appli", "purpose": "Nom de l'application dans l'en-tête." },
+      "titre-carte": { "displayName": "Titre de carte", "purpose": "Jour ou salle en tête de carte." },
+      "corps": { "displayName": "Corps", "purpose": "Texte courant." },
+      "libelle": { "displayName": "Libellé", "purpose": "Étiquettes de champs et notes." },
+      "etiquette": {
+        "displayName": "Étiquette",
+        "purpose": "Spécialités, groupes d'onglets, en-têtes d'affectation."
+      },
+      "chiffre-cle": { "displayName": "Chiffre clé", "purpose": "Horaire du jour et compteurs." },
+      "tableau-dense": { "displayName": "Tableau dense", "purpose": "Grille du planning du mois." }
+    },
+    "shadows": [
+      {
+        "name": "aujourdhui",
+        "value": "inset 0 0 0 2px #0b5d53",
+        "purpose": "Marque le jour courant dans la grille du mois ; seule ombre de l'interface."
+      }
+    ],
+    "focus": [
+      {
+        "name": "anneau-focus",
+        "value": "outline: 3px solid #f0a000; outline-offset: 2px",
+        "purpose": "Focus clavier."
+      }
+    ],
+    "motion": [],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Bouton principal",
+      "kind": "button",
+      "refersTo": "bouton-principal",
+      "description": "Action principale d'un formulaire ou d'une barre.",
+      "html": "<button class=\"ds-btn\">Enregistrer</button>",
+      "css": ".ds-btn { font: 600 1rem system-ui, sans-serif; cursor: pointer; border: 1px solid #0b5d53; background: #0b5d53; color: #fff; border-radius: 8px; padding: 0.4rem 0.8rem; } .ds-btn:hover { background: #08453e; } .ds-btn:active { background: #05302b; } .ds-btn:focus-visible { outline: 3px solid #f0a000; outline-offset: 2px; }"
+    },
+    {
+      "name": "Bouton secondaire",
+      "kind": "button",
+      "refersTo": "bouton-secondaire",
+      "description": "Action secondaire à côté d'un bouton principal.",
+      "html": "<button class=\"ds-btn-sec\">Annuler</button>",
+      "css": ".ds-btn-sec { font: 600 1rem system-ui, sans-serif; cursor: pointer; border: 1px solid #0b5d53; background: #fff; color: #0b5d53; border-radius: 8px; padding: 0.4rem 0.8rem; } .ds-btn-sec:hover { background: #e3f1ee; } .ds-btn-sec:active { background: #c4e0db; } .ds-btn-sec:focus-visible { outline: 3px solid #f0a000; outline-offset: 2px; }"
+    },
+    {
+      "name": "Bouton danger",
+      "kind": "button",
+      "refersTo": "bouton-danger",
+      "description": "Action destructive (retirer une affectation).",
+      "html": "<button class=\"ds-btn-danger\">Retirer</button>",
+      "css": ".ds-btn-danger { font: 600 1rem system-ui, sans-serif; cursor: pointer; border: 1px solid #a3202a; background: #fff; color: #a3202a; border-radius: 8px; padding: 0.4rem 0.8rem; } .ds-btn-danger:hover { background: #fbe4e4; } .ds-btn-danger:active { background: #f4d2d4; } .ds-btn-danger:focus-visible { outline: 3px solid #f0a000; outline-offset: 2px; }"
+    },
+    {
+      "name": "Onglets",
+      "kind": "nav",
+      "refersTo": "onglet-actif",
+      "description": "Navigation principale, onglets regroupés sous un libellé de groupe.",
+      "html": "<nav class=\"ds-onglets\"><span class=\"ds-groupe\">Planning</span><button class=\"ds-onglet ds-actif\">Mon planning</button><button class=\"ds-onglet\">Salles</button></nav>",
+      "css": ".ds-onglets { display: flex; align-items: center; gap: 0.3rem; font-family: system-ui, sans-serif; } .ds-groupe { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: #4f5c58; margin-right: 0.25rem; } .ds-onglet { font: 600 1rem system-ui, sans-serif; cursor: pointer; background: transparent; color: #1c2422; border: 1px solid transparent; border-radius: 8px; padding: 0.4rem 0.8rem; } .ds-onglet:hover { background: #f5f7f6; } .ds-onglet:active { background: #eceeed; } .ds-onglet:focus-visible { outline: 3px solid #f0a000; outline-offset: 2px; } .ds-actif { background: #e3f1ee; color: #0b5d53; border-color: #0b5d53; }"
+    },
+    {
+      "name": "Champ",
+      "kind": "input",
+      "refersTo": "champ",
+      "description": "Champ de saisie avec libellé au-dessus.",
+      "html": "<label class=\"ds-label\">Date<input class=\"ds-input\" type=\"date\"></label>",
+      "css": ".ds-label { display: flex; flex-direction: column; gap: 0.2rem; font: 600 0.9rem system-ui, sans-serif; color: #1c2422; } .ds-input { font: 400 1rem system-ui, sans-serif; border: 1px solid #d3dbd8; border-radius: 8px; padding: 0.4rem 0.6rem; background: #fff; color: #1c2422; } .ds-input:hover { border-color: #4f5c58; } .ds-input:focus-visible { outline: 3px solid #f0a000; outline-offset: 2px; }"
+    },
+    {
+      "name": "Badges",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "États d'une journée : férié, absence, échange, MAR.",
+      "html": "<span class=\"ds-badge\">Repos</span> <span class=\"ds-badge ds-ferie\">Férié</span> <span class=\"ds-badge ds-absence\">Congé</span> <span class=\"ds-badge ds-mar\">MAR</span>",
+      "css": ".ds-badge { display: inline-block; font: 600 0.85rem system-ui, sans-serif; background: #eceeed; color: #1c2422; border-radius: 6px; padding: 0.15rem 0.5rem; } .ds-ferie { background: #fbe4e4; color: #a3202a; } .ds-absence { background: #fdf0d5; color: #7a4a00; } .ds-mar { background: #f1e8f7; color: #5e2f78; }"
+    },
+    {
+      "name": "Carte salle",
+      "kind": "card",
+      "refersTo": "carte",
+      "description": "Une salle du jour : spécialité, chirurgien, IADE et MAR ; tireté rouge si à pourvoir.",
+      "html": "<article class=\"ds-carte\"><h3 class=\"ds-titre\">Salle 4</h3><span class=\"ds-spec\">ORTHO</span><p class=\"ds-chir\">Chirurgien A.</p><span class=\"ds-manquant\">IADE à pourvoir</span></article>",
+      "css": ".ds-carte { font-family: system-ui, sans-serif; color: #1c2422; background: #fff; border: 1px solid #d3dbd8; border-left: 5px solid #0b5d53; border-radius: 12px; padding: 0.9rem 1rem; max-width: 16rem; } .ds-titre { margin: 0 0 0.5rem; font-size: 1rem; font-weight: 700; } .ds-spec { display: inline-block; font-size: 0.75rem; font-weight: 800; border: 1px solid #1f4e8c; border-left-width: 4px; border-radius: 6px; padding: 0.05rem 0.4rem; } .ds-chir { font-weight: 700; margin: 0.25rem 0; } .ds-manquant { display: inline-block; font-weight: 700; font-size: 0.85rem; border: 2px dashed currentColor; border-radius: 6px; padding: 0.05rem 0.4rem; color: #1f4e8c; }"
+    },
+    {
+      "name": "Jour de Mon planning",
+      "kind": "custom",
+      "refersTo": "carte",
+      "description": "Signature : horaire en chiffre clé puis bloc d'affectation sur gris pied.",
+      "html": "<article class=\"ds-jour\"><h3 class=\"ds-jt\">mardi 15 décembre</h3><p class=\"ds-h\"><strong>18H</strong>7h45 → 18h00</p><div class=\"ds-aff\"><div class=\"ds-afft\"><span>Salle 4</span><span>Bloc</span></div>Orthopédie · MAR Dr B.</div></article>",
+      "css": ".ds-jour { font-family: system-ui, sans-serif; color: #1c2422; background: #fff; border: 1px solid #d3dbd8; border-radius: 12px; padding: 0.9rem 1rem; max-width: 15rem; } .ds-jt { margin: 0 0 0.5rem; font-size: 1rem; text-transform: capitalize; } .ds-h { margin: 0; } .ds-h strong { font-size: 1.4rem; margin-right: 0.4rem; color: #0b5d53; } .ds-aff { border-left: 4px solid #0b5d53; border-radius: 8px; padding: 0.4rem 0.6rem; margin-top: 0.5rem; background: #f0f3f2; } .ds-afft { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 700; color: #4f5c58; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Le tableau de service",
+    "overview": "L'interface est la version numérique du tableau affiché en salle de pause du bloc : on doit y lire en un coup d'œil où l'on travaille, avec qui et jusqu'à quelle heure. Chaque case a un sens, et la couleur porte l'information plutôt que de décorer : vert bloc pour le poste et l'action, bleu pour les IADE, violet pour les MAR, ambre pour congés et vacances, rouge pour fériés et manques. Ce qui n'est pas une information (repos, week-end, case vide) s'efface en gris.\n\nLe fond gris-vert très clair évoque la salle, les cartes blanches à filet fin sont les cases du tableau. Pas d'ombre, pas de dégradé, pas d'illustration : la profondeur vient des aplats et des bordures. Les éditeurs y trouvent la densité d'une grille mensuelle sur PC ; les lecteurs, sur téléphone, une carte par jour qui va à l'essentiel.",
+    "keyCharacteristics": [
+      "La couleur code un rôle ou un état, jamais un ornement.",
+      "Plat : aplats, filets de 1px et liserés latéraux, aucune ombre portée.",
+      "Police système, graisses fortes (700–800) pour les noms, postes et horaires.",
+      "Grilles fluides `auto-fill`, sans point de rupture.",
+      "Contrastes AA vérifiés par axe ; anneau de focus ambre bien visible."
+    ],
+    "rules": [
+      {
+        "name": "The One Role, One Color Rule",
+        "body": "Bleu = IADE, violet = MAR, partout : un nouvel écran n'emploie jamais ces deux couleurs pour autre chose.",
+        "section": "colors"
+      },
+      {
+        "name": "The Voile Rule",
+        "body": "Un état coloré s'affiche en texte foncé sur son propre voile clair (rouge sur voile rouge, ambre sur voile ambre), jamais en texte blanc sur aplat saturé, sauf pour le bouton principal.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flat Board Rule",
+        "body": "Pas de `box-shadow` décoratif ni de dégradé : si un élément doit ressortir, il change de fond, de bordure ou de liseré.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do réserver le bleu IADE (#1f4e8c) aux IADE et le violet MAR (#5e2f78) aux MAR, sur tous les écrans.",
+      "Do afficher un état en texte foncé sur son voile (#a3202a sur #fbe4e4, #7a4a00 sur #fdf0d5).",
+      "Do mettre en avant le poste et l'horaire (700, 1.4rem, vert bloc) : c'est ce qu'on cherche sur le tableau.",
+      "Do signaler un manque par un tireté plutôt qu'une icône.",
+      "Do garder l'anneau de focus ambre de 3px (#f0a000) sur tout élément interactif.",
+      "Do vérifier les contrastes AA avec axe pour toute nouvelle couleur."
+    ],
+    "donts": [
+      "Don't ajouter d'ombre portée, de dégradé ou d'illustration décorative.",
+      "Don't introduire une police web ou une deuxième famille de caractères.",
+      "Don't employer une couleur sans signification métier ou d'état.",
+      "Don't colorer les repos, week-ends ou cases vides autrement qu'en gris repos (#eceeed) et encre atténuée.",
+      "Don't afficher de coordonnées personnelles dans les maquettes ou exemples."
+    ]
+  }
+}
