@@ -31,9 +31,48 @@
 - `packages/domain/src/comptes` : modes autorisés par équipe, éditeur, personnes non retirables, mot de passe
   temporaire, comptes de référence ; tests de caractérisation générés depuis l'ancien `js/12-comptes.js`
   (`tools/caracterisation/comptes-legacy.mjs`).
+- Étape 5a — `apps/web` : écrans en lecture portés de `js/09-ecrans.js`, `js/10-planning-mois.js` et de la fin de
+  `js/12-comptes.js` : connexion, changement obligatoire du mot de passe temporaire (ou à la demande), déconnexion ;
+  barre d'onglets selon le mode de la personne ; salles du jour (bloc, coro, endoscopie) par demi-journée ; planning
+  global du jour ou de la semaine (vacances scolaires, fériés) ; planning du mois IADE / MAR (ligne « Postes sans
+  IADE » réservée aux éditeurs, ouverture d'un jour) ; « Mon planning » (semaine IADE ou MAR). Les écrans non encore
+  portés annoncent leur étape. Tests de composants (Vitest + Testing Library) et parcours Playwright + axe contre
+  l'API sur base en mémoire (`pnpm --filter @planning/api e2e`, comptes de test fictifs).
+- Étape 5b — édition des plannings par les éditeurs (portée de `js/09-ecrans.js`, du formulaire « Programmation »
+  de `js/99-demarrage.js` et de `flagsText` de `js/07-conges.js`) :
+  - `packages/domain/src/edition` : menus d'affectation (chirurgien, personnel d'une case datée regroupé par situation
+    avec horaire, demandes et échanges, personnel du gabarit), affectation d'une case datée (refus le week-end, les
+    jours fériés et sur le planning réel), programmation récurrente, suppression d'une modification, gabarit modifié
+    case par case (`CasesGabarit`, fusionné au gabarit de référence ; le moteur lit `etat.gabarit`), conformité du
+    jour, présence des IADE et demandes en attente, tableaux d'équipe et de compétences.
+  - `apps/api` : état du planning servi et enregistré par l'API (`GET /api/planning`, `POST /api/planning/affectations`,
+    `POST|DELETE /api/planning/modifications`, `POST /api/planning/gabarit`), réservé aux éditeurs en écriture ; le
+    serveur relit la case et applique lui-même les règles métier ; modifications sérialisées ; journal des
+    modifications en base (`GET /api/planning/journal`, éditeurs). Tables `planning_donnees` et `journal`
+    (migration `0001_planning`).
+  - `apps/web` : menus d'édition sur les salles (avec repères éditeur et remplaçants compatibles pour un poste à
+    pourvoir), écrans Programmation, Planning types, Conformité, Vue d'ensemble, Équipe IADE, Compétences IADE / MAR ;
+    les écrans partent désormais de l'état servi par l'API.
+  - Différences assumées avec l'ancienne appli : la suppression d'une modification est journalisée ; la valeur en
+    cours n'apparaît plus deux fois dans le menu du chirurgien.
+  - Reportés à l'étape 6 (dépendent de js/04, 06, 08) : fiche personne (« Mon contrat »), tableau d'ancienneté et heures
+    dues par mois, carte de la répartition automatique et ajustement du roulement dans Conformité, règles MAR de la
+    semaine, écran Historique.
+- `packages/domain/src/ecrans` : règles des écrans, sans HTML — onglets visibles par mode (`ongletsVisibles`), données
+  du planning du mois (`pmData`), semaine de « Mon planning » (`semaineIade`, `semaineMar`, `mpAssignments`,
+  `ferieStatusIade`, `souhaitFor`), vues de salles (`jourSalles`, `vueGlobaleJour`, `vueGlobaleSemaine`) ;
+  `referentiels/mar.ts` : vacations et statuts MAR repris de `js/08-mar.js`. Caractérisation de `pmData` et des
+  onglets contre l'ancien code (`tools/caracterisation/ecrans-legacy.mjs`).
+- `PRODUCT.md` et `DESIGN.md` (avec `.impeccable/design.json`) : utilisateurs, principes produit et système visuel
+  existant (« Le tableau de service »), décrits avec la skill Impeccable (`.claude/skills/impeccable`).
+- Téléphone (moins de 40rem) : barre basse « Ma semaine / Mois / Demandes / Plus » ; « Plus » ouvre la liste complète
+  des écrans et les actions du compte (`ongletsPrincipaux`).
+- « Mon planning » : le jour courant est marqué « Aujourd’hui » et amené à l'écran à l'ouverture.
 
 ### Modifié
 
+- À la connexion, un lecteur arrive sur « Mon planning » et un éditeur sur « Bloc général » (`ongletInitial`) ;
+  l'ancienne appli ouvrait toujours « Bloc général ».
 - Mots de passe : argon2id côté serveur au lieu de SHA-256 dans le navigateur ; les empreintes SHA-256 de l'ancienne
   appli restent acceptées une fois puis sont converties, sauf celles des mots de passe de démonstration (« demo »).
 - Mot de passe choisi : 8 caractères au moins (l'ancienne appli acceptait tout mot de passe non vide).

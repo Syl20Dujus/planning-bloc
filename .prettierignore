@@ -2,3 +2,4 @@ pnpm-lock.yaml
 coverage
 dist
 __fixtures__
+.claude

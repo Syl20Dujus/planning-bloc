@@ -11,6 +11,7 @@ export default tseslint.config(
       '**/node_modules/**',
       '**/playwright-report/**',
       '**/test-results/**',
+      '.claude/**', // skills tiers (Impeccable), non maintenus ici
     ],
   },
   js.configs.recommended,

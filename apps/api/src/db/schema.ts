@@ -35,4 +35,30 @@ export const sessions = sqliteTable('sessions', {
   expireLe: integer('expire_le').notNull(),
 });
 
+/**
+ * Données du planning modifiées par les éditeurs, une ligne par partie (`overrides`, `casesGabarit`), en JSON.
+ * Le reste du planning vient des référentiels du paquet métier.
+ */
+export const planningDonnees = sqliteTable('planning_donnees', {
+  cle: text('cle').primaryKey(),
+  valeur: text('valeur', { mode: 'json' }).notNull(),
+  modifieLe: text('modifie_le')
+    .notNull()
+    .default(sql`CURRENT_TIMESTAMP`),
+});
+
+/** Journal des modifications (onglet Historique de l'ancienne appli). */
+export const journal = sqliteTable('journal', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  horodatage: text('horodatage')
+    .notNull()
+    .default(sql`CURRENT_TIMESTAMP`),
+  personneId: integer('personne_id').references(() => personnes.id, { onDelete: 'set null' }),
+  /** Libellé du mode de l'auteur au moment de la modification. */
+  role: text('role').notNull(),
+  /** iade, mar ou chir. */
+  cat: text('cat').notNull(),
+  texte: text('texte').notNull(),
+});
+
 export type Personne = typeof personnes.$inferSelect;

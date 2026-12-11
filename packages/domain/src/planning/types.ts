@@ -6,7 +6,7 @@
 import type { IsoDate, Parite } from '../calendrier/dates.js';
 import type { MatriceCompetences } from '../referentiels/competences.js';
 import type { Iade, Membre } from '../referentiels/equipes.js';
-import type { Demi, Jour } from '../referentiels/gabarit.js';
+import type { Demi, Gabarit, Jour } from '../referentiels/gabarit.js';
 import type { Chirurgien } from '../referentiels/specialites.js';
 
 export type TypePersonnel = 'iade' | 'mar';
@@ -151,6 +151,8 @@ export interface EtatPlanning {
   readonly reel: PlanningReel;
   readonly reelJours: Readonly<Record<IsoDate, JourTableur>>;
   readonly ficheCorrections: Readonly<Record<string, CorrectionFiche>>;
+  /** Gabarit modifié dans « Planning types » : par défaut celui des référentiels (`PLANNING`). */
+  readonly gabarit?: Gabarit;
   /** Listes modifiables par les éditeurs : par défaut celles des référentiels. */
   readonly iadeTeam?: readonly Iade[];
   readonly marTeam?: readonly Membre[];

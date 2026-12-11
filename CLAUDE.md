@@ -25,13 +25,23 @@ Plan en 7 étapes : voir `docs/architecture.md` (tableau de correspondance). Une
 ## État
 
 - Étapes 1 (socle), 2 (référentiels, import tableur), 3 (js/03 → 05 → `packages/domain/src/planning`) et
-  4 (js/12 → `apps/api` + `packages/domain/src/comptes`) : faites. Prochaine : étape 5 — js/09, 10 → `apps/web` (écrans).
+  4 (js/12 → `apps/api` + `packages/domain/src/comptes`) : faites. Étape 5 : 5a (écrans en lecture, connexion,
+  « Mon planning », `packages/domain/src/ecrans`) et 5b (édition : menus d'affectation, programmation, planning types,
+  conformité, vue d'ensemble, équipe, compétences ; `packages/domain/src/edition`, routes `/api/planning*`) faites.
+  Prochaine : étape 6 (js/06, 07, 08, 11, 13, 14), avec ce que la 5b a reporté : fiche personne, ancienneté et heures
+  dues, carte de répartition auto / ajustement du roulement / règles MAR dans Conformité, Historique.
+- État du planning : l'API enregistre `DonneesPlanning` (modifications + `casesGabarit`) dans `planning_donnees` ;
+  le web le charge via `FournisseurPlanning` (`apps/web/src/planning.tsx`) puis `etatDepuisDonnees` → `creerPlanning`.
+  Écriture : le navigateur n'envoie que l'intention, le serveur rejoue la règle du domaine. Le reste de l'état (demandes,
+  échanges, réel) part encore de `ETAT_VIDE` (étape 6).
+- Web : `App` (session) → `Connexion` / `ChangementMotDePasse` / `Coquille` (onglets = `ongletsVisibles(mode)`,
+  onglets non portés = message « prochaine étape »). E2E : Playwright lance `pnpm --filter @planning/api e2e`
+  (base en mémoire, comptes fictifs de `apps/web/e2e/comptes.ts`) et `vite preview` avec proxy `/api`.
 - Planning daté : `creerPlanning(etat)` (moteur.ts) regroupe les fonctions mutuellement récursives de l'ancienne appli ;
   l'état n'est jamais modifié. js/03 → 05 lisent aussi des globaux de 06 → 13 : le script de caractérisation charge
   01 → 08, 10 et 13. Données « réel » des tests = synthétiques (pas d'absences réelles dans le dépôt).
 - Comptes : sessions par cookie httpOnly (`/api/auth/*`), droits = `estEditeur(mode)`, fiches `/api/personnes`.
   Coordonnées personnelles en base seulement, renvoyées aux éditeurs et à la personne elle-même.
-  « Mon planning » (fin de js/12) reste à faire côté web.
 - Caractérisation : `tests/reference.json` = empreintes d'écrans, inutilisable pour le métier. Méthode : exécuter l'ancien
   fichier js/ dans une VM Node et figer ses sorties (modèle : `tools/caracterisation/donnees-legacy.mjs`).
   Les fichiers js/ dépendent des précédents (globaux) : charger 01, 02… avant le fichier porté.
