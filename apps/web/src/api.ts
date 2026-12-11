@@ -5,7 +5,11 @@ import type {
   NouvelleDemande,
   Categorie,
   DemandeAffectation,
+  DonneesPaie,
   DonneesPlanning,
+  DonneesReel,
+  GenreEcriture,
+  IsoDate,
   Mode,
   NouvelleProgrammation,
   PositionGabarit,
@@ -141,3 +145,50 @@ export const deciderSouhaitApi = (id: number | string, decision: 'accepté' | 'r
 
 export const configurerSouhaitsApi = (c: Partial<ConfigSouhaits>) =>
   envoyer('/api/souhaits/config', 'PUT', c);
+
+// ===================== PAIE (étape 6b) =====================
+
+/** Planning réel importé des tableurs (vide tant qu'il n'est pas chargé en base). */
+export const lireReel = () => appeler<{ reel: DonneesReel }>('/api/reel').then((r) => r.reel);
+
+/** Date d'entrée et reprise d'ancienneté d'un IADE (fiche en base). */
+export interface EntreeIade {
+  readonly dateEntree: IsoDate | '';
+  readonly anciennetePrecedente: number;
+}
+
+/** Paie vue par le compte connecté : tout pour un cadre IADE, ses propres données pour un IADE lecteur. */
+export interface ReponsePaie {
+  readonly paie: DonneesPaie;
+  readonly entrees: Readonly<Record<string, EntreeIade>>;
+}
+
+const envoyerPaie = (chemin: string, method: string, corps?: unknown) =>
+  appeler<ReponsePaie>(chemin, { method, ...(corps === undefined ? {} : { body: JSON.stringify(corps) }) });
+
+export const lirePaieApi = () => envoyerPaie('/api/paie', 'GET');
+
+export const ajouterEcritureApi = (x: {
+  name: string;
+  date: string;
+  kind: GenreEcriture;
+  heures: number;
+  note: string;
+}) => envoyerPaie('/api/paie/ecritures', 'POST', x);
+
+export const supprimerEcritureApi = (id: string | number) =>
+  envoyerPaie(`/api/paie/ecritures/${encodeURIComponent(String(id))}`, 'DELETE');
+
+export const fixerSoldeDepartApi = (name: string, solde: string) =>
+  envoyerPaie('/api/paie/soldes-depart', 'PUT', { name, solde });
+
+export const cloturerMoisApi = (ym: string) => envoyerPaie('/api/paie/clotures', 'POST', { ym });
+
+export const rouvrirMoisApi = (ym: string) => envoyerPaie(`/api/paie/clotures/${ym}`, 'DELETE');
+
+export const viserReleveApi = (ym: string, name: string, vise: boolean) =>
+  envoyerPaie('/api/paie/visas', 'PUT', { ym, name, vise });
+
+/** Correction d'une case de la fiche horaire (rend les données du planning). */
+export const corrigerFicheApi = (date: string, name: string, saisie: string) =>
+  envoyer('/api/planning/fiche', 'PUT', { date, name, saisie });

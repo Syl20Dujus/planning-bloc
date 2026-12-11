@@ -968,3 +968,204 @@ details > summary {
   margin: 0.75rem 0 0.5rem;
   font-weight: 600;
 }
+
+/* ---------- paie : Mon contrat, Compta, Alertes (étape 6b) ---------- */
+.bloc {
+  display: block;
+}
+
+.majuscule::first-letter {
+  text-transform: uppercase;
+}
+
+.carte.bord-ambre {
+  border-left: 4px solid var(--ambre);
+}
+
+.carte.bord-primaire {
+  border-left: 4px solid var(--primaire);
+}
+
+.carte.bord-danger,
+.carte.alerte-danger {
+  border-left: 4px solid var(--danger);
+}
+
+.carte.alerte-ambre {
+  border-left: 4px solid var(--ambre);
+  background: var(--ambre-fond);
+}
+
+.carte.alerte-danger h3 {
+  color: var(--danger);
+}
+
+.liste-simple {
+  margin: 0.4rem 0;
+  padding-left: 1rem;
+}
+
+.selecteur-personne {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.entete-personne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.semaine-type {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(4.5rem, 1fr));
+  gap: 0.4rem;
+}
+
+.semaine-type li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.semaine-type li.repos {
+  background: #eceeed;
+  color: var(--attenue);
+}
+
+.carte.regle {
+  background: var(--primaire-fond);
+}
+
+.compteur strong {
+  font-size: 1.25rem;
+}
+
+.compteur .unite {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--attenue);
+}
+
+.carte.ecriture {
+  border-left: 4px solid var(--bordure);
+}
+
+.carte.ecriture-credit {
+  border-left-color: var(--primaire);
+}
+
+.carte.ecriture-paiement {
+  border-left-color: var(--iade);
+}
+
+.carte.ecriture-recup {
+  border-left-color: var(--ambre);
+}
+
+.ecart-plus {
+  color: var(--primaire);
+  font-weight: 700;
+}
+
+.ecart-moins {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.ecart-neutre {
+  color: var(--attenue);
+  font-weight: 700;
+}
+
+.tableau.paie td {
+  min-width: 7rem;
+}
+
+.case-visa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+}
+
+/* fiche horaire : une colonne arrivée / départ / total par IADE */
+.tableau.fiche {
+  min-width: 0;
+  font-size: 0.72rem;
+}
+
+.tableau.fiche th,
+.tableau.fiche td {
+  padding: 0.15rem 0.3rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tableau.fiche tbody th {
+  text-align: left;
+  border-left-width: 1px;
+}
+
+.tableau.fiche .fc-l {
+  border-left: 2px solid var(--attenue);
+}
+
+.tableau.fiche .fc-tt {
+  font-weight: 700;
+}
+
+.tableau.fiche .fc-we td,
+.tableau.fiche .fc-we th {
+  background: #eceeed;
+}
+
+.tableau.fiche .fc-lundi td,
+.tableau.fiche .fc-lundi th {
+  border-top: 2px solid var(--attenue);
+}
+
+.tableau.fiche .fc-ec {
+  color: var(--danger);
+}
+
+.tableau.fiche .fc-ed {
+  outline: 2px dashed var(--primaire);
+  outline-offset: -2px;
+}
+
+.tableau.fiche .fc-h,
+.tableau.fiche .fc-st,
+.tableau.fiche .fc-vide {
+  cursor: pointer;
+}
+
+.tableau.fiche .fc-est {
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.tableau.fiche .fc-tot th,
+.tableau.fiche .fc-tot td {
+  border-top: 2px solid var(--encre);
+  font-weight: 700;
+}
+
+.pm-legende span {
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+}
+
+.correction-fiche {
+  max-width: 30rem;
+}
