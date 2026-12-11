@@ -485,7 +485,6 @@ label {
 }
 
 .carte.jour h3 {
-  text-transform: capitalize;
   font-size: 1rem;
 }
 
@@ -548,6 +547,54 @@ label {
 
 .semaine-mp {
   font-weight: 700;
+  margin: 0;
+}
+
+/* Navigation de semaine : ‹ libellé › sur une seule ligne. */
+.nav-semaine {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 26rem;
+  margin-bottom: 0.75rem;
+}
+.nav-semaine .semaine-mp {
+  flex: 1;
+  text-align: center;
+  line-height: 1.25;
+}
+.nav-semaine .semaine-mp > span {
+  display: block;
+  font-weight: 400;
+  color: var(--attenue);
+}
+button.icone-seule {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+}
+button.cette-semaine {
+  margin: 0 0 0.75rem;
+}
+
+/* Jour sans information : une ligne (date + badge). */
+.carte.jour.compacte {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+  padding: 0.45rem 0.8rem;
+  align-self: start;
+}
+.carte.jour.compacte h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.carte.jour.compacte .badge {
   margin: 0;
 }
 
@@ -773,4 +820,151 @@ button.danger {
   .carte.jour {
     scroll-margin: 1rem 0 calc(4.5rem + env(safe-area-inset-bottom));
   }
+}
+
+/* ---------- demandes, échanges, souhaits (étape 6a) ---------- */
+button.danger {
+  background: var(--surface);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+button.danger-plein {
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+.pleine-largeur {
+  grid-column: 1 / -1;
+}
+
+.carte-tete {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.carte.demande h4 {
+  margin: 0;
+}
+
+.carte.demande.bord-iade {
+  border-left: 5px solid var(--iade);
+}
+
+.carte.demande.bord-mar {
+  border-left: 5px solid var(--mar);
+}
+
+.type-demande {
+  font-weight: 600;
+  margin: 0.4rem 0 0.1rem;
+}
+
+.statut {
+  border-radius: 6px;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.statut.valide {
+  background: var(--primaire-fond);
+  color: var(--primaire);
+}
+
+.statut.attente {
+  background: var(--ambre-fond);
+  color: var(--ambre);
+}
+
+.statut.refuse {
+  background: var(--danger-fond);
+  color: var(--danger);
+}
+
+.impact {
+  font-size: 0.9rem;
+  background: var(--primaire-fond);
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+}
+
+.impact.alerte {
+  background: var(--danger-fond);
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+
+.carte.recueil.ouvert {
+  border-left: 5px solid var(--primaire);
+}
+
+.carte.recueil.clos {
+  border-left: 5px solid var(--danger);
+}
+
+.carte.recueil h3 {
+  margin-top: 0;
+}
+
+.parametres {
+  margin: 0.75rem 0;
+}
+
+.calendrier-absences {
+  max-width: 28rem;
+}
+
+.cal-grille {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.cal-dow {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--attenue);
+}
+
+button.cal-jour {
+  background: var(--surface);
+  color: var(--encre);
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  padding: 0.2rem 0.1rem;
+  min-height: 2.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+button.cal-jour.ferie {
+  background: var(--danger-fond);
+}
+
+button.cal-jour.choisi {
+  border: 2px solid var(--primaire);
+  font-weight: 800;
+}
+
+.cal-info {
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: var(--danger);
+}
+
+.cal-info.abs {
+  color: var(--ambre);
+}
+
+details > summary {
+  cursor: pointer;
+  margin: 0.75rem 0 0.5rem;
+  font-weight: 600;
 }

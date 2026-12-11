@@ -130,6 +130,8 @@ describe('coquille', () => {
     ]);
     expect(within(nav).getByRole('button', { name: 'Mon planning' })).toHaveAttribute('aria-current', 'page');
     await u.click(within(nav).getByRole('button', { name: 'Échanges' }));
+    expect(await screen.findByRole('heading', { name: 'Proposer un échange' })).toBeInTheDocument();
+    await u.click(within(nav).getByRole('button', { name: 'Légende' }));
     expect(screen.getByText(/sera repris à une prochaine étape/)).toBeInTheDocument();
   });
 
@@ -194,7 +196,7 @@ describe('coquille', () => {
         .map((b) => b.textContent),
     ).toEqual(['Ma semaine', 'Mois', 'Demandes', 'Plus']);
     expect(within(barre).getByRole('button', { name: 'Ma semaine' })).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByRole('heading', { name: 'Mon planning — Sylvain' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Ma semaine' })).toBeInTheDocument();
     // Liste complète et actions du compte repliées derrière « Plus ».
     expect(screen.queryByRole('navigation', { name: 'Écrans' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Se déconnecter' })).toBeNull();

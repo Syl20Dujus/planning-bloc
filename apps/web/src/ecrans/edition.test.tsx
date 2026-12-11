@@ -77,8 +77,8 @@ describe('Salles (éditeur)', () => {
   it('poste à pourvoir : remplaçants compatibles proposés', async () => {
     const vide = modifierCaseGabarit({}, { parity: PARITE, day: 'lundi', demi: 'matin', roomId: 's1' }, { type: 'personnel', valeur: '' }).cases; // prettier-ignore
     const appels = simulerApi({
-      'GET /api/planning': ok({ overrides: [], casesGabarit: vide }),
-      'POST /api/planning/affectations': ok({ overrides: [], casesGabarit: vide }),
+      'GET /api/planning': ok({ ...DONNEES_VIDES, casesGabarit: vide }),
+      'POST /api/planning/affectations': ok({ ...DONNEES_VIDES, casesGabarit: vide }),
     });
     const u = userEvent.setup();
     avecDonnees(<Salles secteur="bloc" date={LUNDI} onDate={() => {}} editeur />);
@@ -129,6 +129,7 @@ describe('Programmation', () => {
   it('correction du jour (répartition automatique) et refus', async () => {
     simulerApi({
       'GET /api/planning': ok({
+        ...DONNEES_VIDES,
         overrides: [{ id: 'a', once: true, manual: true, sector: null, roomId: 's3', weekday: 'mardi', demi: 'matin', parity: 'impaire', effectiveFrom: '2027-01-05', chir: 'Berges', staff: 'Nadia', staffType: 'iade' }], // prettier-ignore
         casesGabarit: {},
       }),
@@ -156,7 +157,7 @@ describe('Planning types', () => {
     const appels = simulerApi({
       'GET /api/planning': ok(DONNEES_VIDES),
       'POST /api/planning/gabarit': (corps) =>
-        ok((corps as { action: { type: string } }).action.type === 'basculer' ? { overrides: [], casesGabarit: bascule } : DONNEES_VIDES), // prettier-ignore
+        ok((corps as { action: { type: string } }).action.type === 'basculer' ? { ...DONNEES_VIDES, casesGabarit: bascule } : DONNEES_VIDES), // prettier-ignore
     });
     const u = userEvent.setup();
     avecDonnees(<PlanningTypes />);
@@ -202,7 +203,7 @@ describe('suivi', () => {
 
   it('conformité : salle ouverte sans personnel', async () => {
     const vide = modifierCaseGabarit({}, { parity: PARITE, day: 'lundi', demi: 'matin', roomId: 's1' }, { type: 'personnel', valeur: '' }).cases; // prettier-ignore
-    simulerApi({ 'GET /api/planning': ok({ overrides: [], casesGabarit: vide }) });
+    simulerApi({ 'GET /api/planning': ok({ ...DONNEES_VIDES, casesGabarit: vide }) });
     avecDonnees(<Conformite date={LUNDI} onDate={() => {}} />);
     expect(
       await screen.findByText('Manque un IADE en salle Salle 1 sur le créneau matin.'),
