@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   GROUPES_ONGLETS,
   ONGLETS,
   estEditeur,
+  ongletInitial,
+  ongletsPrincipaux,
   ongletsVisibles,
   secteurDeOnglet,
   toIso,
@@ -11,6 +13,7 @@ import {
   type Onglet,
 } from '@planning/domain';
 import type { Moi } from '../api';
+import { Icone, LIBELLES_COURTS, useTelephone } from '../composants/navigation';
 import { FournisseurPlanning } from '../planning';
 import { Conformite } from './Conformite';
 import { Competences, EquipeIade } from './Equipes';
@@ -39,7 +42,11 @@ const PORTES: readonly Onglet[] = [
   'programmation',
 ];
 
-/** Application connectée : en-tête, onglets autorisés par le mode de la personne, écran courant. */
+/**
+ * Application connectée : en-tête, onglets autorisés par le mode de la personne, écran courant.
+ * Sur téléphone, les onglets passent dans une barre basse (trois écrans principaux + « Plus », qui ouvre la liste
+ * complète et les actions du compte).
+ */
 export function Coquille({
   moi,
   aujourdhui,
@@ -52,13 +59,42 @@ export function Coquille({
   onChangerMotDePasse: () => void;
 }) {
   const visibles = ongletsVisibles(moi.mode);
-  const [onglet, setOnglet] = useState<Onglet>('bloc');
+  const [onglet, setOnglet] = useState<Onglet>(() => ongletInitial(moi.mode));
   const [date, setDate] = useState<IsoDate>(toIso(aujourdhui));
+  const [menuOuvert, setMenuOuvert] = useState(false);
+  const telephone = useTelephone();
   const editeur = estEditeur(moi.mode);
-  const actif = visibles.includes(onglet) ? onglet : 'bloc';
+  const actif = visibles.includes(onglet) ? onglet : ongletInitial(moi.mode);
   const libelle = ONGLETS.find((o) => o.id === actif)!.label;
   const groupes = Object.keys(GROUPES_ONGLETS) as GroupeOnglets[];
   const secteur = secteurDeOnglet(actif);
+  const principaux = ongletsPrincipaux(moi.mode);
+
+  useEffect(() => {
+    if (!menuOuvert) return;
+    const surTouche = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOuvert(false);
+    };
+    window.addEventListener('keydown', surTouche);
+    return () => window.removeEventListener('keydown', surTouche);
+  }, [menuOuvert]);
+
+  const ouvrir = (o: Onglet) => {
+    setOnglet(o);
+    setMenuOuvert(false);
+    if (telephone) window.scrollTo(0, 0);
+  };
+
+  const actionsCompte = (
+    <div className="actions">
+      <button type="button" className="secondaire" onClick={onChangerMotDePasse}>
+        Changer le mot de passe
+      </button>
+      <button type="button" className="secondaire" onClick={onDeconnexion}>
+        Se déconnecter
+      </button>
+    </div>
+  );
 
   return (
     <FournisseurPlanning>
@@ -70,39 +106,42 @@ export function Coquille({
             {editeur ? '' : ' (lecture seule)'}
           </p>
         </div>
-        <div className="actions">
-          <button type="button" className="secondaire" onClick={onChangerMotDePasse}>
-            Changer le mot de passe
-          </button>
-          <button type="button" className="secondaire" onClick={onDeconnexion}>
-            Se déconnecter
-          </button>
-        </div>
+        {!telephone && actionsCompte}
       </header>
-      <nav className="onglets" aria-label="Écrans">
-        {groupes.map((g) => {
-          const liste = ONGLETS.filter((o) => o.groupe === g && visibles.includes(o.id));
-          if (!liste.length) return null;
-          return (
-            <div key={g} className="groupe-onglets" role="group" aria-label={GROUPES_ONGLETS[g]}>
+      {(!telephone || menuOuvert) && (
+        <nav className={telephone ? 'onglets panneau-plus' : 'onglets'} id="menu-ecrans" aria-label="Écrans">
+          {groupes.map((g) => {
+            const liste = ONGLETS.filter((o) => o.groupe === g && visibles.includes(o.id));
+            if (!liste.length) return null;
+            return (
+              <div key={g} className="groupe-onglets" role="group" aria-label={GROUPES_ONGLETS[g]}>
+                <span className="libelle-groupe" aria-hidden="true">
+                  {GROUPES_ONGLETS[g]}
+                </span>
+                {liste.map((o) => (
+                  <button
+                    key={o.id}
+                    type="button"
+                    aria-current={o.id === actif ? 'page' : undefined}
+                    className={o.id === actif ? 'onglet actif' : 'onglet'}
+                    onClick={() => ouvrir(o.id)}
+                  >
+                    {o.label}
+                  </button>
+                ))}
+              </div>
+            );
+          })}
+          {telephone && (
+            <div className="groupe-onglets" role="group" aria-label="Compte">
               <span className="libelle-groupe" aria-hidden="true">
-                {GROUPES_ONGLETS[g]}
+                Compte
               </span>
-              {liste.map((o) => (
-                <button
-                  key={o.id}
-                  type="button"
-                  aria-current={o.id === actif ? 'page' : undefined}
-                  className={o.id === actif ? 'onglet actif' : 'onglet'}
-                  onClick={() => setOnglet(o.id)}
-                >
-                  {o.label}
-                </button>
-              ))}
+              {actionsCompte}
             </div>
-          );
-        })}
-      </nav>
+          )}
+        </nav>
+      )}
       <main className="contenu">
         <h1 className="visuellement-cache">Planning Bloc Opératoire — {libelle}</h1>
         {secteur && <Salles key={secteur} secteur={secteur} date={date} onDate={setDate} editeur={editeur} />}
@@ -115,11 +154,11 @@ export function Coquille({
             aujourdhui={toIso(aujourdhui)}
             onOuvrirJour={(iso) => {
               setDate(iso);
-              setOnglet('bloc');
+              ouvrir('bloc');
             }}
           />
         )}
-        {actif === 'monplanning' && <MonPlanning moi={moi} date={date} />}
+        {actif === 'monplanning' && <MonPlanning moi={moi} date={date} aujourdhui={toIso(aujourdhui)} />}
         {actif === 'planningtypes' && <PlanningTypes />}
         {actif === 'programmation' && <Programmation date={date} />}
         {actif === 'conformite' && <Conformite date={date} onDate={setDate} />}
@@ -134,6 +173,32 @@ export function Coquille({
           </section>
         )}
       </main>
+      {telephone && (
+        <nav className="barre-basse" aria-label="Navigation principale">
+          {principaux.map((o) => (
+            <button
+              key={o}
+              type="button"
+              className={o === actif && !menuOuvert ? 'actif' : undefined}
+              aria-current={o === actif ? 'page' : undefined}
+              onClick={() => ouvrir(o)}
+            >
+              <Icone nom={o} />
+              {LIBELLES_COURTS[o] ?? ONGLETS.find((x) => x.id === o)!.label}
+            </button>
+          ))}
+          <button
+            type="button"
+            className={menuOuvert || !principaux.includes(actif) ? 'actif' : undefined}
+            aria-expanded={menuOuvert}
+            aria-controls="menu-ecrans"
+            onClick={() => setMenuOuvert(!menuOuvert)}
+          >
+            <Icone nom="plus" />
+            Plus
+          </button>
+        </nav>
+      )}
     </FournisseurPlanning>
   );
 }

@@ -128,3 +128,22 @@ test('lecteur : onglets de lecture seulement', async ({ page }) => {
   await expect(page.getByRole('combobox')).toHaveCount(0);
   await accessible(page);
 });
+
+test('lecteur sur téléphone : ouvre sa semaine, barre basse, menu « Plus »', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await connecter(page, LECTEUR.identifiant, LECTEUR.motDePasse);
+  const barre = page.getByRole('navigation', { name: 'Navigation principale' });
+  await expect(barre).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Mon planning — Nadia' })).toBeVisible();
+  await expect(page.locator('[aria-current="date"]')).toContainText('Aujourd’hui');
+  await expect(page.getByRole('navigation', { name: 'Écrans' })).toHaveCount(0);
+  await accessible(page);
+
+  await barre.getByRole('button', { name: 'Plus' }).click();
+  const menu = page.getByRole('navigation', { name: 'Écrans' });
+  await expect(menu.getByRole('button', { name: 'Se déconnecter' })).toBeVisible();
+  await accessible(page);
+  await menu.getByRole('button', { name: 'Planning du mois' }).click();
+  await expect(menu).toHaveCount(0);
+  await expect(page.getByRole('rowheader', { name: 'IADE présents' })).toBeVisible();
+});

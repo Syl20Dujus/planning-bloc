@@ -688,3 +688,89 @@ button.danger {
 .centre {
   text-align: center;
 }
+
+/* ---------- jour courant (« Mon planning ») ---------- */
+.carte.jour.aujourdhui {
+  border: 2px solid var(--primaire);
+}
+.carte.jour h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+.badge-aujourdhui {
+  flex: none;
+  text-transform: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--primaire);
+  color: #fff;
+  border-radius: 6px;
+  padding: 0.1rem 0.45rem;
+}
+
+/* ---------- téléphone : barre basse (même seuil que REQUETE_TELEPHONE) ---------- */
+.barre-basse {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 20;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  background: var(--surface);
+  border-top: 1px solid var(--bordure);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.barre-basse button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  min-height: 3.5rem;
+  padding: 0.4rem 0.2rem;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--attenue);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.barre-basse button.actif {
+  color: var(--primaire);
+  background: var(--primaire-fond);
+  font-weight: 800;
+}
+.barre-basse button:focus-visible {
+  outline-offset: -3px;
+}
+
+@media (max-width: 40rem) {
+  .entete {
+    padding: 0.6rem 1rem;
+  }
+  .entete .note {
+    margin: 0;
+  }
+  .contenu {
+    padding: 0.75rem 1rem calc(5rem + env(safe-area-inset-bottom));
+  }
+  .panneau-plus {
+    position: fixed;
+    inset: auto 0 calc(3.5rem + env(safe-area-inset-bottom));
+    z-index: 19;
+    max-height: 70vh;
+    overflow-y: auto;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    border-top: 1px solid var(--bordure);
+    border-bottom: none;
+  }
+  .panneau-plus .onglet {
+    min-height: 2.75rem;
+  }
+  /* La carte du jour, amenée à l'écran, ne doit pas finir sous la barre basse. */
+  .carte.jour {
+    scroll-margin: 1rem 0 calc(4.5rem + env(safe-area-inset-bottom));
+  }
+}

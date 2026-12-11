@@ -134,6 +134,31 @@ describe('onglets', () => {
     expect(P.secteurDeOnglet('bloc')).toBe('bloc');
     expect(P.secteurDeOnglet('vueglobale')).toBeNull();
   });
+  it('onglet initial : le bloc pour un éditeur, son planning pour un lecteur', () => {
+    expect(P.ongletInitial('editeur_iade1')).toBe('bloc');
+    expect(P.ongletInitial('editeur_bloc')).toBe('bloc');
+    expect(P.ongletInitial('lecteur_iade')).toBe('monplanning');
+    expect(P.ongletInitial('lecteur_mar')).toBe('monplanning');
+  });
+  it('barre basse : trois onglets visibles au plus, selon le mode', () => {
+    const modes: P.Mode[] = [
+      'lecteur_iade',
+      'editeur_iade1',
+      'editeur_iade2',
+      'lecteur_mar',
+      'editeur_mar',
+      'editeur_bloc',
+      'lecteur_bloc',
+    ];
+    for (const m of modes) {
+      const p = P.ongletsPrincipaux(m);
+      expect(p.length).toBeLessThanOrEqual(3);
+      for (const id of p) expect(P.ongletsVisibles(m)).toContain(id);
+      expect(p).toContain(P.ongletInitial(m));
+    }
+    expect(P.ongletsPrincipaux('lecteur_iade')).toEqual(['monplanning', 'planningmois', 'conges']);
+    expect(P.ongletsPrincipaux('editeur_iade1')).toEqual(['bloc', 'planningmois', 'monplanning']);
+  });
 });
 
 describe('Mon planning', () => {

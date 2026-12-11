@@ -144,13 +144,17 @@ describe('Planning du mois', () => {
 describe('Mon planning', () => {
   it('IADE : horaires, congé, souhait, total et semaines', async () => {
     const u = userEvent.setup();
-    avecPlanning(<MonPlanning moi={moiFictif()} date={MARDI} />);
+    avecPlanning(<MonPlanning moi={moiFictif()} date={MARDI} aujourdhui={MARDI} />);
     expect(screen.getByRole('heading', { name: 'Mon planning — Sylvain' })).toBeInTheDocument();
     const jours = screen.getAllByRole('listitem');
     expect(jours).toHaveLength(7);
     expect(jours[2]).toHaveTextContent('Congé annuel');
     expect(jours[3]).toHaveTextContent('Souhait accepté : Repos souhaité');
     expect(jours[6]).toHaveTextContent('Week-end');
+    // Le jour courant (mardi) est marqué, les autres non.
+    expect(jours[1]).toHaveAttribute('aria-current', 'date');
+    expect(jours[1]).toHaveTextContent('Aujourd’hui');
+    expect(jours.filter((j) => j.getAttribute('aria-current'))).toHaveLength(1);
     expect(screen.getByText(/Total de la semaine/)).toHaveTextContent(
       `contrat ${IADE_TEAM.find((p) => p.name === 'Sylvain')!.contrat} h/sem`,
     );
@@ -160,12 +164,16 @@ describe('Mon planning', () => {
     expect(screen.getByText(/07\/02 → 13\/02/)).toBeInTheDocument();
   });
   it('IADE : férié', () => {
-    avecPlanning(<MonPlanning moi={moiFictif()} date="2028-05-01" />);
+    avecPlanning(<MonPlanning moi={moiFictif()} date="2028-05-01" aujourdhui="2028-05-01" />);
     expect(screen.getAllByRole('listitem')[0]).toHaveTextContent('Férié');
   });
   it('MAR : vacations et salles', () => {
     avecPlanning(
-      <MonPlanning moi={moiFictif({ nom: 'Wolter', categorie: 'mar', mode: 'lecteur_mar' })} date={MARDI} />,
+      <MonPlanning
+        moi={moiFictif({ nom: 'Wolter', categorie: 'mar', mode: 'lecteur_mar' })}
+        date={MARDI}
+        aujourdhui={MARDI}
+      />,
     );
     const mardi = screen.getAllByRole('listitem')[1]!;
     expect(mardi).toHaveTextContent('Astreinte op');
@@ -174,7 +182,13 @@ describe('Mon planning', () => {
     expect(screen.getAllByRole('listitem')[0]).toHaveTextContent('Aucune vacation attribuée');
   });
   it('compte du bloc : pas de planning personnel', () => {
-    avecPlanning(<MonPlanning moi={moiFictif({ nom: 'Cadre de bloc', categorie: 'bloc' })} date={MARDI} />);
+    avecPlanning(
+      <MonPlanning
+        moi={moiFictif({ nom: 'Cadre de bloc', categorie: 'bloc' })}
+        date={MARDI}
+        aujourdhui={MARDI}
+      />,
+    );
     expect(screen.getByText(/Aucun planning personnel/)).toBeInTheDocument();
   });
 });

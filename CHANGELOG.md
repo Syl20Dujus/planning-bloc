@@ -63,9 +63,16 @@
   `ferieStatusIade`, `souhaitFor`), vues de salles (`jourSalles`, `vueGlobaleJour`, `vueGlobaleSemaine`) ;
   `referentiels/mar.ts` : vacations et statuts MAR repris de `js/08-mar.js`. Caractérisation de `pmData` et des
   onglets contre l'ancien code (`tools/caracterisation/ecrans-legacy.mjs`).
+- `PRODUCT.md` et `DESIGN.md` (avec `.impeccable/design.json`) : utilisateurs, principes produit et système visuel
+  existant (« Le tableau de service »), décrits avec la skill Impeccable (`.claude/skills/impeccable`).
+- Téléphone (moins de 40rem) : barre basse « Ma semaine / Mois / Demandes / Plus » ; « Plus » ouvre la liste complète
+  des écrans et les actions du compte (`ongletsPrincipaux`).
+- « Mon planning » : le jour courant est marqué « Aujourd’hui » et amené à l'écran à l'ouverture.
 
 ### Modifié
 
+- À la connexion, un lecteur arrive sur « Mon planning » et un éditeur sur « Bloc général » (`ongletInitial`) ;
+  l'ancienne appli ouvrait toujours « Bloc général ».
 - Mots de passe : argon2id côté serveur au lieu de SHA-256 dans le navigateur ; les empreintes SHA-256 de l'ancienne
   appli restent acceptées une fois puis sont converties, sauf celles des mots de passe de démonstration (« demo »).
 - Mot de passe choisi : 8 caractères au moins (l'ancienne appli acceptait tout mot de passe non vide).
