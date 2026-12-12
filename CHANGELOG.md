@@ -162,6 +162,9 @@
 
 - Import 2027 : les absences de l'onglet « Congés » passent par la table des IADE comme les autres colonnes
   (« Cyndie » → CINDY ; le script Python donnait CYNDIE).
+- E2E sous Windows : Playwright arrête ses serveurs avec `taskkill` ; si System32 manque au PATH, l'arrêt échouait
+  en silence, `pnpm test:e2e` attendait le délai maximal puis échouait, et l'API (port 3100) et `vite preview`
+  (port 4173) restaient allumés. `playwright.config.ts` ajoute System32 au PATH si besoin.
 
 ### Retiré
 
