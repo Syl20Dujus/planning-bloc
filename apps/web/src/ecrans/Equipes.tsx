@@ -1,12 +1,16 @@
 import {
   IADE_TEAM,
   JOUR_LABELS_FULL,
+  MAR_STATUT_LABEL,
+  MAR_TEAM,
   fmtHours,
+  isCoeurMar,
+  profilMar,
   lignesEquipeIade,
   tableauCompetences,
   type TypePersonnel,
 } from '@planning/domain';
-import { usePlanning } from '../planning';
+import { useEdition, usePlanning } from '../planning';
 
 /** Compétences IADE ou MAR : habilitations par secteur. */
 export function Competences({ type }: { type: TypePersonnel }) {
@@ -88,6 +92,46 @@ export function EquipeIade() {
         </table>
       </div>
       <p className="note">Heures dues par mois : reprises avec la paie à l’étape 6.</p>
+    </section>
+  );
+}
+
+/** Équipe MAR : statut, quotité et habilitation Cœur (statut et quotité modifiables dans « Mon contrat »). */
+export function EquipeMar() {
+  const P = usePlanning();
+  const { donnees } = useEdition();
+  return (
+    <section aria-labelledby="titre-equipe-mar">
+      <h2 id="titre-equipe-mar">Équipe MAR</h2>
+      <div className="defilement">
+        <table className="tableau">
+          <thead>
+            <tr>
+              <th scope="col">MAR</th>
+              <th scope="col">Statut</th>
+              <th scope="col">Quotité</th>
+              <th scope="col">Cœur</th>
+            </tr>
+          </thead>
+          <tbody>
+            {(P.etat.marTeam ?? MAR_TEAM).map((m) => {
+              const p = profilMar(m.name, donnees.marProfils);
+              return (
+                <tr key={m.name}>
+                  <th scope="row">{m.name}</th>
+                  <td>{MAR_STATUT_LABEL[p.statut]}</td>
+                  <td>{p.quotite} %</td>
+                  <td>{isCoeurMar(m.name, P.etat.marSkillsMatrix) ? '♥ habilité' : '—'}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="note">
+        Statut et quotité : modifiables par le MAR référent dans « Mon contrat ». Habilitations : onglet «
+        Compétences MAR ».
+      </p>
     </section>
   );
 }

@@ -11,6 +11,7 @@ import {
 } from '@planning/domain';
 import { Choix, EtiquetteSpecialite, PersonnelCase, SelecteurDate } from '../composants/communs';
 import { usePlanning } from '../planning';
+import { TableauVacationsMar } from '../composants/mar';
 
 function CelluleSalle({ ligne }: { ligne: LigneVueJour | LigneVueSemaine }) {
   return (
@@ -25,7 +26,7 @@ function CelluleSalle({ ligne }: { ligne: LigneVueJour | LigneVueSemaine }) {
   );
 }
 
-function Jour({ date, zone }: { date: IsoDate; zone: Zone }) {
+function Jour({ date, zone, editionMar }: { date: IsoDate; zone: Zone; editionMar: boolean }) {
   const P = usePlanning();
   const v = vueGlobaleJour(P, date, zone);
   return (
@@ -40,7 +41,12 @@ function Jour({ date, zone }: { date: IsoDate; zone: Zone }) {
           Jour férié : {v.ferie} — bloc fermé ; seuls les médecins de garde travaillent.
         </p>
       )}
-      {v.kind === 'weekend' && <p className="note">Week-end — pas de programmation de salles.</p>}
+      {v.kind === 'ferie' && <p className="note">Médecins de garde du jour ci-dessous (astreintes).</p>}
+      {v.kind === 'weekend' && (
+        <p className="note">
+          Week-end — pas de programmation de salles. Astreintes et consultations ci-dessous.
+        </p>
+      )}
       {v.kind === 'jour' && (
         <div className="defilement">
           <table className="tableau">
@@ -74,11 +80,12 @@ function Jour({ date, zone }: { date: IsoDate; zone: Zone }) {
           </table>
         </div>
       )}
+      <TableauVacationsMar dates={[date]} editable={editionMar} zone={zone} />
     </>
   );
 }
 
-function Semaine({ date, zone }: { date: IsoDate; zone: Zone }) {
+function Semaine({ date, zone, editionMar }: { date: IsoDate; zone: Zone; editionMar: boolean }) {
   const P = usePlanning();
   const v = vueGlobaleSemaine(P, date, zone);
   return (
@@ -132,12 +139,22 @@ function Semaine({ date, zone }: { date: IsoDate; zone: Zone }) {
           </tbody>
         </table>
       </div>
+      <TableauVacationsMar dates={v.jours.map((j) => j.iso)} editable={editionMar} zone={zone} />
     </>
   );
 }
 
-/** Planning global du jour ou de la semaine (`renderVueGlobale`, en lecture). */
-export function VueGlobale({ date, onDate }: { date: IsoDate; onDate: (iso: IsoDate) => void }) {
+/** Planning global du jour ou de la semaine (`renderVueGlobale`) : salles en lecture, vacations MAR. */
+export function VueGlobale({
+  date,
+  onDate,
+  editionMar = false,
+}: {
+  date: IsoDate;
+  onDate: (iso: IsoDate) => void;
+  /** MAR référent et cadres IADE : vacations MAR modifiables. */
+  editionMar?: boolean;
+}) {
   const [mode, setMode] = useState<'jour' | 'semaine'>('jour');
   const [zone, setZone] = useState<Zone>('C');
   return (
@@ -163,8 +180,11 @@ export function VueGlobale({ date, onDate }: { date: IsoDate; onDate: (iso: IsoD
           </select>
         </label>
       </div>
-      {mode === 'jour' ? <Jour date={date} zone={zone} /> : <Semaine date={date} zone={zone} />}
-      <p className="note">Vacations et astreintes MAR : à venir avec l’écran « Vacations MAR » (étape 6).</p>
+      {mode === 'jour' ? (
+        <Jour date={date} zone={zone} editionMar={editionMar} />
+      ) : (
+        <Semaine date={date} zone={zone} editionMar={editionMar} />
+      )}
     </section>
   );
 }

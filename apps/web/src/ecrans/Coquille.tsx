@@ -3,6 +3,8 @@ import {
   GROUPES_ONGLETS,
   ONGLETS,
   estEditeur,
+  estEditeurIade,
+  estEditeurMar,
   ongletInitial,
   ongletsPrincipaux,
   ongletsVisibles,
@@ -21,7 +23,7 @@ import { Compta } from './Compta';
 import { Conformite } from './Conformite';
 import { Demandes } from './Demandes';
 import { Echanges } from './Echanges';
-import { Competences, EquipeIade } from './Equipes';
+import { Competences, EquipeIade, EquipeMar } from './Equipes';
 import { MonContrat } from './MonContrat';
 import { MonPlanning } from './MonPlanning';
 import { PlanningMois } from './PlanningMois';
@@ -29,6 +31,7 @@ import { PlanningTypes } from './PlanningTypes';
 import { Programmation } from './Programmation';
 import { Salles } from './Salles';
 import { Souhaits } from './Souhaits';
+import { VacationsMar } from './VacationsMar';
 import { VueEnsemble } from './VueEnsemble';
 import { VueGlobale } from './VueGlobale';
 
@@ -53,6 +56,8 @@ const PORTES: readonly Onglet[] = [
   'perso',
   'compta',
   'alertes',
+  'marextra',
+  'equipemar',
 ];
 
 /**
@@ -77,6 +82,8 @@ export function Coquille({
   const [menuOuvert, setMenuOuvert] = useState(false);
   const telephone = useTelephone();
   const editeur = estEditeur(moi.mode);
+  // vacations MAR et règles MAR : MAR référent et cadres IADE (comme l’ancienne appli)
+  const editionMar = estEditeurMar(moi.mode) || estEditeurIade(moi.mode);
   const actif = visibles.includes(onglet) ? onglet : ongletInitial(moi.mode);
   const libelle = ONGLETS.find((o) => o.id === actif)!.label;
   const groupes = Object.keys(GROUPES_ONGLETS) as GroupeOnglets[];
@@ -158,7 +165,8 @@ export function Coquille({
       <main className="contenu">
         <h1 className="visuellement-cache">Planning Bloc Opératoire — {libelle}</h1>
         {secteur && <Salles key={secteur} secteur={secteur} date={date} onDate={setDate} editeur={editeur} />}
-        {actif === 'vueglobale' && <VueGlobale date={date} onDate={setDate} />}
+        {actif === 'vueglobale' && <VueGlobale date={date} onDate={setDate} editionMar={editionMar} />}
+        {actif === 'marextra' && <VacationsMar moi={moi} date={date} onDate={setDate} />}
         {actif === 'planningmois' && (
           <PlanningMois
             date={date}
@@ -174,9 +182,10 @@ export function Coquille({
         {actif === 'monplanning' && <MonPlanning moi={moi} date={date} aujourdhui={toIso(aujourdhui)} />}
         {actif === 'planningtypes' && <PlanningTypes />}
         {actif === 'programmation' && <Programmation date={date} />}
-        {actif === 'conformite' && <Conformite date={date} onDate={setDate} />}
+        {actif === 'conformite' && <Conformite date={date} onDate={setDate} reglesMar={editionMar} />}
         {actif === 'dashboard' && <VueEnsemble date={date} onDate={setDate} />}
         {actif === 'equipe' && <EquipeIade />}
+        {actif === 'equipemar' && <EquipeMar />}
         {actif === 'competences' && <Competences type="iade" />}
         {actif === 'competencesmar' && <Competences type="mar" />}
         {actif === 'conges' && (

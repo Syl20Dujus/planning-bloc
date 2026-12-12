@@ -1,6 +1,8 @@
 /** Client de l'API (`/api`, proxifié par Vite vers apps/api). La session est un cookie httpOnly : rien n'est stocké ici. */
 import type {
   ActionGabarit,
+  CleVacationMar,
+  StatutMar,
   ConfigSouhaits,
   NouvelleDemande,
   Categorie,
@@ -192,3 +194,11 @@ export const viserReleveApi = (ym: string, name: string, vise: boolean) =>
 /** Correction d'une case de la fiche horaire (rend les données du planning). */
 export const corrigerFicheApi = (date: string, name: string, saisie: string) =>
   envoyer('/api/planning/fiche', 'PUT', { date, name, saisie });
+
+/** Vacations MAR (étape 6c) : astreintes et consultations, jours OFF, statut et quotité. */
+export const affecterVacationMarApi = (date: string, cle: CleVacationMar, valeur: string) =>
+  envoyer('/api/planning/mar/vacations', 'POST', { date, cle, valeur });
+export const fixerOffMarApi = (date: string, off: readonly string[]) =>
+  envoyer('/api/planning/mar/off', 'PUT', { date, off });
+export const fixerProfilMarApi = (name: string, statut: StatutMar, quotite: number) =>
+  envoyer('/api/planning/mar/profils', 'PUT', { name, statut, quotite });

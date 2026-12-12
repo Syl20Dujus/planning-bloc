@@ -1,9 +1,45 @@
-import { conformiteJour, parseIsoDate, type IsoDate } from '@planning/domain';
+import {
+  conformiteJour,
+  formatDateFr,
+  marWeekChecks,
+  mondayIsoOf,
+  parseIsoDate,
+  type IsoDate,
+} from '@planning/domain';
 import { PosteManquant, SelecteurDate } from '../composants/communs';
+import { ControlesMar } from '../composants/mar';
 import { usePlanning } from '../planning';
 
+/** Règles MAR de la semaine (astreintes, Cœur, week-end, consultations journée) : MAR référent et cadres IADE. */
+function ReglesMarSemaine({ date }: { date: IsoDate }) {
+  const P = usePlanning();
+  const lundi = mondayIsoOf(date);
+  const liste = marWeekChecks(P, lundi, P.etat.marSkillsMatrix);
+  return (
+    <div className="carte bord-mar">
+      <h3>Règles MAR — semaine du {formatDateFr(lundi)}</h3>
+      {liste.length ? (
+        <ControlesMar liste={liste} />
+      ) : (
+        <p role="status" className="bandeau ok">
+          ✅ Astreintes et consultations conformes
+        </p>
+      )}
+    </div>
+  );
+}
+
 /** Conformité du jour (éditeurs) : besoins, postes génériques à attribuer, salles ouvertes sans personnel. */
-export function Conformite({ date, onDate }: { date: IsoDate; onDate: (iso: IsoDate) => void }) {
+export function Conformite({
+  date,
+  onDate,
+  reglesMar = false,
+}: {
+  date: IsoDate;
+  onDate: (iso: IsoDate) => void;
+  /** MAR référent et cadres IADE : contrôles des règles MAR de la semaine. */
+  reglesMar?: boolean;
+}) {
   const P = usePlanning();
   const c = conformiteJour(P, date);
   const jour = parseIsoDate(date).toLocaleDateString('fr-FR', {
@@ -17,6 +53,7 @@ export function Conformite({ date, onDate }: { date: IsoDate; onDate: (iso: IsoD
       <div className="barre">
         <SelecteurDate date={date} onChange={onDate} />
       </div>
+      {reglesMar && <ReglesMarSemaine date={date} />}
       {c.kind === 'weekend' ? (
         <p className="note">Week-end — pas de programmation type à vérifier.</p>
       ) : (
