@@ -6,6 +6,9 @@ import {
   R27_START,
   feriesOfYear,
   ferieName,
+  fichePdf,
+  nomFichierReleves,
+  relevePdf,
   ficheDateLabel,
   ficheDur,
   ficheEcart,
@@ -29,6 +32,7 @@ import { cloturerMoisApi, corrigerFicheApi, rouvrirMoisApi, viserReleveApi } fro
 import { ErreurEdition } from '../composants/edition';
 import { usePaie } from '../paie';
 import { useEdition, usePlanning } from '../planning';
+import { TYPES_FICHIER, telecharger } from '../telechargement';
 
 const MOIS_COURTS = [
   'Janv.',
@@ -98,6 +102,7 @@ function FicheHoraire({ y, m, close }: { y: number; m: number; close: boolean })
   const P = usePlanning();
   const [edition, setEdition] = useState<{ iso: IsoDate; name: string } | null>(null);
   const D = P.ficheData(y, m);
+  const { options } = usePaie();
   return (
     <>
       <div className="carte bord-ambre">
@@ -287,6 +292,21 @@ function FicheHoraire({ y, m, close }: { y: number; m: number; close: boolean })
             : 'Planning réel 2026 : tableur « PLANNING 2026 ».'
           : 'Planning prévisionnel (roulement et demandes validées).'}
       </p>
+      {D.cols.length > 0 && (
+        <button
+          type="button"
+          className="secondaire"
+          onClick={() =>
+            telecharger(
+              `fiche-horaire-${paieYm(y, m)}.pdf`,
+              fichePdf(P, y, m, toIso(options.maintenant)),
+              TYPES_FICHIER.pdf,
+            )
+          }
+        >
+          Fiche du mois en PDF (A4 paysage)
+        </button>
+      )}
     </>
   );
 }
@@ -314,16 +334,6 @@ function ListeRegul({
   );
 }
 
-/** Télécharge l'export CSV du mois (BOM pour Excel). */
-function telecharger(nom: string, contenu: string) {
-  const url = URL.createObjectURL(new Blob(['﻿' + contenu], { type: 'text/csv;charset=utf-8' }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = nom;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
 /** Résumé de paie du mois : chiffres par IADE, visas, clôture, régularisations, export. */
 function ResumePaie({ y, m }: { y: number; m: number }) {
   const { calc, executer, pret, envoi, options } = usePaie();
@@ -332,7 +342,17 @@ function ResumePaie({ y, m }: { y: number; m: number }) {
   const titre = moisLabel(ym);
   const fer = Object.entries(feriesOfYear(y)).filter(([iso]) => Number(iso.slice(5, 7)) === m + 1);
   const c = calc.paieClosed(y, m);
-  const lignes = calc.paieSorted(y, m).map((p) => calc.ligneCompta(p, y, m));
+  const equipeMois = calc.paieSorted(y, m);
+  const lignes = equipeMois.map((p) => calc.ligneCompta(p, y, m));
+  /** Relevés PDF d'une personne ou de toute l'équipe du mois, à faire viser. */
+  const releves = (noms: readonly string[]) => {
+    const people = equipeMois.filter((p) => noms.includes(p.name));
+    telecharger(
+      nomFichierReleves(noms, y, m),
+      relevePdf(calc, people, y, m, toIso(options.maintenant)),
+      TYPES_FICHIER.pdf,
+    );
+  };
   const nonVises = lignes.filter((l) => !l.visa).map((l) => l.v.name);
   const enCours = monthBounds(y, m).ei >= toIso(options.maintenant);
   const pending = calc.paiePendingReguls();
@@ -498,6 +518,14 @@ function ResumePaie({ y, m }: { y: number; m: number }) {
                     />{' '}
                     {visa ? `visé le ${formatDateFr(visa).slice(0, 5)}` : 'visé'}
                   </label>
+                  <button
+                    type="button"
+                    className="secondaire petit"
+                    aria-label={`Relevé de ${v.name} en PDF`}
+                    onClick={() => releves([v.name])}
+                  >
+                    PDF
+                  </button>
                 </td>
               </tr>
             ))}
@@ -510,16 +538,26 @@ function ResumePaie({ y, m }: { y: number; m: number }) {
         familial, fériés chômés un jour travaillé) − heures à faire ; il se lisse sur l’année, d’où le cumul
         depuis janvier. L’arrêt maladie n’est pas assimilé. « À payer » = heures en plus non encore payées ni
         récupérées à la fin du mois. Arrêt de travail en jours calendaires. Relevé : à remettre au salarié
-        pour visa avant l’envoi à la comptabilité ; les relevés en PDF arrivent avec les exports (étape 6d).
+        pour visa avant l’envoi à la comptabilité, puis cocher « visé ».
       </p>
-      <button
-        type="button"
-        className="secondaire"
-        title={ENTETE_CSV_PAIE.join(' · ')}
-        onClick={() => telecharger(`compta-${ym}.csv`, calc.comptaCsv(y, m))}
-      >
-        Exporter le mois (.csv, Excel)
-      </button>
+      <div className="actions">
+        <button
+          type="button"
+          className="secondaire"
+          disabled={!equipeMois.length}
+          onClick={() => releves(equipeMois.map((p) => p.name))}
+        >
+          Relevés de tous les IADE (PDF)
+        </button>
+        <button
+          type="button"
+          className="secondaire"
+          title={ENTETE_CSV_PAIE.join(' · ')}
+          onClick={() => telecharger(`compta-${ym}.csv`, '﻿' + calc.comptaCsv(y, m), TYPES_FICHIER.csv)}
+        >
+          Exporter le mois (.csv, Excel)
+        </button>
+      </div>
     </>
   );
 }

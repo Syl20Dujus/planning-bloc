@@ -2,6 +2,13 @@ import { useEffect, useState } from 'react';
 import {
   GROUPES_ONGLETS,
   ONGLETS,
+  VISITES,
+  astuceAAfficher,
+  etapesVisibles,
+  visiteAccueil,
+  visiteAuto,
+  visitesDuMode,
+  type EtapeVisite,
   estEditeur,
   estEditeurIade,
   estEditeurMar,
@@ -15,6 +22,7 @@ import {
   type Onglet,
 } from '@planning/domain';
 import type { Moi } from '../api';
+import { Astuce, CentreAide, VisiteGuidee, useProgressionAide } from '../composants/aide';
 import { Icone, LIBELLES_COURTS, useTelephone } from '../composants/navigation';
 import { FournisseurPaie } from '../paie';
 import { FournisseurPlanning } from '../planning';
@@ -23,6 +31,7 @@ import { Compta } from './Compta';
 import { Conformite } from './Conformite';
 import { Demandes } from './Demandes';
 import { Echanges } from './Echanges';
+import { Historique } from './Historique';
 import { Competences, EquipeIade, EquipeMar } from './Equipes';
 import { MonContrat } from './MonContrat';
 import { MonPlanning } from './MonPlanning';
@@ -58,6 +67,7 @@ const PORTES: readonly Onglet[] = [
   'alertes',
   'marextra',
   'equipemar',
+  'historique',
 ];
 
 /**
@@ -105,6 +115,36 @@ export function Coquille({
     if (telephone) window.scrollTo(0, 0);
   };
 
+  // Aide : visite de bienvenue à la première connexion, mini-guides depuis « ? », astuce de première ouverture.
+  const aide = useProgressionAide(moi.id);
+  const [centreOuvert, setCentreOuvert] = useState(false);
+  const [visite, setVisite] = useState<{ id: string; etapes: EtapeVisite[]; i: number } | null>(null);
+  const lancer = (id: string) => {
+    const v = VISITES.find((x) => x.id === id);
+    const etapes = v ? etapesVisibles(v, visibles) : [];
+    setCentreOuvert(false);
+    if (!etapes.length) return;
+    setVisite({ id, etapes, i: 0 });
+    if (etapes[0]!.tab) ouvrir(etapes[0]!.tab);
+  };
+  const allerA = (i: number) => {
+    if (!visite) return;
+    setVisite({ ...visite, i });
+    const tab = visite.etapes[i]!.tab;
+    if (tab) ouvrir(tab);
+  };
+  const finirVisite = () => {
+    if (visite) aide.terminer(visite.id);
+    setVisite(null);
+  };
+  const [accueil] = useState(() => visiteAuto(aide.progression, moi.mode));
+  useEffect(() => {
+    if (accueil) lancer(accueil);
+    // une seule fois, à l'ouverture de la session
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const astuce = astuceAAfficher(aide.progression, actif, visite !== null || centreOuvert);
+
   const actionsCompte = (
     <div className="actions">
       <button type="button" className="secondaire" onClick={onChangerMotDePasse}>
@@ -126,8 +166,42 @@ export function Coquille({
             {editeur ? '' : ' (lecture seule)'}
           </p>
         </div>
-        {!telephone && actionsCompte}
+        <div className="actions">
+          <button
+            type="button"
+            className="secondaire icone-seule"
+            aria-label="Aide"
+            aria-haspopup="dialog"
+            onClick={() => setCentreOuvert(true)}
+          >
+            ?
+          </button>
+          {!telephone && actionsCompte}
+        </div>
       </header>
+      {centreOuvert && (
+        <CentreAide
+          visites={visitesDuMode(moi.mode)}
+          progression={aide.progression}
+          onLancer={lancer}
+          onRevoir={() => {
+            aide.reinitialiser();
+            const w = visiteAccueil(moi.mode);
+            if (w) lancer(w);
+            else setCentreOuvert(false);
+          }}
+          onFermer={() => setCentreOuvert(false)}
+        />
+      )}
+      {visite && (
+        <VisiteGuidee
+          etapes={visite.etapes}
+          index={visite.i}
+          onPrecedent={() => allerA(visite.i - 1)}
+          onSuivant={() => (visite.i < visite.etapes.length - 1 ? allerA(visite.i + 1) : finirVisite())}
+          onPasser={finirVisite}
+        />
+      )}
       {(!telephone || menuOuvert) && (
         <nav className={telephone ? 'onglets panneau-plus' : 'onglets'} id="menu-ecrans" aria-label="Écrans">
           {groupes.map((g) => {
@@ -164,6 +238,7 @@ export function Coquille({
       )}
       <main className="contenu">
         <h1 className="visuellement-cache">Planning Bloc Opératoire — {libelle}</h1>
+        {astuce && <Astuce texte={astuce} onCompris={() => aide.lireAstuce(actif)} />}
         {secteur && <Salles key={secteur} secteur={secteur} date={date} onDate={setDate} editeur={editeur} />}
         {actif === 'vueglobale' && <VueGlobale date={date} onDate={setDate} editionMar={editionMar} />}
         {actif === 'marextra' && <VacationsMar moi={moi} date={date} onDate={setDate} />}
@@ -192,6 +267,7 @@ export function Coquille({
           <Demandes moi={moi} date={date} onDate={setDate} aujourdhui={toIso(aujourdhui)} />
         )}
         {actif === 'echanges' && <Echanges moi={moi} />}
+        {actif === 'historique' && <Historique moi={moi} />}
         {actif === 'souhaits' && <Souhaits moi={moi} aujourdhui={toIso(aujourdhui)} />}
         {(actif === 'perso' || actif === 'compta' || actif === 'alertes') && (
           <FournisseurPaie maintenant={aujourdhui}>

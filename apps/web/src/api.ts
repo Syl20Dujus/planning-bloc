@@ -10,6 +10,8 @@ import type {
   DonneesPaie,
   DonneesPlanning,
   DonneesReel,
+  EntreeHistorique,
+  FiltreHistorique,
   GenreEcriture,
   IsoDate,
   Mode,
@@ -202,3 +204,19 @@ export const fixerOffMarApi = (date: string, off: readonly string[]) =>
   envoyer('/api/planning/mar/off', 'PUT', { date, off });
 export const fixerProfilMarApi = (name: string, statut: StatutMar, quotite: number) =>
   envoyer('/api/planning/mar/profils', 'PUT', { name, statut, quotite });
+
+// ===================== HISTORIQUE ET SAUVEGARDE (étape 6d) =====================
+
+export interface ReponseHistorique {
+  readonly filtre: FiltreHistorique;
+  readonly filtres: readonly (readonly [FiltreHistorique, string])[];
+  readonly entrees: readonly EntreeHistorique[];
+}
+
+/** Journal des modifications visible par le compte (catégories selon le mode). */
+export const lireHistoriqueApi = (filtre: FiltreHistorique) =>
+  appeler<ReponseHistorique>(`/api/historique?filtre=${encodeURIComponent(filtre)}`);
+
+/** Sauvegarde JSON des données enregistrées (cadres IADE) : texte du fichier. */
+export const lireSauvegardeApi = () =>
+  appeler<unknown>('/api/sauvegarde').then((s) => JSON.stringify(s, null, 2));

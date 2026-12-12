@@ -114,6 +114,20 @@
     tableau des vacations MAR dans le Planning global (jour et semaine, modifiable par le MAR référent et les cadres
     IADE), carte « Règles MAR » de la semaine dans Conformité, fiche MAR dans « Mon contrat » (statut, rythme, jours
     off du trimestre, jours travaillés et astreintes du mois), onglet « Équipe MAR ».
+- Étape 6d — exports, historique, sauvegarde et aide (`js/11`, `js/13`, `js/14`, générateurs de documents de
+  `js/05`, `js/06` et `js/10`) :
+  - `packages/domain/src/exports` : PDF (écriture en flux et dessin libre, Helvetica WinAnsi), ZIP stocké et CRC-32,
+    classeur .xlsx ; agenda (évènements sur 8 semaines, iCalendar, CSV Google / Outlook) ; relevé mensuel d'heures,
+    fiche horaire du mois, planning du mois en PDF et en tableur, planning global du mois en PDF ; catégories et
+    filtres de l'historique ; visites guidées, mini-guides et astuces du tutoriel. Fichiers identiques octet pour
+    octet à ceux de l'ancien code sur le scénario synthétique (`tools/caracterisation/exports-legacy.mjs`).
+  - API : `GET /api/historique` (journal filtré selon le mode : catégories IADE et MAR réservées à leurs éditeurs,
+    200 entrées), `GET /api/sauvegarde` (cadres IADE : planning, demandes, paie, journal et équipes au format JSON,
+    sans coordonnées ni empreintes de mot de passe).
+  - Web : export agenda dans « Mon planning » ; PDF, tableur et planning global (éditeurs, zone scolaire au choix)
+    dans « Planning du mois » ; fiche horaire et relevés (par IADE ou tous) en PDF dans « Compta » ; onglet
+    « Historique » (filtres, regroupement par jour, sauvegarde pour les cadres IADE) ; bouton « ? » (centre d'aide),
+    visite de bienvenue à la première connexion, astuce à la première ouverture de chaque écran.
 
 ### Modifié
 
@@ -137,6 +151,12 @@
 - Vacations MAR : les OFF du jour se cochent dans une liste de cases au lieu d'une liste à sélection multiple ; la
   quotité d'un MAR doit être un entier de 10 à 100 % (l'ancienne appli remplaçait toute saisie invalide par 100).
 - Équipe MAR : tableau (statut, quotité, Cœur) ; les coordonnées et les droits restent dans la gestion des comptes.
+- Agenda : le fichier .ics est enregistré tel quel (l'ancienne appli l'emballait dans un .zip, faute de pouvoir
+  enregistrer un .ics sur sa plateforme) ; les fichiers sont téléchargés par le navigateur.
+- Historique : tenu par le serveur (table `journal`) au lieu de 500 entrées gardées dans le navigateur ; le serveur
+  n'envoie que les catégories visibles par le mode.
+- Tutoriel : une étape ouvre son onglet au lieu d'encadrer un élément de l'écran ; la progression (visites vues,
+  astuces lues) reste gardée sur l'appareil, par compte.
 
 ### Corrigé
 
@@ -149,6 +169,9 @@
 - Coordonnées personnelles des IADE (`IADE_CONTACTS`, `applyIadeContacts`) : non reprises dans le dépôt, à saisir en base.
 - Créneaux vacants d'exemple de l'onglet Échanges (`VACANTS_EXEMPLE`) et congés « déjà connus »
   (`KNOWN_LEAVES`, `KNOWN_CHIR_VACANCES`) : données d'exemple ou réelles, non reprises dans le dépôt.
+- Enregistrement sur l'appareil et synchronisation entre éditeurs (`SYNC_DOMAINS`, fusion à trois voies, conflits) :
+  le serveur fait foi et sérialise les écritures. Nettoyage des données de démonstration (`applyDataCleanup`, accès
+  « Demo ») : sans objet.
 
 ### Anomalies relevées dans l'ancienne appli (conservées pour l'instant)
 
@@ -172,4 +195,6 @@
 - Fiche horaire à partir du 3 janvier 2028 (déduite du planning du mois prévisionnel) : il faut extraire la cellule
   IADE prévisionnelle de `pmData` ; `creerPlanning(etat, { ficheApresReel })` permet de la brancher. D'ici là, ces
   cases sont vides.
-- Relevés et fiche horaire en PDF (`js/06`) : avec les exports, étape 6d.
+- Fiche horaire PDF à partir de 2028 : suit la fiche à l'écran (cases vides tant que la fiche prévisionnelle n'est
+  pas branchée, voir ci-dessus).
+- Restauration d'une sauvegarde : le fichier JSON est produit, sa relecture viendra avec la mise en service.

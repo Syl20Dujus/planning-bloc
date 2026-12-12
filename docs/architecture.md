@@ -45,6 +45,6 @@ flowchart LR
 | js/07 (+ échanges de 03) | domain/demandes + api + web              | ✅ 6a : demandes, échanges, souhaits           |
 | js/06                    | domain/paie + api + web                  | ✅ 6b : ancienneté, heures, paie, fiche        |
 | js/08                    | domain/mar + api + web                   | ✅ 6c : vacations, règles et fiche MAR         |
-| js/11, 13, 14            | domain + web                             | étape 6d                                       |
+| js/11, 13, 14            | domain/exports + api + web               | ✅ 6d : exports, historique, sauvegarde, aide  |
 
 Les décisions structurantes sont dans [adr/](adr/).
