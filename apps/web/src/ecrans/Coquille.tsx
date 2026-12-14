@@ -16,12 +16,15 @@ import type { Moi } from '../api';
 import { Icone, LIBELLES_COURTS, useTelephone } from '../composants/navigation';
 import { FournisseurPlanning } from '../planning';
 import { Conformite } from './Conformite';
+import { Demandes } from './Demandes';
+import { Echanges } from './Echanges';
 import { Competences, EquipeIade } from './Equipes';
 import { MonPlanning } from './MonPlanning';
 import { PlanningMois } from './PlanningMois';
 import { PlanningTypes } from './PlanningTypes';
 import { Programmation } from './Programmation';
 import { Salles } from './Salles';
+import { Souhaits } from './Souhaits';
 import { VueEnsemble } from './VueEnsemble';
 import { VueGlobale } from './VueGlobale';
 
@@ -40,6 +43,9 @@ const PORTES: readonly Onglet[] = [
   'competences',
   'competencesmar',
   'programmation',
+  'conges',
+  'echanges',
+  'souhaits',
 ];
 
 /**
@@ -166,6 +172,11 @@ export function Coquille({
         {actif === 'equipe' && <EquipeIade />}
         {actif === 'competences' && <Competences type="iade" />}
         {actif === 'competencesmar' && <Competences type="mar" />}
+        {actif === 'conges' && (
+          <Demandes moi={moi} date={date} onDate={setDate} aujourdhui={toIso(aujourdhui)} />
+        )}
+        {actif === 'echanges' && <Echanges moi={moi} />}
+        {actif === 'souhaits' && <Souhaits moi={moi} aujourdhui={toIso(aujourdhui)} />}
         {!PORTES.includes(actif) && (
           <section aria-labelledby="titre-a-venir">
             <h2 id="titre-a-venir">{libelle}</h2>

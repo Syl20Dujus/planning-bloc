@@ -89,13 +89,18 @@ export interface DemandeAbsence {
   readonly debut: IsoDate;
   readonly fin: IsoDate;
   readonly status?: StatutDemande | undefined;
+  /** Heures à récupérer ou capitalisées (types « Récupération heures supplémentaires », « Capitalisation… »). */
+  readonly heures?: number | undefined;
 }
 
 export interface Souhait {
+  readonly id?: number | string | undefined;
+  readonly role?: TypePersonnel | undefined;
   readonly name: string;
   readonly date: IsoDate;
   readonly type: string;
   readonly status: 'accepté' | 'en attente' | 'refusé';
+  readonly comment?: string | undefined;
 }
 
 export interface VacanceChirurgien {

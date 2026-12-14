@@ -341,7 +341,7 @@ describe('données enregistrées', () => {
       },
     };
     expect(
-      etatDepuisDonnees({ overrides: [], casesGabarit: cases }).gabarit!.impaire.lundi.matin.s1.chir,
+      etatDepuisDonnees({ ...DONNEES_VIDES, casesGabarit: cases }).gabarit!.impaire.lundi.matin.s1.chir,
     ).toBe('A');
   });
 });

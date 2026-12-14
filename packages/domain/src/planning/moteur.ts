@@ -1521,7 +1521,7 @@ export function creerPlanning(etat: EtatPlanning, options: OptionsPlanning = {})
     return c.t === 'CA' && (c.h || 0) > 0;
   }
 
-  function reelCaDays(person: Iade, d: IsoDate, f: IsoDate): number {
+  function reelCaDays(person: Pick<Iade, 'name' | 'flexRepos'>, d: IsoDate, f: IsoDate): number {
     let n = 0;
     for (const x = parseIsoDate(d); toIso(x) <= f && reelOn(toIso(x)); x.setDate(x.getDate() + 1))
       if (reelIsCa(person.name, toIso(x))) n++;

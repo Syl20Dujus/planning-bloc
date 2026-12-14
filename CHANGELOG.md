@@ -68,6 +68,17 @@
 - Téléphone (moins de 40rem) : barre basse « Ma semaine / Mois / Demandes / Plus » ; « Plus » ouvre la liste complète
   des écrans et les actions du compte (`ongletsPrincipaux`).
 - « Mon planning » : le jour courant est marqué « Aujourd’hui » et amené à l'écran à l'ouverture.
+- « Mon planning » (corrections F4 à F11 de la critique) : titre « Ma semaine », navigation de semaine sur une ligne
+  (‹ libellé ›, bouton « Revenir à cette semaine »), jours sans information (non renseigné, repos, week-end, absence)
+  sur une ligne compacte, dates sans majuscule au mois, total « 0h / 30h45 au contrat ».
+
+- Étape 6a — demandes, échanges et souhaits (`js/07-conges.js`, dépôt d'échange de `js/03-salles.js`) :
+  `packages/domain/src/demandes` (congés payés sur la période du 1er juin au 31 mai, droits acquis, jours posés,
+  congé principal d'été, rappel d'été, aperçu d'une demande de congé, calendrier des absences ; souhaits encadrés ;
+  dépôt, décision et retrait des demandes ; dépôt et décision des échanges ; droits), caractérisé contre l'ancien code
+  (`tools/caracterisation/demandes-legacy.mjs`, scénario synthétique). API : `/api/demandes`, `/api/echanges`,
+  `/api/souhaits` ; le serveur rejoue les règles et enregistre demandes, échanges, souhaits, paramètres du recueil et
+  vacations MAR dans `planning_donnees`. Web : onglets « Demandes », « Échanges » et « Souhaits ».
 
 ### Modifié
 
@@ -80,6 +91,11 @@
 - Il reste toujours au moins un éditeur : le dernier ne peut ni perdre ses droits ni être retiré.
 - Pas d'envoi de courriel (« Envoyer identifiant », réinitialisation) : le mot de passe temporaire est renvoyé une
   seule fois à l'éditeur, à transmettre par un canal sûr.
+- Demandes, souhaits, échanges : un lecteur dépose pour lui-même ; l'éditeur de la profession pour son équipe
+  (l'ancienne appli laissait choisir n'importe quel nom). Une demande en attente peut être retirée par la personne.
+  Une date de fin antérieure au début est refusée.
+- Validation d'un congé qui laisse des postes sans IADE : le serveur refuse (409, postes listés) sans confirmation
+  explicite (`forcer`), au lieu du double clic de l'ancienne appli.
 
 ### Corrigé
 
@@ -90,6 +106,8 @@
 
 - Docker : `docker-compose.yml`, `apps/*/Dockerfile`, `.dockerignore` et variables PostgreSQL de `.env.example`.
 - Coordonnées personnelles des IADE (`IADE_CONTACTS`, `applyIadeContacts`) : non reprises dans le dépôt, à saisir en base.
+- Créneaux vacants d'exemple de l'onglet Échanges (`VACANTS_EXEMPLE`) et congés « déjà connus »
+  (`KNOWN_LEAVES`, `KNOWN_CHIR_VACANCES`) : données d'exemple ou réelles, non reprises dans le dépôt.
 
 ### Anomalies relevées dans l'ancienne appli (conservées pour l'instant)
 
@@ -104,6 +122,9 @@
 - Deux modifications récurrentes de même date d'effet sur la même case : le tri ne départage pas (ordre dépendant du
   moteur JavaScript).
 - `applyMarExchange` crée une journée de vacations vide pour une date sans vacation.
+- L'onglet « Demandes » est masqué au MAR référent (`updateTabVisibility`), qui ne peut donc pas y valider les
+  demandes MAR ; comportement repris tel quel (l'API accepte sa décision).
+- Le nombre de souhaits par personne compte tous les mois, pas seulement celui du recueil.
 
 ### Reporté
 

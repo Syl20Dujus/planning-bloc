@@ -4,10 +4,12 @@
  */
 import Fastify, { type FastifyInstance } from 'fastify';
 import cookie from '@fastify/cookie';
-import { parityFromDate, toIso } from '@planning/domain';
+import { parityFromDate, toIso, type IsoDate } from '@planning/domain';
 import type { Base } from './db/client.js';
 import { routesAuth } from './routes/auth.js';
 import { routesPersonnes } from './routes/personnes.js';
+import { routesDemandes } from './routes/demandes.js';
+import { creerMagasin } from './routes/donnees.js';
 import { routesPlanning } from './routes/planning.js';
 import { ErreurHttp, chargerSession } from './routes/outils.js';
 
@@ -15,6 +17,8 @@ export interface OptionsApp {
   db: Base;
   logger?: boolean;
   cookieSecurise?: boolean;
+  /** Date du jour (tests) : par défaut, l'horloge du serveur. */
+  aujourdhui?: () => IsoDate;
 }
 
 export function buildApp(opts: OptionsApp): FastifyInstance {
@@ -45,7 +49,9 @@ export function buildApp(opts: OptionsApp): FastifyInstance {
 
   routesAuth(app, opts.db, opts.cookieSecurise ?? false);
   routesPersonnes(app, opts.db);
-  routesPlanning(app, opts.db);
+  const magasin = creerMagasin(opts.db);
+  routesPlanning(app, opts.db, magasin);
+  routesDemandes(app, magasin, opts.aujourdhui ?? (() => toIso(new Date())));
 
   return app;
 }

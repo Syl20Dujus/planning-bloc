@@ -25,3 +25,4 @@ export * from './ecrans/planning-mois.js';
 export * from './ecrans/mon-planning.js';
 export * from './ecrans/vue-salles.js';
 export * from './edition/index.js';
+export * from './demandes/index.js';

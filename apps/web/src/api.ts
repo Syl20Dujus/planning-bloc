@@ -1,6 +1,8 @@
 /** Client de l'API (`/api`, proxifié par Vite vers apps/api). La session est un cookie httpOnly : rien n'est stocké ici. */
 import type {
   ActionGabarit,
+  ConfigSouhaits,
+  NouvelleDemande,
   Categorie,
   DemandeAffectation,
   DonneesPlanning,
@@ -24,7 +26,8 @@ export class ErreurApi extends Error {
   constructor(
     readonly statut: number,
     message: string,
-    readonly details: { champ: string; message: string }[] = [],
+    /** Détails de validation (liste) ou complément d'un refus métier (objet, ex. postes laissés sans IADE). */
+    readonly details: { champ: string; message: string }[] | Record<string, unknown> = [],
   ) {
     super(message);
   }
@@ -39,7 +42,7 @@ async function appeler<T>(chemin: string, init: RequestInit = {}): Promise<T> {
   if (!rep.ok) {
     const corps = (await rep.json().catch(() => ({}))) as {
       erreur?: string;
-      details?: { champ: string; message: string }[];
+      details?: { champ: string; message: string }[] | Record<string, unknown>;
     };
     throw new ErreurApi(rep.status, corps.erreur ?? `Erreur ${rep.status}`, corps.details);
   }
@@ -77,7 +80,8 @@ export async function changerMotDePasse(actuel: string, nouveau: string): Promis
 
 /** Message lisible d'une erreur d'appel (détails de validation compris). */
 export function messageErreur(e: unknown): string {
-  if (e instanceof ErreurApi) return [e.message, ...e.details.map((d) => d.message)].join(' — ');
+  if (e instanceof ErreurApi)
+    return [e.message, ...(Array.isArray(e.details) ? e.details.map((d) => d.message) : [])].join(' — ');
   return 'Le serveur ne répond pas. Réessayez dans un instant.';
 }
 
@@ -103,3 +107,37 @@ export const supprimerModificationApi = (id: number | string) =>
 
 export const modifierGabarit = (p: PositionGabarit, action: ActionGabarit) =>
   envoyer('/api/planning/gabarit', 'POST', { ...p, action });
+
+// ===================== DEMANDES, ÉCHANGES, SOUHAITS (étape 6a) =====================
+
+export const deposerDemandeApi = (d: NouvelleDemande) => envoyer('/api/demandes', 'POST', d);
+
+export const deciderDemandeApi = (id: number | string, decision: 'validé' | 'refusé', forcer = false) =>
+  envoyer(`/api/demandes/${encodeURIComponent(String(id))}/decision`, 'POST', { decision, forcer });
+
+export const retirerDemandeApi = (id: number | string) =>
+  envoyer(`/api/demandes/${encodeURIComponent(String(id))}`, 'DELETE');
+
+export interface EchangePropose {
+  readonly from: string;
+  readonly dateFrom: string;
+  readonly codeFrom: string;
+  readonly to: string;
+  readonly dateTo: string;
+  readonly codeTo: string;
+  readonly motif: string;
+}
+
+export const deposerEchangeApi = (x: EchangePropose) => envoyer('/api/echanges', 'POST', x);
+
+export const deciderEchangeApi = (id: number | string, decision: 'validé' | 'refusé') =>
+  envoyer(`/api/echanges/${encodeURIComponent(String(id))}/decision`, 'POST', { decision });
+
+export const deposerSouhaitApi = (s: { name: string; date: string; type: string; comment: string }) =>
+  envoyer('/api/souhaits', 'POST', s);
+
+export const deciderSouhaitApi = (id: number | string, decision: 'accepté' | 'refusé') =>
+  envoyer(`/api/souhaits/${encodeURIComponent(String(id))}/decision`, 'POST', { decision });
+
+export const configurerSouhaitsApi = (c: Partial<ConfigSouhaits>) =>
+  envoyer('/api/souhaits/config', 'PUT', c);

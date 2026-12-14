@@ -1,7 +1,7 @@
 /** Routes du planning (étape 5b) : lecture, affectations, programmation, gabarit, journal, droits. */
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { FastifyInstance } from 'fastify';
-import { parityFromDate, parseIsoDate } from '@planning/domain';
+import { DONNEES_VIDES, parityFromDate, parseIsoDate } from '@planning/domain';
 import { appDeTest, connecter, creerPersonne } from './test-outils.js';
 
 const LUNDI = '2026-12-07';
@@ -27,7 +27,7 @@ describe('planning', () => {
     expect((await app.inject({ method: 'GET', url: '/api/planning' })).statusCode).toBe(401);
     const r = await appel(lecteur, 'GET', '/api/planning');
     expect(r.statusCode).toBe(200);
-    expect(r.json()).toEqual({ donnees: { overrides: [], casesGabarit: {} } });
+    expect(r.json()).toEqual({ donnees: DONNEES_VIDES });
   });
 
   it('affectation : réservée aux éditeurs, validée, enregistrée et journalisée', async () => {

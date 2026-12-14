@@ -28,12 +28,18 @@ Plan en 7 étapes : voir `docs/architecture.md` (tableau de correspondance). Une
   4 (js/12 → `apps/api` + `packages/domain/src/comptes`) : faites. Étape 5 : 5a (écrans en lecture, connexion,
   « Mon planning », `packages/domain/src/ecrans`) et 5b (édition : menus d'affectation, programmation, planning types,
   conformité, vue d'ensemble, équipe, compétences ; `packages/domain/src/edition`, routes `/api/planning*`) faites.
-  Prochaine : étape 6 (js/06, 07, 08, 11, 13, 14), avec ce que la 5b a reporté : fiche personne, ancienneté et heures
-  dues, carte de répartition auto / ajustement du roulement / règles MAR dans Conformité, Historique.
-- État du planning : l'API enregistre `DonneesPlanning` (modifications + `casesGabarit`) dans `planning_donnees` ;
-  le web le charge via `FournisseurPlanning` (`apps/web/src/planning.tsx`) puis `etatDepuisDonnees` → `creerPlanning`.
-  Écriture : le navigateur n'envoie que l'intention, le serveur rejoue la règle du domaine. Le reste de l'état (demandes,
-  échanges, réel) part encore de `ETAT_VIDE` (étape 6).
+  Étape 6 découpée : 6a (js/07 + dépôt d'échange de js/03 → `packages/domain/src/demandes`, routes `/api/demandes`,
+  `/api/echanges`, `/api/souhaits`, onglets Demandes / Échanges / Souhaits) faite. Prochaines : 6b paie (js/06 :
+  ancienneté, heures dues, fiche personne, réel et corrections de fiche en base), 6c MAR (js/08, règles MAR dans
+  Conformité), 6d exports / sauvegarde / Historique / aide (js/11, 13, 14), plus la carte de répartition auto et
+  l'ajustement du roulement reportés par la 5b.
+- Copie locale des js/ de l'artifact : `read_file` avec `paths` les enregistre sur disque (scratchpad) sans les lire ;
+  les scripts `tools/caracterisation/*.mjs` prennent ce dossier en argument.
+- État du planning : l'API enregistre `DonneesPlanning` (modifications, `casesGabarit`, demandes, échanges, souhaits,
+  `souhaitsCfg`, `marExtra`) dans `planning_donnees` (une ligne JSON par clé, sans migration), via `creerMagasin`
+  (`apps/api/src/routes/donnees.ts`, file d'écriture unique) ; le web le charge via `FournisseurPlanning`
+  (`apps/web/src/planning.tsx`) puis `etatDepuisDonnees` → `creerPlanning`. Écriture : le navigateur n'envoie que
+  l'intention, le serveur rejoue la règle du domaine. Réel et corrections de fiche partent encore de `ETAT_VIDE` (6b).
 - Web : `App` (session) → `Connexion` / `ChangementMotDePasse` / `Coquille` (onglets = `ongletsVisibles(mode)`,
   onglets non portés = message « prochaine étape »). E2E : Playwright lance `pnpm --filter @planning/api e2e`
   (base en mémoire, comptes fictifs de `apps/web/e2e/comptes.ts`) et `vite preview` avec proxy `/api`.
