@@ -35,9 +35,10 @@ export const ONGLETS = [
   { id: 'planningtypes', label: 'Roulements', groupe: 'plannings' },
   { id: 'programmation', label: 'Programme opératoire', groupe: 'plannings' },
   { id: 'dashboard', label: 'Tableau de bord', groupe: 'plannings' },
+  // « À traiter » (étape 7c) remplace l'onglet Alertes : il en garde l'identifiant (progression de l'aide).
+  { id: 'alertes', label: 'À traiter', groupe: 'suivi' },
   { id: 'compta', label: 'Paie du mois', groupe: 'suivi' },
   { id: 'conformite', label: 'Conformité', groupe: 'suivi' },
-  { id: 'alertes', label: 'Alertes', groupe: 'suivi' },
   { id: 'historique', label: 'Journal des modifications', groupe: 'suivi' },
   { id: 'legende', label: 'Légende', groupe: 'suivi' },
   { id: 'equipe', label: 'Équipe IADE', groupe: 'equipes' },
@@ -50,7 +51,7 @@ export const ONGLETS = [
 
 export type Onglet = (typeof ONGLETS)[number]['id'];
 
-/** Onglets du cadre de bloc : tout le groupe Plannings ; Conformité, Alertes, Historique, Légende ; chirurgiens, programmation. */
+/** Onglets du cadre de bloc : tout le groupe Plannings ; Conformité, À traiter, Historique, Légende ; chirurgiens, programmation. */
 export const BLOC_ALLOWED_TABS: readonly Onglet[] = [
   'bloc',
   'crori',
@@ -91,7 +92,8 @@ const REGLES: Partial<Record<Onglet, (m: Mode) => boolean>> = {
   droits: estEditeurIade,
   equipemar: estEditeur,
   chirurgiens: estEditeur,
-  alertes: estEditeur,
+  // À traiter : chacun (un lecteur y voit les échanges qu'on lui propose), sauf le lecteur bloc sans profession
+  alertes: (m) => m !== 'lecteur_bloc',
 };
 
 /**

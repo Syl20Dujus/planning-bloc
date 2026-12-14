@@ -2,13 +2,15 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { DONNEES_VIDES, PAIE_VIDE, type DonneesPaie } from '@planning/domain';
+import { DONNEES_VIDES, PAIE_VIDE, type DonneesPaie, type DonneesPlanning } from '@planning/domain';
 import type { ReponsePaie } from '../api';
 import { FournisseurPaie } from '../paie';
 import { FournisseurPlanning } from '../planning';
 import { moiFictif, simulerApi } from '../test-outils';
 import { Alertes } from './Alertes';
+import { ATraiter, PastilleATraiter } from './ATraiter';
 import { Compta } from './Compta';
+import { EquiteHeures } from './EquiteHeures';
 import { MesCompteurs } from './MesCompteurs';
 import { MonContrat } from './MonContrat';
 
@@ -279,9 +281,67 @@ describe('Alertes', () => {
 
   it('autres éditeurs : pas d’alerte de cette nature', () => {
     simulerApi(base(paie()));
-    monter(<Alertes moi={marRef} />);
+    const { container } = monter(<Alertes moi={marRef} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+});
+
+describe('Équité des heures hors roulement (tableau de bord des cadres)', () => {
+  it('12 mois glissants, une ligne par IADE', async () => {
+    simulerApi(base(paie()));
+    monter(<EquiteHeures aujourdhui="2028-01-15" />);
+    const tableau = await screen.findByRole('table', { name: 'Heures hors roulement par IADE' });
+    expect(screen.getByText(/du 16\/01\/2027 au 15\/01\/2028/)).toBeInTheDocument();
+    expect(within(tableau).getByRole('rowheader', { name: 'Sylvain' })).toBeInTheDocument();
+    expect(within(tableau).getAllByRole('row').length).toBeGreaterThan(5);
+  });
+});
+
+describe('À traiter (remplace Alertes)', () => {
+  const planning = (d: Partial<DonneesPlanning>) => ({ donnees: { ...DONNEES_VIDES, ...d } });
+  const donnees = {
+    exchanges: [
+      { id: 1, role: 'iade' as const, status: 'en attente' as const, accord: 'attendu' as const, from: 'Alex', to: 'Sylvain', dateFrom: '2028-04-11', codeFrom: '18H', dateTo: '2028-04-11', codeTo: '14H' }, // prettier-ignore
+    ],
+    leaveRequests: [
+      { id: 1, role: 'iade' as const, name: 'Alex', type: 'Congé annuel', debut: '2028-05-02', fin: '2028-05-05', status: 'en attente' as const }, // prettier-ignore
+    ],
+  };
+
+  it('lecteur : l’échange qu’on lui propose, pastille et lien vers l’écran', async () => {
+    simulerApi({ ...base(paie()), 'GET /api/planning': ok(planning(donnees)) });
+    const ouvrir = vi.fn();
+    const u = userEvent.setup();
+    monter(
+      <>
+        <PastilleATraiter moi={lecteur} aujourdhui="2028-04-10" />
+        <ATraiter moi={lecteur} aujourdhui="2028-04-10" onOuvrir={ouvrir} />
+      </>,
+    );
     expect(
-      screen.getByText('Aucune alerte de cette nature pour ce rôle pour le moment.'),
+      await screen.findByRole('heading', { name: 'Échanges qu’on vous propose (1)' }),
     ).toBeInTheDocument();
+    expect(screen.getByText('(1 en attente)')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /Demandes d’absence/ })).not.toBeInTheDocument();
+    await u.click(screen.getByRole('button', { name: 'Ouvrir Échanges' }));
+    expect(ouvrir).toHaveBeenCalledWith('echanges');
+  });
+
+  it('cadre IADE : demandes à décider, puis les alertes de l’équipe ; rien sinon', async () => {
+    simulerApi({ ...base(paie()), 'GET /api/planning': ok(planning(donnees)) });
+    const { unmount } = monter(
+      <ATraiter moi={cadre} aujourdhui="2028-04-10" onOuvrir={() => {}} />,
+      new Date('2028-04-10T10:00:00'),
+    );
+    expect(
+      await screen.findByRole('heading', { name: 'Demandes d’absence à décider (1)' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Du 02/05/2028 au 05/05/2028')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Ouvrir Absences' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Alertes de l’équipe IADE' })).toBeInTheDocument();
+    unmount();
+    simulerApi(base(paie()));
+    monter(<ATraiter moi={marRef} aujourdhui="2028-04-10" onOuvrir={() => {}} />);
+    expect(screen.getByText('Rien à traiter pour le moment.')).toBeInTheDocument();
   });
 });

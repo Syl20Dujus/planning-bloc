@@ -141,6 +141,19 @@ export const deposerEchangeApi = (x: EchangePropose) => envoyer('/api/echanges',
 export const deciderEchangeApi = (id: number | string, decision: 'validé' | 'refusé') =>
   envoyer(`/api/echanges/${encodeURIComponent(String(id))}/decision`, 'POST', { decision });
 
+/** Bourse aux échanges (étape 7c) : offre ouverte, reprise, accord du collègue, retrait. */
+export const deposerOffreApi = (o: { from: string; dateFrom: string; codeFrom: string; motif: string }) =>
+  envoyer('/api/echanges', 'POST', { ouvert: true, ...o });
+
+export const reprendreOffreApi = (id: number | string, r: { dateTo: string; codeTo: string }) =>
+  envoyer(`/api/echanges/${encodeURIComponent(String(id))}/reprise`, 'POST', r);
+
+export const repondreEchangeApi = (id: number | string, accepte: boolean) =>
+  envoyer(`/api/echanges/${encodeURIComponent(String(id))}/reponse`, 'POST', { accepte });
+
+export const retirerEchangeApi = (id: number | string) =>
+  envoyer(`/api/echanges/${encodeURIComponent(String(id))}`, 'DELETE');
+
 export const deposerSouhaitApi = (s: { name: string; date: string; type: string; comment: string }) =>
   envoyer('/api/souhaits', 'POST', s);
 
@@ -220,3 +233,14 @@ export const lireHistoriqueApi = (filtre: FiltreHistorique) =>
 /** Sauvegarde JSON des données enregistrées (cadres IADE) : texte du fichier. */
 export const lireSauvegardeApi = () =>
   appeler<unknown>('/api/sauvegarde').then((s) => JSON.stringify(s, null, 2));
+
+// ===================== AGENDA (étape 7c) =====================
+
+export type LienAgenda = { actif: false } | { actif: true; creeLe: string };
+
+export const lireLienAgendaApi = () => appeler<LienAgenda>('/api/agenda/lien');
+export const creerLienAgendaApi = () =>
+  appeler<{ jeton: string; creeLe: string }>('/api/agenda/lien', { method: 'POST' });
+export const supprimerLienAgendaApi = () => appeler<void>('/api/agenda/lien', { method: 'DELETE' });
+/** Adresse du flux à donner à l'agenda du téléphone. */
+export const urlAgenda = (jeton: string) => `${window.location.origin}/api/agenda/${jeton}.ics`;

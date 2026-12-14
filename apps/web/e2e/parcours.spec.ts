@@ -128,7 +128,8 @@ test('éditeur : modification d’une case enregistrée par l’API, programmati
     ['Compétences MAR', 'Compétences MAR'],
     ['Mon contrat', 'Mon contrat'],
     ['Paie du mois', 'Paie du mois'],
-    ['Alertes', 'Alertes'],
+    // la pastille ajoute « (N en attente) » au nom du bouton
+    [/^À traiter/, 'À traiter'],
     ['Équipe MAR', 'Équipe MAR'],
   ] as const) {
     await nav.getByRole('button', { name: onglet, exact: true }).click();

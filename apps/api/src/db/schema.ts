@@ -61,4 +61,18 @@ export const journal = sqliteTable('journal', {
   texte: text('texte').notNull(),
 });
 
+/**
+ * Lien d'abonnement à l'agenda d'une personne (un par personne). Seule l'empreinte SHA-256 du jeton est gardée :
+ * le lien n'est montré qu'à sa création ; en créer un nouveau révoque l'ancien.
+ */
+export const agendaJetons = sqliteTable('agenda_jetons', {
+  personneId: integer('personne_id')
+    .primaryKey()
+    .references(() => personnes.id, { onDelete: 'cascade' }),
+  empreinte: text('empreinte').notNull().unique(),
+  creeLe: text('cree_le')
+    .notNull()
+    .default(sql`CURRENT_TIMESTAMP`),
+});
+
 export type Personne = typeof personnes.$inferSelect;

@@ -126,6 +126,7 @@ describe('coquille', () => {
       'Endoscopie',
       'Planning global',
       'Planning du mois',
+      'À traiter',
       'Légende',
     ]);
     expect(within(nav).getByRole('group', { name: 'Moi' })).toBeInTheDocument();

@@ -76,6 +76,56 @@ describe('exports', () => {
     expect(screen.queryByRole('button', { name: /Agenda/ })).not.toBeInTheDocument();
   });
 
+  it('Mon planning : lien d’abonnement créé, copié, remplacé puis supprimé', async () => {
+    const jeton = 'a'.repeat(43);
+    const appels = simulerApi({
+      ...planning,
+      'GET /api/agenda/lien': ok({ actif: false }),
+      'POST /api/agenda/lien': ok({ jeton, creeLe: '2028-01-12T08:00:00.000Z' }),
+      'DELETE /api/agenda/lien': { statut: 204 },
+    });
+    const u = userEvent.setup();
+    render(
+      <FournisseurPlanning>
+        <MonPlanning moi={lecteur} date="2028-01-12" aujourdhui="2028-01-12" />
+      </FournisseurPlanning>,
+    );
+    const abonnement = await screen.findByRole('region', { name: 'Abonnement (mise à jour automatique)' });
+    await u.click(within(abonnement).getByRole('button', { name: 'Créer mon lien d’abonnement' }));
+    const champ = await within(abonnement).findByRole('textbox', { name: 'Lien d’abonnement' });
+    const url = `${window.location.origin}/api/agenda/${jeton}.ics`;
+    expect(champ).toHaveValue(url);
+    expect(within(abonnement).getByRole('link', { name: 'Ouvrir dans l’agenda' })).toHaveAttribute(
+      'href',
+      url.replace(/^https?:/, 'webcal:'),
+    );
+    await u.click(within(abonnement).getByRole('button', { name: 'Copier le lien' }));
+    expect(await navigator.clipboard.readText()).toBe(url);
+    expect(within(abonnement).getByText('Lien copié.')).toBeInTheDocument();
+    expect(within(abonnement).getByRole('button', { name: 'Remplacer le lien' })).toBeInTheDocument();
+    await u.click(within(abonnement).getByRole('button', { name: 'Supprimer le lien' }));
+    expect(await within(abonnement).findByText(/Lien supprimé/)).toBeInTheDocument();
+    expect(within(abonnement).queryByRole('textbox')).not.toBeInTheDocument();
+    expect(appels.map((x) => x.cle).filter((c) => c.includes('agenda'))).toEqual([
+      'GET /api/agenda/lien',
+      'POST /api/agenda/lien',
+      'DELETE /api/agenda/lien',
+    ]);
+  });
+
+  it('Mon planning : lien d’abonnement déjà actif', async () => {
+    simulerApi({
+      ...planning,
+      'GET /api/agenda/lien': ok({ actif: true, creeLe: '2028-01-02T08:00:00.000Z' }),
+    });
+    render(
+      <FournisseurPlanning>
+        <MonPlanning moi={lecteur} date="2028-01-12" aujourdhui="2028-01-12" />
+      </FournisseurPlanning>,
+    );
+    expect(await screen.findByText('Lien actif depuis le 02/01/2028.')).toBeInTheDocument();
+  });
+
   it('Planning du mois : PDF, tableur et planning global (éditeurs)', async () => {
     simulerApi(planning);
     const u = userEvent.setup();

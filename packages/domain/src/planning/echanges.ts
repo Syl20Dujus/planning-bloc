@@ -26,11 +26,14 @@ export function slotLabel(role: string, code: string | null | undefined): string
   return info ? `${code} (${info.desc.replace(' → ', '–')})` : code || '—';
 }
 
-/** Échange décrit par ses deux créneaux (les anciens échanges libres n'en ont pas). */
+/**
+ * Échange décrit par ses deux créneaux (les anciens échanges libres n'en ont pas, une offre ouverte pas encore
+ * reprise non plus : elle ne bloque ni ne modifie aucun planning).
+ */
 function aDesCreneaux(
   x: Echange,
 ): x is Echange & { from: string; to: string; dateFrom: IsoDate; dateTo: IsoDate } {
-  return !!x.dateFrom && x.codeFrom !== undefined;
+  return !!x.dateFrom && x.codeFrom !== undefined && !(x.ouvert && !x.to);
 }
 
 /** Remplacements à appliquer un jour donné d'après les échanges validés : {nomInitial: {to, id}}. */
@@ -105,6 +108,7 @@ export function exchangeOn(
 }
 
 export function exchangeTitle(x: Echange): string {
+  if (x.ouvert && !x.to) return `${x.from} → offre ouverte`;
   return x.dateFrom ? `${x.from} ⇄ ${x.to}` : x.title || '';
 }
 

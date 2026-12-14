@@ -27,12 +27,13 @@ import { Astuce, CentreAide, VisiteGuidee, useProgressionAide } from '../composa
 import { Icone, LIBELLES_COURTS, useTelephone } from '../composants/navigation';
 import { FournisseurPaie } from '../paie';
 import { FournisseurPlanning } from '../planning';
-import { Alertes } from './Alertes';
+import { ATraiter, PastilleATraiter } from './ATraiter';
 import { Compta } from './Compta';
 import { MesCompteurs } from './MesCompteurs';
 import { Conformite } from './Conformite';
 import { Demandes } from './Demandes';
 import { Echanges } from './Echanges';
+import { EquiteHeures } from './EquiteHeures';
 import { Historique } from './Historique';
 import { Competences, EquipeIade, EquipeMar } from './Equipes';
 import { MonContrat } from './MonContrat';
@@ -223,6 +224,7 @@ export function Coquille({
                     onClick={() => ouvrir(o.id)}
                   >
                     {libelleOnglet(o.id, moi.mode)}
+                    {o.id === 'alertes' && <PastilleATraiter moi={moi} aujourdhui={toIso(aujourdhui)} />}
                   </button>
                 ))}
               </div>
@@ -273,7 +275,16 @@ export function Coquille({
         {actif === 'planningtypes' && <PlanningTypes />}
         {actif === 'programmation' && <Programmation date={date} />}
         {actif === 'conformite' && <Conformite date={date} onDate={setDate} reglesMar={editionMar} />}
-        {actif === 'dashboard' && <VueEnsemble date={date} onDate={setDate} />}
+        {actif === 'dashboard' && (
+          <>
+            <VueEnsemble date={date} onDate={setDate} />
+            {estEditeurIade(moi.mode) && (
+              <FournisseurPaie maintenant={aujourdhui}>
+                <EquiteHeures aujourdhui={toIso(aujourdhui)} />
+              </FournisseurPaie>
+            )}
+          </>
+        )}
         {actif === 'equipe' && <EquipeIade />}
         {actif === 'equipemar' && <EquipeMar />}
         {actif === 'competences' && <Competences type="iade" />}
@@ -288,7 +299,7 @@ export function Coquille({
           <FournisseurPaie maintenant={aujourdhui}>
             {actif === 'perso' && <MonContrat moi={moi} date={date} />}
             {actif === 'compta' && <Compta aujourdhui={aujourdhui} />}
-            {actif === 'alertes' && <Alertes moi={moi} />}
+            {actif === 'alertes' && <ATraiter moi={moi} aujourdhui={toIso(aujourdhui)} onOuvrir={ouvrir} />}
           </FournisseurPaie>
         )}
         {!PORTES.includes(actif) && (

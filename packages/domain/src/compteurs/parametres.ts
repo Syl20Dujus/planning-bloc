@@ -16,6 +16,9 @@ export interface ParametresCompteurs {
   readonly tauxReposContingent: number;
   /** Part du contingent à partir de laquelle une alerte s'affiche. */
   readonly seuilAlerteContingent: number;
+  /** Tableau d'équité : période glissante en mois et écart à la moyenne signalé (0,2 = 20 %). */
+  readonly equiteMois: number;
+  readonly seuilEquite: number;
 }
 
 export const PARAMETRES_COMPTEURS: ParametresCompteurs = {
@@ -26,4 +29,6 @@ export const PARAMETRES_COMPTEURS: ParametresCompteurs = {
   contingentHeures: 220,
   tauxReposContingent: 0.5,
   seuilAlerteContingent: 0.8,
+  equiteMois: 12,
+  seuilEquite: 0.2,
 };

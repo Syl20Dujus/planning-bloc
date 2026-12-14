@@ -153,6 +153,20 @@
     (cabinet de 20 salariés au plus) (`contingentHeures`) ;
   - « Mon contrat » : détail des mouvements de congés (acquisitions, retenues, fractionnement, jours posés par mois).
     `compteursPersonnels` passe de `paie` à `compteurs`.
+- Étape 7c — abonnement à l’agenda : chacun crée dans « Mon planning » un lien privé et révocable (`/api/agenda/<jeton>.ics`,
+  jeton haché en base, table `agenda_jetons`) que son agenda relit tout seul (12 semaines à partir de la semaine
+  dernière). L’export .ics ponctuel reste. Le lien ne fonctionne qu’une fois l’application en ligne.
+- Étape 7c — bourse aux échanges (`packages/domain/src/demandes/bourse.ts`) : un créneau peut être offert à toute
+  l’équipe ; le premier collègue qui le reprend donne un de ses créneaux en retour (contrôles d’un échange nominatif).
+  Un échange nominatif déposé par la personne attend l’accord du collègue (« J’accepte » / « Je refuse ») avant la
+  décision du cadre ; un échange déposé par un cadre n’attend pas. La personne retire sa proposition tant qu’elle n’est
+  pas décidée. Routes `/api/echanges/:id/reprise`, `/reponse`, `DELETE /api/echanges/:id`. Les échanges existants
+  restent valables (champs `ouvert` et `accord` facultatifs).
+- Étape 7c — tableau d’équité (cadres IADE, « Tableau de bord ») : heures faites hors roulement sur 12 mois
+  glissants, ramenées à un temps plein, écarts de plus de 20 % à la moyenne signalés (`equiteHorsRoulement`).
+- Étape 7c — onglet « À traiter » en tête du groupe Suivi, avec pastille du nombre, à la place de « Alertes » (même
+  identifiant) : échanges qu’on vous propose, demandes d’absence et échanges à décider, postes sans IADE des 7
+  prochains jours, puis les alertes de l’équipe IADE. Ouvert aussi aux lecteurs IADE et MAR (`aTraiter`).
 
 - À la connexion, un lecteur arrive sur « Mon planning » et un éditeur sur « Bloc général » (`ongletInitial`) ;
   l'ancienne appli ouvrait toujours « Bloc général ».

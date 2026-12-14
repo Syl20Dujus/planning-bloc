@@ -161,13 +161,18 @@ export interface NouvelEchange {
   readonly motif?: string | undefined;
 }
 
-const creneau = (role: string, d: IsoDate | undefined, c: string | undefined) =>
+export const creneau = (role: string, d: IsoDate | undefined, c: string | undefined) =>
   ` (${formatDateFr(d)}, ${slotLabel(role, c)})`;
 
+/**
+ * Dépôt d'un échange nominatif. `accordRequis` (dépôt par la personne elle-même, pas par un cadre) : le collègue
+ * désigné doit accepter avant que le cadre puisse valider (étape 7c).
+ */
 export function deposerEchange(
   P: Pick<Planning, 'exchangeError'>,
   echanges: readonly Echange[],
   x: NouvelEchange,
+  accordRequis = false,
 ): { exchanges: Echange[]; journal: LigneJournal[] } {
   const err = P.exchangeError(x.role, x.from, x.dateFrom, x.codeFrom, x.to, x.dateTo, x.codeTo);
   if (err) throw new DemandeImpossible(err);
@@ -182,6 +187,7 @@ export function deposerEchange(
     to: x.to,
     dateTo: x.dateTo,
     codeTo: x.codeTo,
+    ...(accordRequis ? { accord: 'attendu' as const } : {}),
   };
   return {
     exchanges: [...echanges, e],
@@ -202,6 +208,10 @@ export function deciderEchange(
 ): { exchanges: Echange[]; marExtra: Record<IsoDate, VacationsMar>; journal: LigneJournal[] } | null {
   const x = etat.exchanges.find((e) => e.id === id);
   if (!x || x.status !== 'en attente') return null;
+  if (decision === 'validé' && x.accord === 'attendu')
+    throw new DemandeImpossible(
+      x.to ? `En attente de l'accord de ${x.to}.` : "Offre ouverte : personne ne l'a encore reprise.",
+    );
   const maj: Echange = { ...x, status: decision };
   const texte =
     decision === 'validé'

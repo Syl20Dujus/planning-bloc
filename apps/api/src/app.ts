@@ -6,6 +6,7 @@ import Fastify, { type FastifyInstance } from 'fastify';
 import cookie from '@fastify/cookie';
 import { parityFromDate, toIso, type IsoDate } from '@planning/domain';
 import type { Base } from './db/client.js';
+import { routesAgenda } from './routes/agenda.js';
 import { routesAuth } from './routes/auth.js';
 import { routesPersonnes } from './routes/personnes.js';
 import { routesDemandes } from './routes/demandes.js';
@@ -60,6 +61,7 @@ export function buildApp(opts: OptionsApp): FastifyInstance {
   routesPaie(app, opts.db, magasin, opts.maintenant ?? (() => new Date()));
   routesMar(app, magasin);
   routesHistorique(app, opts.db, magasin, opts.maintenant ?? (() => new Date()));
+  routesAgenda(app, opts.db, magasin, opts.maintenant ?? (() => new Date()));
 
   return app;
 }

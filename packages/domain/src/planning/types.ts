@@ -79,6 +79,16 @@ export interface Echange {
   readonly motif?: string | undefined;
   readonly title?: string | undefined;
   readonly detail?: string | undefined;
+  /**
+   * Offre ouverte à toute l'équipe (étape 7c) : déposée sans collègue ; `to`, `dateTo` et `codeTo` sont remplis
+   * par celui qui la reprend en donnant un de ses créneaux.
+   */
+  readonly ouvert?: boolean | undefined;
+  /**
+   * Accord du collègue avant la décision du cadre (étape 7c) : « attendu » tant que le collègue désigné n'a pas
+   * répondu ou qu'une offre ouverte n'a pas été reprise. Absent : échange déposé par un cadre (ou avant 7c).
+   */
+  readonly accord?: 'attendu' | 'accepté' | 'refusé' | undefined;
 }
 
 export interface DemandeAbsence {
