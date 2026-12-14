@@ -29,8 +29,8 @@ Plan en 7 étapes : voir `docs/architecture.md` (tableau de correspondance). Une
   « Mon planning », `packages/domain/src/ecrans`) et 5b (édition : menus d'affectation, programmation, planning types,
   conformité, vue d'ensemble, équipe, compétences ; `packages/domain/src/edition`, routes `/api/planning*`) faites.
   Étape 6 découpée : 6a (js/07 + dépôt d'échange de js/03 → `packages/domain/src/demandes`, routes `/api/demandes`,
-  `/api/echanges`, `/api/souhaits`, onglets Demandes / Échanges / Souhaits) faite. Prochaines : 6b paie (js/06 :
-  ancienneté, heures dues, fiche personne, réel et corrections de fiche en base), 6c MAR (js/08, règles MAR dans
+  `/api/echanges`, `/api/souhaits`, onglets Demandes / Échanges / Souhaits) et 6b (js/06 → `packages/domain/src/paie`, routes
+  `/api/paie*`, `/api/reel`, `PUT /api/planning/fiche`, onglets Mon contrat / Compta / Alertes) faites. Prochaines : 6c MAR (js/08, règles MAR dans
   Conformité), 6d exports / sauvegarde / Historique / aide (js/11, 13, 14), plus la carte de répartition auto et
   l'ajustement du roulement reportés par la 5b.
 - Copie locale des js/ de l'artifact : `read_file` avec `paths` les enregistre sur disque (scratchpad) sans les lire ;
@@ -39,7 +39,10 @@ Plan en 7 étapes : voir `docs/architecture.md` (tableau de correspondance). Une
   `souhaitsCfg`, `marExtra`) dans `planning_donnees` (une ligne JSON par clé, sans migration), via `creerMagasin`
   (`apps/api/src/routes/donnees.ts`, file d'écriture unique) ; le web le charge via `FournisseurPlanning`
   (`apps/web/src/planning.tsx`) puis `etatDepuisDonnees` → `creerPlanning`. Écriture : le navigateur n'envoie que
-  l'intention, le serveur rejoue la règle du domaine. Réel et corrections de fiche partent encore de `ETAT_VIDE` (6b).
+  l'intention, le serveur rejoue la règle du domaine. `ficheCorrections` fait partie de `DonneesPlanning` ; le réel est la clé `reel` (`DonneesReel`,
+  importé par `pnpm --filter @planning/api reel:importer`), la paie la clé `paie` (`DonneesPaie` : écritures, soldes
+  de départ, clôtures, visas — servie filtrée selon le rôle). Côté web : `etatComplet(donnees, reel)`, `FournisseurPaie`
+  (`apps/web/src/paie.tsx`) → `creerPaie`.
 - Web : `App` (session) → `Connexion` / `ChangementMotDePasse` / `Coquille` (onglets = `ongletsVisibles(mode)`,
   onglets non portés = message « prochaine étape »). E2E : Playwright lance `pnpm --filter @planning/api e2e`
   (base en mémoire, comptes fictifs de `apps/web/e2e/comptes.ts`) et `vite preview` avec proxy `/api`.

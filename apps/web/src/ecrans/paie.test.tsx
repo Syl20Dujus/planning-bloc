@@ -1,0 +1,227 @@
+/** Écrans de l'étape 6b : Mon contrat, Compta (fiche horaire, résumé de paie), Alertes (API simulée). */
+import { render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { DONNEES_VIDES, PAIE_VIDE, type DonneesPaie } from '@planning/domain';
+import type { ReponsePaie } from '../api';
+import { FournisseurPaie } from '../paie';
+import { FournisseurPlanning } from '../planning';
+import { moiFictif, simulerApi } from '../test-outils';
+import { Alertes } from './Alertes';
+import { Compta } from './Compta';
+import { MonContrat } from './MonContrat';
+
+const maintenant = new Date('2028-01-15T10:00:00');
+const lecteur = moiFictif();
+const cadre = moiFictif({ id: 2, nom: 'Cadre', mode: 'editeur_iade1', modeLibelle: 'Éditeur Cadre IADE 1' });
+const marRef = moiFictif({ id: 4, nom: 'Ref', categorie: 'mar', mode: 'editeur_mar' });
+
+const paie = (p: Partial<DonneesPaie> = {}): ReponsePaie => ({
+  paie: { ...PAIE_VIDE, ...p },
+  entrees: { Sylvain: { dateEntree: '2021-11-01', anciennetePrecedente: 0 } },
+});
+const ok = (corps: unknown) => ({ statut: 200, corps });
+const base = (r: ReponsePaie) => ({
+  'GET /api/planning': ok({ donnees: DONNEES_VIDES }),
+  'GET /api/paie': ok(r),
+});
+const monter = (ui: React.ReactNode, horloge = maintenant) =>
+  render(
+    <FournisseurPlanning>
+      <FournisseurPaie maintenant={horloge}>{ui}</FournisseurPaie>
+    </FournisseurPlanning>,
+  );
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe('Mon contrat', () => {
+  it('un IADE lecteur voit sa fiche et son compteur, sans les actions des cadres', async () => {
+    simulerApi(
+      base(
+        paie({
+          ecritures: [
+            { id: 1, name: 'Sylvain', date: '2027-12-01', kind: 'credit', heures: 4, note: 'garde' },
+          ],
+          soldesDepart: { Sylvain: '+2:00' },
+        }),
+      ),
+    );
+    monter(<MonContrat moi={lecteur} date="2028-01-10" />);
+    expect(screen.getByRole('heading', { name: 'Sylvain' })).toBeInTheDocument();
+    expect(screen.queryByRole('combobox', { name: 'Personne' })).not.toBeInTheDocument();
+    expect(screen.getByText(/Ancienneté/)).toBeInTheDocument();
+    expect(await screen.findByText('Heures en plus · 4 h')).toBeInTheDocument();
+    expect(screen.getByText('Solde de départ · 2 h')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Supprimer' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Nouvelle écriture' })).not.toBeInTheDocument();
+  });
+
+  it('un cadre choisit la personne, prévisualise et enregistre une écriture, en supprime une', async () => {
+    const avant = paie({
+      ecritures: [{ id: 1, name: 'Alex', date: '2027-12-01', kind: 'credit', heures: 3, note: '' }],
+    });
+    const appels = simulerApi({
+      ...base(avant),
+      'POST /api/paie/ecritures': ok(avant),
+      'DELETE /api/paie/ecritures/1': ok(paie()),
+      'PUT /api/paie/soldes-depart': ok(paie({ soldesDepart: { Alex: '+1:00' } })),
+    });
+    const u = userEvent.setup();
+    monter(<MonContrat moi={cadre} date="2028-01-10" />);
+    await u.selectOptions(screen.getByRole('combobox', { name: 'Personne' }), 'Alex');
+    expect(screen.getByRole('heading', { name: 'Alex' })).toBeInTheDocument();
+    await u.selectOptions(screen.getByRole('combobox', { name: 'Type' }), 'credit');
+    await u.clear(screen.getByLabelText('Date'));
+    await u.type(screen.getByLabelText('Date'), '2028-01-11');
+    await u.type(screen.getByLabelText('Heures'), '10');
+    expect(screen.getByRole('status')).toHaveTextContent('8 h à +25% + 2 h à +50% → +13 h majorées');
+    await u.click(screen.getByRole('button', { name: 'Enregistrer' }));
+    expect(appels.find((a) => a.cle === 'POST /api/paie/ecritures')?.corps).toEqual({
+      name: 'Alex',
+      date: '2028-01-11',
+      kind: 'credit',
+      heures: 10,
+      note: '',
+    });
+    await u.click(await screen.findByRole('button', { name: 'Supprimer' }));
+    await waitFor(() => expect(appels.at(-1)?.cle).toBe('DELETE /api/paie/ecritures/1'));
+    await u.type(screen.getByLabelText('Solde de départ au 30/09/2026 (h:mm)'), '1:00');
+    await u.click(screen.getByRole('button', { name: 'Enregistrer le solde' }));
+    await waitFor(() =>
+      expect(appels.at(-1)).toEqual({
+        cle: 'PUT /api/paie/soldes-depart',
+        corps: { name: 'Alex', solde: '1:00' },
+      }),
+    );
+  });
+
+  it('les MAR attendent l’étape 6c', () => {
+    simulerApi(base(paie()));
+    monter(<MonContrat moi={marRef} date="2028-01-10" />);
+    expect(screen.getByText(/sera reprise à l’étape 6c/)).toBeInTheDocument();
+  });
+});
+
+describe('Compta', () => {
+  it('résumé de paie : visa, clôture confirmée, export', async () => {
+    const appels = simulerApi({
+      ...base(paie()),
+      'PUT /api/paie/visas': ok(paie({ visas: { '2028-01': { Sylvain: '2028-01-15' } } })),
+      'POST /api/paie/clotures': ok(paie()),
+    });
+    const u = userEvent.setup();
+    URL.createObjectURL = vi.fn(() => 'blob:x');
+    URL.revokeObjectURL = vi.fn();
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    monter(<Compta aujourdhui={maintenant} />);
+    await u.click(screen.getByRole('button', { name: 'Résumé de paie' }));
+    expect(screen.getByRole('heading', { name: 'Mois provisoire' })).toBeInTheDocument();
+    const ligne = screen.getByRole('row', { name: /^Sylvain/ });
+    expect(within(ligne).getByText('151,67 h')).toBeInTheDocument();
+    await u.click(within(ligne).getByRole('checkbox'));
+    await waitFor(() =>
+      expect(appels.find((a) => a.cle === 'PUT /api/paie/visas')?.corps).toEqual({
+        ym: '2028-01',
+        name: 'Sylvain',
+        vise: true,
+      }),
+    );
+    expect(
+      await within(screen.getByRole('row', { name: /^Sylvain/ })).findByText('visé le 15/01'),
+    ).toBeInTheDocument();
+    await u.click(screen.getByRole('button', { name: /Valider et clôturer/ }));
+    expect(screen.getByText(/Ce mois n’est pas terminé/)).toBeInTheDocument();
+    await u.click(screen.getByRole('button', { name: 'Confirmer la clôture' }));
+    await waitFor(() =>
+      expect(appels.at(-1)).toEqual({ cle: 'POST /api/paie/clotures', corps: { ym: '2028-01' } }),
+    );
+    await u.click(screen.getByRole('button', { name: /Exporter le mois/ }));
+    expect(URL.createObjectURL).toHaveBeenCalled();
+  });
+
+  it('mois clôturé : régularisations et annulation de la dernière clôture', async () => {
+    // clôture fictive : chiffres figés vides et une régularisation reprise
+    const clotures = {
+      '2028-01': {
+        at: '2028-02-01T08:00:00.000Z',
+        by: 'Cadre',
+        snap: {},
+        base: {},
+        reguls: [
+          {
+            ym: '2027-12',
+            name: 'Alex',
+            k: 'cp' as const,
+            label: 'Congés payés',
+            u: 'j' as const,
+            from: 0,
+            to: 2,
+            delta: 2,
+          },
+        ],
+      },
+    };
+    simulerApi({ ...base(paie({ clotures })), 'DELETE /api/paie/clotures/2028-01': ok(paie()) });
+    const u = userEvent.setup();
+    monter(<Compta aujourdhui={maintenant} />);
+    await u.click(screen.getByRole('button', { name: 'Résumé de paie' }));
+    expect(
+      await screen.findByRole('heading', { name: /Mois clôturé le 01\/02\/2028 par Cadre/ }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/décembre 2027 — Alex — Congés payés : 0 j → 2 j/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /🔒 Janv\./ })).toBeInTheDocument();
+    await u.click(screen.getByRole('button', { name: 'Annuler la clôture' }));
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Mois provisoire' })).toBeInTheDocument());
+  });
+
+  it('fiche horaire : correction d’une case', async () => {
+    const appels = simulerApi({
+      ...base(paie()),
+      'PUT /api/planning/fiche': ok({ donnees: DONNEES_VIDES }),
+    });
+    const u = userEvent.setup();
+    const { container } = monter(<Compta aujourdhui={maintenant} />);
+    expect(screen.getByRole('heading', { name: 'Fiche horaire — JANVIER 2028' })).toBeInTheDocument();
+    await u.click(container.querySelector('td.fc-vide')!);
+    const champ = screen.getByRole('textbox');
+    await u.type(champ, '7:45-18:30');
+    await u.click(screen.getByRole('button', { name: 'Enregistrer' }));
+    const envoi = appels.find((a) => a.cle === 'PUT /api/planning/fiche');
+    expect(envoi?.corps).toMatchObject({ saisie: '7:45-18:30' });
+    await u.click(screen.getByRole('button', { name: 'Année précédente' }));
+    expect(screen.getByRole('heading', { name: 'Fiche horaire — JANVIER 2027' })).toBeInTheDocument();
+  });
+});
+
+describe('Alertes', () => {
+  it('cadre IADE : congé d’été non posé (mars à octobre)', () => {
+    simulerApi(base(paie()));
+    monter(<Alertes moi={cadre} />, new Date('2028-04-10T10:00:00'));
+    expect(screen.getByRole('heading', { name: 'Congé principal d’été 2028 non posé' })).toBeInTheDocument();
+    expect(screen.getAllByText(/aucun congé posé dans l’application/).length).toBeGreaterThan(0);
+  });
+
+  it('cadre IADE : paliers d’ancienneté des 60 prochains jours', () => {
+    simulerApi(base(paie()));
+    monter(<Alertes moi={cadre} />, new Date('2027-12-15T10:00:00'));
+    expect(screen.queryByRole('heading', { name: /Congé principal/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Cindy — 3 ans le 01/01/2028' })).toBeInTheDocument();
+    expect(screen.getAllByText('prime à 4%').length).toBeGreaterThan(0);
+  });
+
+  it('cadre IADE : aucune alerte en cours', () => {
+    simulerApi(base(paie()));
+    monter(<Alertes moi={cadre} />, new Date('2027-02-10T10:00:00'));
+    expect(screen.getByText('Aucune alerte en cours.')).toBeInTheDocument();
+  });
+
+  it('autres éditeurs : pas d’alerte de cette nature', () => {
+    simulerApi(base(paie()));
+    monter(<Alertes moi={marRef} />);
+    expect(
+      screen.getByText('Aucune alerte de cette nature pour ce rôle pour le moment.'),
+    ).toBeInTheDocument();
+  });
+});

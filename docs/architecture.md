@@ -43,6 +43,7 @@ flowchart LR
 | js/12-comptes.js         | apps/api (auth, rôles) + domain/comptes  | ✅ porté (« Mon planning » : étape 5a)         |
 | js/09, 10                | apps/web + domain/ecrans, domain/edition | ✅ 5a lecture, 5b édition (fiche personne : 6) |
 | js/07 (+ échanges de 03) | domain/demandes + api + web              | ✅ 6a : demandes, échanges, souhaits           |
-| js/06, 08, 11, 13, 14    | domain + web                             | étape 6 (suite : 6b et suivantes)              |
+| js/06                    | domain/paie + api + web                  | ✅ 6b : ancienneté, heures, paie, fiche        |
+| js/08, 11, 13, 14        | domain + web                             | étape 6 (suite : 6c et 6d)                     |
 
 Les décisions structurantes sont dans [adr/](adr/).

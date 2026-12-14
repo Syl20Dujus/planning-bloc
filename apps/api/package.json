@@ -8,6 +8,7 @@
     "start": "tsx --env-file-if-exists=../../.env src/server.ts",
     "amorcer": "tsx --env-file-if-exists=../../.env src/cli/amorcer.ts",
     "e2e": "tsx src/cli/serveur-e2e.ts",
+    "reel:importer": "tsx --env-file-if-exists=../../.env src/cli/importer-reel.ts",
     "db:generer": "drizzle-kit generate",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run"

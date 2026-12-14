@@ -7,7 +7,7 @@ import {
   apercuCongeAnnuel,
   calendrierAbsences,
   demandeHeures,
-  etatDepuisDonnees,
+  etatComplet,
   formatDateFr,
   leaveImpact,
   parseIsoDate,
@@ -297,9 +297,9 @@ export function Demandes({
   onDate: (iso: IsoDate) => void;
   aujourdhui: IsoDate;
 }) {
-  const { donnees } = useEdition();
+  const { donnees, reel } = useEdition();
   const role = professionDuMode(moi.mode);
-  const etat = useMemo(() => etatDepuisDonnees(donnees), [donnees]);
+  const etat = useMemo(() => etatComplet(donnees, reel), [donnees, reel]);
   const impacts = useMemo(() => {
     const m = new Map<DemandeAbsence, ReturnType<typeof leaveImpact>>();
     if (peutDecider(moi.mode, 'iade'))

@@ -10,6 +10,7 @@ import { routesAuth } from './routes/auth.js';
 import { routesPersonnes } from './routes/personnes.js';
 import { routesDemandes } from './routes/demandes.js';
 import { creerMagasin } from './routes/donnees.js';
+import { routesPaie } from './routes/paie.js';
 import { routesPlanning } from './routes/planning.js';
 import { ErreurHttp, chargerSession } from './routes/outils.js';
 
@@ -19,6 +20,8 @@ export interface OptionsApp {
   cookieSecurise?: boolean;
   /** Date du jour (tests) : par défaut, l'horloge du serveur. */
   aujourdhui?: () => IsoDate;
+  /** Horloge (tests) : horodatage des clôtures et des visas, année des compteurs. */
+  maintenant?: () => Date;
 }
 
 export function buildApp(opts: OptionsApp): FastifyInstance {
@@ -52,6 +55,7 @@ export function buildApp(opts: OptionsApp): FastifyInstance {
   const magasin = creerMagasin(opts.db);
   routesPlanning(app, opts.db, magasin);
   routesDemandes(app, magasin, opts.aujourdhui ?? (() => toIso(new Date())));
+  routesPaie(app, opts.db, magasin, opts.maintenant ?? (() => new Date()));
 
   return app;
 }

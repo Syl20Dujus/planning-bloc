@@ -9,7 +9,6 @@ import { desc } from 'drizzle-orm';
 import {
   AffectationImpossible,
   affecterCase,
-  etatDepuisDonnees,
   modifierCaseGabarit,
   programmer,
   supprimerModification,
@@ -33,9 +32,10 @@ export function routesPlanning(app: FastifyInstance, db: Base, magasin: Magasin)
     const demande = valider(Affectation, req.body);
     return enSerie(async () => {
       const donnees = await lire();
+      const etat = await magasin.etat(donnees);
       let r;
       try {
-        r = affecterCase(etatDepuisDonnees(donnees), demande);
+        r = affecterCase(etat, demande);
       } catch (e) {
         if (e instanceof AffectationImpossible) throw new ErreurHttp(409, e.message);
         throw e;

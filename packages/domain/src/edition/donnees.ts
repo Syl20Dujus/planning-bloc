@@ -1,13 +1,17 @@
 /**
  * Données du planning enregistrées côté serveur : modifications des cases datées et cases modifiées du gabarit
- * (étape 5b), demandes, échanges, souhaits et vacations MAR (étape 6a). Le planning réel et les corrections de fiche
- * arrivent avec la paie (étape 6b).
+ * (étape 5b), demandes, échanges, souhaits et vacations MAR (étape 6a), corrections de la fiche horaire (étape 6b).
+ * Le planning réel (tableurs importés) est servi à part : trop gros pour repartir à chaque écriture.
  */
 import type { ConfigSouhaits } from '../demandes/souhaits.js';
 import { CONFIG_SOUHAITS_DEFAUT } from '../demandes/souhaits.js';
 import type { IsoDate } from '../calendrier/dates.js';
+import { reelFusion2027 } from '../planning/reel.js';
 import type {
+  CorrectionFiche,
   DemandeAbsence,
+  JourTableur,
+  PlanningReel,
   Echange,
   EtatPlanning,
   Modification,
@@ -25,6 +29,8 @@ export interface DonneesPlanning {
   readonly souhaits: readonly Souhait[];
   readonly souhaitsCfg: ConfigSouhaits;
   readonly marExtra: Readonly<Record<IsoDate, VacationsMar>>;
+  /** Corrections des cadres IADE sur la fiche horaire (`PAIE.fiche`), clé `date|nom`. */
+  readonly ficheCorrections: Readonly<Record<string, CorrectionFiche>>;
 }
 
 export const DONNEES_VIDES: DonneesPlanning = {
@@ -35,6 +41,7 @@ export const DONNEES_VIDES: DonneesPlanning = {
   souhaits: [],
   souhaitsCfg: CONFIG_SOUHAITS_DEFAUT,
   marExtra: {},
+  ficheCorrections: {},
 };
 
 /** État du planning à partir des données enregistrées (le reste vient des référentiels). */
@@ -47,6 +54,40 @@ export function etatDepuisDonnees(d: DonneesPlanning, base: EtatPlanning = ETAT_
     exchanges: d.exchanges,
     souhaits: d.souhaits,
     marExtra: d.marExtra,
+    ficheCorrections: d.ficheCorrections,
     ...(n ? { gabarit: gabaritEffectif(d.casesGabarit) } : {}),
   };
+}
+
+/** Planning réel importé des tableurs (2026 et 2027 fusionnés). */
+export interface DonneesReel {
+  readonly reel: PlanningReel;
+  readonly reelJours: Readonly<Record<IsoDate, JourTableur>>;
+}
+
+export const REEL_VIDE: DonneesReel = { reel: ETAT_VIDE.reel, reelJours: {} };
+
+/** Fichier `data/reel2026.json` de l'ancienne appli. */
+export interface FichierReel2026 {
+  readonly R26R: PlanningReel;
+  readonly REEL26: { readonly days: Readonly<Record<IsoDate, JourTableur>> };
+}
+
+/** Fichier `data/reel2027.json` (sortie de l'import des tableurs). */
+export interface FichierReel2027 {
+  readonly R27: PlanningReel;
+  readonly REEL27: { readonly days: Readonly<Record<IsoDate, JourTableur>> };
+}
+
+/** Fusionne les fichiers du planning réel comme l'ancienne appli à l'ouverture (`reelCharger`). */
+export function reelDepuisFichiers(j6: FichierReel2026, j7?: FichierReel2027): DonneesReel {
+  const r26 = { ...j6.R26R, pm: j6.R26R.pm ?? {} };
+  if (!j7) return { reel: r26, reelJours: j6.REEL26.days };
+  const f = reelFusion2027(r26, j6.REEL26.days, j7);
+  return { reel: f.reel, reelJours: f.jours };
+}
+
+/** État complet : données enregistrées et planning réel. */
+export function etatComplet(d: DonneesPlanning, r: DonneesReel = REEL_VIDE): EtatPlanning {
+  return etatDepuisDonnees(d, { ...ETAT_VIDE, reel: r.reel, reelJours: r.reelJours });
 }
