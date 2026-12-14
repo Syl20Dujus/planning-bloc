@@ -1,0 +1,557 @@
+/* Planning Bloc Opératoire — styles des écrans (contrastes AA vérifiés par axe dans les tests e2e). */
+:root {
+  --fond: #f5f7f6;
+  --surface: #ffffff;
+  --encre: #1c2422;
+  --attenue: #4f5c58;
+  --bordure: #d3dbd8;
+  --primaire: #0b5d53;
+  --primaire-fond: #e3f1ee;
+  --danger: #a3202a;
+  --danger-fond: #fbe4e4;
+  --ambre: #7a4a00;
+  --ambre-fond: #fdf0d5;
+  --iade: #1f4e8c;
+  --mar: #5e2f78;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  color: var(--encre);
+  background: var(--fond);
+  line-height: 1.4;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5rem;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--primaire);
+  background: var(--primaire);
+  color: #fff;
+  border-radius: 8px;
+  padding: 0.4rem 0.8rem;
+  font-weight: 600;
+}
+
+button.secondaire {
+  background: var(--surface);
+  color: var(--primaire);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #f0a000;
+  outline-offset: 2px;
+}
+
+input,
+select {
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  padding: 0.4rem 0.6rem;
+  background: var(--surface);
+  color: var(--encre);
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.note {
+  color: var(--attenue);
+  font-size: 0.9rem;
+  margin: 0.25rem 0;
+}
+
+.erreur {
+  color: var(--danger);
+  background: var(--danger-fond);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+}
+
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.carte {
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+}
+
+/* ---------- connexion ---------- */
+.page-auth {
+  max-width: 26rem;
+  margin: 4rem auto;
+  padding: 0 1rem;
+}
+
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* ---------- coquille ---------- */
+.entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.titre-appli {
+  font-weight: 800;
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.onglets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.groupe-onglets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.libelle-groupe {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--attenue);
+  margin-right: 0.25rem;
+}
+
+.onglet {
+  background: transparent;
+  color: var(--encre);
+  border-color: transparent;
+}
+
+.onglet.actif {
+  background: var(--primaire-fond);
+  color: var(--primaire);
+  border-color: var(--primaire);
+}
+
+.contenu {
+  padding: 1rem 1.25rem 2rem;
+}
+
+.barre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.selecteur-date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.choix {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.choix .actif {
+  background: var(--primaire);
+}
+
+.bandeau {
+  border-radius: 10px;
+  padding: 0.6rem 0.9rem;
+  font-weight: 600;
+}
+
+.bandeau.ferie {
+  background: var(--danger-fond);
+  color: var(--danger);
+}
+
+.bandeau.vacances {
+  background: var(--ambre-fond);
+  color: var(--ambre);
+}
+
+/* ---------- salles ---------- */
+.cartes {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.75rem;
+}
+
+.carte.salle {
+  border-left: 5px solid var(--bordure);
+}
+
+.carte.a-pourvoir {
+  outline: 2px dashed var(--danger);
+  outline-offset: -2px;
+}
+
+.chirurgien {
+  font-weight: 700;
+  margin: 0.25rem 0;
+}
+
+.chirurgien.vide,
+.vide {
+  color: var(--attenue);
+  font-weight: 400;
+}
+
+.specialite {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  border: 1px solid;
+  border-left-width: 4px;
+  border-radius: 6px;
+  padding: 0.05rem 0.4rem;
+  color: var(--encre);
+}
+
+.personnel {
+  margin-top: 0.5rem;
+}
+
+.personne {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 700;
+}
+
+.pastille {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  margin-right: 0.3rem;
+}
+
+.horaire {
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--primaire-fond);
+  color: var(--primaire);
+  border-radius: 5px;
+  padding: 0 0.3rem;
+}
+
+.manquant {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: 2px dashed currentColor;
+  border-radius: 6px;
+  padding: 0.05rem 0.4rem;
+  color: var(--danger);
+}
+
+.manquant-iade {
+  color: var(--iade);
+}
+
+.manquant-mar {
+  color: var(--mar);
+}
+
+.aussi {
+  font-size: 0.85rem;
+  margin-top: 0.2rem;
+}
+
+.echange {
+  color: var(--primaire);
+  font-weight: 700;
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+}
+
+/* ---------- tableaux ---------- */
+.defilement {
+  overflow-x: auto;
+}
+
+.tableau {
+  border-collapse: collapse;
+  background: var(--surface);
+  min-width: 40rem;
+  font-size: 0.9rem;
+}
+
+.tableau caption {
+  text-align: left;
+  font-weight: 700;
+  padding: 0.4rem 0;
+}
+
+.tableau th,
+.tableau td {
+  border: 1px solid var(--bordure);
+  padding: 0.35rem 0.5rem;
+  vertical-align: top;
+  text-align: left;
+}
+
+.tableau tbody th {
+  border-left: 5px solid var(--bordure);
+}
+
+.tableau td.ferie,
+.tableau th.ferie {
+  background: var(--danger-fond);
+  color: var(--danger);
+}
+
+.tableau td.weekend {
+  background: #eceeed;
+  color: var(--attenue);
+}
+
+.tableau td.vacances {
+  background: var(--ambre-fond);
+}
+
+.puce-ferie {
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+/* ---------- planning du mois ---------- */
+.tableau.pm {
+  font-size: 0.78rem;
+  min-width: 0;
+}
+
+.tableau.pm th,
+.tableau.pm td {
+  padding: 0.2rem 0.25rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tableau.pm .pm-nom {
+  text-align: left;
+  border-left: 1px solid var(--bordure);
+}
+
+.pm-nom small,
+.pm-c small {
+  display: block;
+  color: inherit;
+  font-weight: 400;
+}
+
+.pm-nom small {
+  color: var(--attenue);
+}
+
+.pm-jour {
+  background: transparent;
+  border: none;
+  color: inherit;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.pm-dow {
+  font-size: 0.7rem;
+  color: var(--attenue);
+}
+
+.pm-we {
+  background: #eceeed;
+}
+
+.pm-lundi {
+  border-left: 2px solid var(--attenue) !important;
+}
+
+.pm-aujourdhui {
+  box-shadow: inset 0 0 0 2px var(--primaire);
+}
+
+.pm-c.pm-k-repos,
+.pm-c.pm-k-off {
+  color: var(--attenue);
+}
+
+.pm-tot {
+  font-weight: 700;
+}
+
+.pm-pied th,
+.pm-pied td {
+  font-weight: 700;
+  background: #f0f3f2;
+}
+
+.pm-alerte {
+  color: var(--danger);
+  background: var(--danger-fond) !important;
+}
+
+.pm-legende {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-size: 0.8rem;
+}
+
+.pm-pastille {
+  display: inline-block;
+  min-width: 2rem;
+  text-align: center;
+  font-weight: 700;
+  border-radius: 4px;
+  margin-right: 0.3rem;
+}
+
+.pm-pastille.douce {
+  background: #eceeed;
+  color: var(--attenue);
+}
+
+/* ---------- mon planning ---------- */
+.cartes.jours {
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+}
+
+.carte.jour h3 {
+  text-transform: capitalize;
+  font-size: 1rem;
+}
+
+.carte.jour.attenue {
+  border-style: dashed;
+}
+
+.badge {
+  display: inline-block;
+  background: #eceeed;
+  border-radius: 6px;
+  padding: 0.15rem 0.5rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin: 0.25rem 0;
+}
+
+.badge.ferie {
+  background: var(--danger-fond);
+  color: var(--danger);
+}
+
+.badge.absence,
+.badge.souhait {
+  background: var(--ambre-fond);
+  color: var(--ambre);
+}
+
+.badge.echange {
+  background: var(--primaire-fond);
+  color: var(--primaire);
+}
+
+.badge.mar {
+  background: #f1e8f7;
+  color: var(--mar);
+}
+
+.horaire-jour strong {
+  font-size: 1.4rem;
+  margin-right: 0.4rem;
+  color: var(--primaire);
+}
+
+.affectation {
+  border-left: 4px solid var(--bordure);
+  border-radius: 8px;
+  padding: 0.4rem 0.6rem;
+  margin-top: 0.5rem;
+  background: #f0f3f2;
+}
+
+.affectation-tete {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--attenue);
+}
+
+.semaine-mp {
+  font-weight: 700;
+  margin: 0;
+}
+
+.total {
+  margin-top: 1rem;
+  font-size: 1rem;
+}
