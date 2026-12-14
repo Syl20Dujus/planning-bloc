@@ -171,6 +171,11 @@
   `autoIadeCardHtml` (js/04) : bilan de la semaine (postes sans IADE, horaires à adapter, même chirurgien deux jours
   de suite), volant de remplacement à poser en priorité le lundi et le mardi, jours par spécialité et par IADE sur le
   trimestre (`carteRepartition`, `packages/domain/src/edition/repartition.ts`).
+- Étape 7e — ajustement du roulement dans « Conformité » (cadres IADE), porté de `roulAdjCardHtml` et
+  `volantCardHtml` (js/04) : sur demande, bilan de l’année avec les horaires souples et journées partagées comparé aux
+  jours fixes du tableau (postes sans IADE, 16H tenus jusqu’à 18 h, horaires à adapter, journées partagées), volant de
+  remplacement par mois et par priorité avec les dates, repère des congés de l’équipe en équivalent temps plein
+  (`bilanRoulement`, `packages/domain/src/edition/roulement.ts` ; calcul `roulSimulate` du moteur, environ 0,2 s).
 
 - À la connexion, un lecteur arrive sur « Mon planning » et un éditeur sur « Bloc général » (`ongletInitial`) ;
   l'ancienne appli ouvrait toujours « Bloc général ».

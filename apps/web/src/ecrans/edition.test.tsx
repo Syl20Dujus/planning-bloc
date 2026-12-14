@@ -224,6 +224,22 @@ describe('suivi', () => {
     expect(screen.queryByRole('heading', { name: /Répartition automatique/ })).not.toBeInTheDocument();
   });
 
+  it('conformité : ajustement du roulement, bilan calculé à la demande', async () => {
+    simulerApi({ 'GET /api/planning': ok(DONNEES_VIDES) });
+    const u = userEvent.setup();
+    avecDonnees(<Conformite date={LUNDI} onDate={() => {}} repartition />);
+    expect(
+      screen.getByRole('heading', { name: 'Roulement souple — à partir du 04/01/2027' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('table', { name: 'Bilan 2027' })).not.toBeInTheDocument();
+    await u.click(screen.getByRole('button', { name: 'Calculer le bilan 2027 et le besoin de volant' }));
+    const bilan = await screen.findByRole('table', { name: 'Bilan 2027' }, { timeout: 5000 });
+    expect(within(bilan).getByRole('rowheader', { name: 'Postes sans IADE' })).toBeInTheDocument();
+    const volant = screen.getByRole('table', { name: 'Volant de remplacement par mois, 2027' });
+    expect(within(volant).getAllByRole('row')).toHaveLength(6);
+    expect(screen.getByText(/5 semaines de congés payés de l’équipe/)).toBeInTheDocument();
+  });
+
   it('conformité : salle ouverte sans personnel', async () => {
     const vide = modifierCaseGabarit({}, { parity: PARITE, day: 'lundi', demi: 'matin', roomId: 's1' }, { type: 'personnel', valeur: '' }).cases; // prettier-ignore
     simulerApi({ 'GET /api/planning': ok({ ...DONNEES_VIDES, casesGabarit: vide }) });

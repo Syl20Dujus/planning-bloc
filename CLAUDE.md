@@ -37,9 +37,9 @@ Plan en 7 étapes : voir `docs/architecture.md` (tableau de correspondance). Une
   bandeau « Mes compteurs », report des fériés `ferieRecupSolde`) et 7b (`packages/domain/src/compteurs` : CP en deux
   soldes N-1 / en cours, arrêts et sans solde, fractionnement, contingent ; paramètres `PARAMETRES_COMPTEURS`) et 7c
   (abonnement agenda `/api/agenda`, bourse aux échanges `demandes/bourse.ts` avec accord du collègue, équité des
-  heures hors roulement, onglet « À traiter » = id `alertes`, `demandes/a-traiter.ts`) faites, et 7d (carte de la répartition automatique en tête de Conformité, `edition/repartition.ts`).
-  Restent : ajustement du roulement (reporté par la 5b),
-  fiche horaire 2028+, restauration d'une sauvegarde.
+  heures hors roulement, onglet « À traiter » = id `alertes`, `demandes/a-traiter.ts`), 7d (carte de la répartition
+  automatique en tête de Conformité, `edition/repartition.ts`) et 7e (ajustement du roulement : bilan annuel et
+  volant à la demande, `edition/roulement.ts`) faites. Restent : fiche horaire 2028+, restauration d'une sauvegarde.
 - Copie locale des js/ de l'artifact : `read_file` avec `paths` les enregistre sur disque (scratchpad) sans les lire ;
   les scripts `tools/caracterisation/*.mjs` prennent ce dossier en argument.
 - État du planning : l'API enregistre `DonneesPlanning` (modifications, `casesGabarit`, demandes, échanges, souhaits,
