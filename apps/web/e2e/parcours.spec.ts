@@ -158,6 +158,14 @@ test('éditeur : modification d’une case enregistrée par l’API, programmati
     .click();
   await expect(page.getByRole('button', { name: 'Enregistrer la fiche' })).toBeVisible();
   await accessible(page);
+  // Équipe chirurgicale : congé posé puis rouvert (créneaux fermés puis rouverts).
+  await nav.getByRole('button', { name: 'Équipe chirurgicale', exact: true }).click();
+  await page.getByLabel('Chirurgien').selectOption('Bassil');
+  await page.getByRole('button', { name: 'Fermer ses créneaux' }).click();
+  await expect(page.getByRole('list', { name: 'Congés des chirurgiens' })).toContainText('Dr Bassil');
+  await accessible(page);
+  await page.getByRole('button', { name: 'Réouvrir ses créneaux (Dr Bassil)' }).click();
+  await expect(page.getByText('Aucun congé de chirurgien enregistré.')).toBeVisible();
   await nav.getByRole('button', { name: 'Journal des modifications', exact: true }).click();
 
   // Sauvegarde puis restauration du même fichier (aperçu, remplacement, annulation).

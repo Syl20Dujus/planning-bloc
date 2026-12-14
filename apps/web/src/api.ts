@@ -19,6 +19,7 @@ import type {
   Mode,
   NouvelleProgrammation,
   PositionGabarit,
+  SpecialiteId,
 } from '@planning/domain';
 
 /** Fiche de la personne connectée, telle que la renvoie l'API (coordonnées omises ici : inutiles aux écrans). */
@@ -306,3 +307,12 @@ export const reinitialiserMotDePasseApi = (id: number) =>
   appeler<{ motDePasseTemporaire: string }>(`/api/personnes/${id}/reinitialiser-mot-de-passe`, {
     method: 'POST',
   }).then((r) => r.motDePasseTemporaire);
+
+// ===================== ÉQUIPE CHIRURGICALE (étape 8b) =====================
+
+export const ajouterCongeChirApi = (name: string, debut: IsoDate, fin: IsoDate) =>
+  envoyer('/api/planning/chirurgiens/conges', 'POST', { name, debut, fin });
+export const annulerCongeChirApi = (id: string) =>
+  envoyer(`/api/planning/chirurgiens/conges/${encodeURIComponent(id)}`, 'DELETE');
+export const changerSpecialiteChirApi = (name: string, specialite: SpecialiteId) =>
+  envoyer('/api/planning/chirurgiens/specialite', 'PUT', { name, specialite });

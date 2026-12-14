@@ -193,6 +193,13 @@
   des IADE), mot de passe saisi ou tiré par le serveur (affiché une seule fois), ajout avec identifiant proposé,
   retrait confirmé. L’ancienne appli n’éditait ici que l’équipe du bloc. Logique : `groupesComptes`,
   `identifiantPropose` (`packages/domain/src/comptes/ecran.ts`) ; l’API `/api/personnes` existait déjà.
+- Étape 8b — onglet « Équipe chirurgicale » (éditeurs) : chirurgiens par spécialité, spécialité modifiable, congés
+  des chirurgiens qui ferment leurs créneaux (sauf la salle 11, une salle d’orthopédie et une de digestif), annulables.
+  Congés et spécialités n’étaient jusqu’ici pas enregistrés : nouvelles clés `chirVacances` et `specialitesChir` de
+  `DonneesPlanning` (sans migration), reprises par `etatDepuisDonnees`, la sauvegarde et la restauration ; routes
+  `POST|DELETE /api/planning/chirurgiens/conges` et `PUT /api/planning/chirurgiens/specialite`, journalisées
+  (`packages/domain/src/edition/chirurgiens.ts`). Le changement de spécialité est désormais journalisé, ce que
+  l’ancienne appli ne faisait pas. Titres de spécialité en couleur d’encre (contraste insuffisant de quatre couleurs).
 
 - À la connexion, un lecteur arrive sur « Mon planning » et un éditeur sur « Bloc général » (`ongletInitial`) ;
   l'ancienne appli ouvrait toujours « Bloc général ».
@@ -261,5 +268,7 @@
 
 ### Reporté
 
-- Écrans « Réalisé », « Équipe chirurgicale » et « Légende » : à porter (étape 8).
+- Écrans « Réalisé » et « Légende » : à porter (étape 8).
+- Congés connus des chirurgiens de l’ancienne appli (`KNOWN_CHIR_VACANCES`, janvier-février 2027, dans la période
+  du planning réel) : non repris.
 - Convention collective et mise en ligne : étapes à part, à décider.

@@ -5,6 +5,8 @@ import {
   LONGUEUR_MIN_MOT_DE_PASSE,
   MODE_LABELS,
   ROOMS,
+  SPECIALTIES,
+  type SpecialiteId,
   type Mode,
   type RoomId,
 } from '@planning/domain';
@@ -223,3 +225,17 @@ export const ProfilMar = z
     quotite: z.number().int(),
   })
   .strict();
+
+// ===================== ÉQUIPE CHIRURGICALE (étape 8b) =====================
+
+const specialites = SPECIALTIES.map((s) => s.id) as [SpecialiteId, ...SpecialiteId[]];
+
+export const CongeChirurgien = z
+  .object({ name: z.string().trim().min(1).max(60), debut: z.iso.date(), fin: z.iso.date() })
+  .strict();
+
+export const SpecialiteChirurgien = z
+  .object({ name: z.string().trim().min(1).max(60), specialite: z.enum(specialites) })
+  .strict();
+
+export const ParamConge = z.object({ id: z.string().min(1).max(40) });

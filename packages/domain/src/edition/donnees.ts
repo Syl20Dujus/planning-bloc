@@ -21,6 +21,7 @@ import type {
 } from '../planning/types.js';
 import { ETAT_VIDE } from '../planning/types.js';
 import { gabaritEffectif, type CasesGabarit } from './gabarit.js';
+import { chirurgiensEffectifs, type CongeChirurgien, type SpecialitesChirurgiens } from './chirurgiens.js';
 
 export interface DonneesPlanning {
   readonly overrides: readonly Modification[];
@@ -34,6 +35,10 @@ export interface DonneesPlanning {
   readonly ficheCorrections: Readonly<Record<string, CorrectionFiche>>;
   /** Statut et quotité des MAR saisis par le MAR référent (sinon ceux de la structure). */
   readonly marProfils: ProfilsMar;
+  /** Congés des chirurgiens : leurs créneaux se ferment (étape 8b). */
+  readonly chirVacances: readonly CongeChirurgien[];
+  /** Spécialités changées par les éditeurs, par nom de chirurgien. */
+  readonly specialitesChir: SpecialitesChirurgiens;
 }
 
 export const DONNEES_VIDES: DonneesPlanning = {
@@ -46,6 +51,8 @@ export const DONNEES_VIDES: DonneesPlanning = {
   marExtra: {},
   ficheCorrections: {},
   marProfils: {},
+  chirVacances: [],
+  specialitesChir: {},
 };
 
 /** État du planning à partir des données enregistrées (le reste vient des référentiels). */
@@ -59,6 +66,10 @@ export function etatDepuisDonnees(d: DonneesPlanning, base: EtatPlanning = ETAT_
     souhaits: d.souhaits,
     marExtra: d.marExtra,
     ficheCorrections: d.ficheCorrections,
+    chirVacances: d.chirVacances,
+    ...(Object.keys(d.specialitesChir).length
+      ? { chirurgiens: chirurgiensEffectifs(d.specialitesChir) }
+      : {}),
     ...(n ? { gabarit: gabaritEffectif(d.casesGabarit) } : {}),
   };
 }
