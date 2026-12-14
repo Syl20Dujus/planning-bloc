@@ -4,7 +4,14 @@
  * `countJoursOuvres`, `cpAcquisPeriode`, `cpPrisPeriode`, `updateCpPreview`, `renderMonthCalendar`), sans l'affichage.
  * Les dates « du jour » sont passées en paramètre : aucune fonction ne lit l'horloge.
  */
-import { dayKeyFromDate, isoShift, parseIsoDate, toIso, type IsoDate } from '../calendrier/dates.js';
+import {
+  dayKeyFromDate,
+  formatDateFr,
+  isoShift,
+  parseIsoDate,
+  toIso,
+  type IsoDate,
+} from '../calendrier/dates.js';
 import { ferieName } from '../calendrier/feries.js';
 import type { Iade } from '../referentiels/equipes.js';
 import type { Planning } from '../planning/moteur.js';
@@ -194,8 +201,18 @@ export function cpPrisPeriode(
   ref: Date,
 ): number {
   const per = cpReferencePeriod(ref);
-  const ps = toIso(per.start);
-  const pe = toIso(per.end);
+  return cpPrisEntre(P, demandes, person, status, toIso(per.start), toIso(per.end));
+}
+
+/** Jours de congé annuel validés (ou en attente) entre deux dates incluses, comptés comme `cpPrisPeriode`. */
+export function cpPrisEntre(
+  P: Pick<Planning, 'reelIsCa' | 'reelCaDays'>,
+  demandes: readonly DemandeAbsence[],
+  person: PersonneConges,
+  status: StatutDemande,
+  ps: IsoDate,
+  pe: IsoDate,
+): number {
   let total = 0;
   const real = status === 'validé';
   demandes
@@ -216,13 +233,15 @@ export function cpPrisPeriode(
 
 /**
  * Aperçu affiché sous le formulaire d'un congé annuel IADE : jours décomptés, solde après la demande et congé d'été.
- * `null` hors congé annuel IADE ou sans les deux dates.
+ * `null` hors congé annuel IADE ou sans les deux dates. Avec `soldes` (deux soldes du module compteurs), le reste
+ * à prendre remplace le solde de l'ancienne appli (acquis moins pris de la période en cours).
  */
 export function apercuCongeAnnuel(
   P: Pick<Planning, 'reelIsCa' | 'reelCaDays'>,
   demandes: readonly DemandeAbsence[],
   d: { role: string; type: string; person: PersonneConges | undefined; debut: IsoDate; fin: IsoDate },
   ref: Date,
+  soldes?: { readonly reste: number; readonly limite: IsoDate; readonly enCours: number },
 ): string | null {
   if (d.type !== 'Congé annuel' || !d.debut || !d.fin || d.role !== 'iade' || !d.person) return null;
   const count = countJoursOuvres(d.person, d.debut, d.fin);
@@ -242,10 +261,19 @@ export function apercuCongeAnnuel(
         ? " ✓ Couvre le congé principal d'été (12 j ouvrables continus)."
         : ` Congé d'été : ${n} j ouvrables continus, il en faut au moins 12 (2 semaines) entre le 1er mai et le 31 octobre.`;
   }
+  let soldeTxt = `Solde acquis après cette demande : ${solde} j.`;
+  if (soldes) {
+    const apres = Math.round((soldes.reste - count) * 100) / 100;
+    const lim = formatDateFr(soldes.limite);
+    soldeTxt =
+      d.debut > soldes.limite
+        ? `Pris sur les jours en cours d'acquisition (${soldes.enCours} j acquis à ce jour).`
+        : apres >= 0
+          ? `Reste à prendre avant le ${lim} après cette demande : ${apres} j.`
+          : `Dépasse de ${-apres} j le reste à prendre avant le ${lim} : pris par anticipation sur les jours en cours d'acquisition.`;
+  }
   return (
-    `${count} jour(s) ouvré(s) décompté(s) (repos fixe de ${d.person.name} exclus). ` +
-    `Solde acquis après cette demande : ${solde} j.` +
-    summerTxt
+    `${count} jour(s) ouvré(s) décompté(s) (repos fixe de ${d.person.name} exclus). ` + soldeTxt + summerTxt
   );
 }
 

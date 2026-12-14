@@ -2,6 +2,7 @@ import { useMemo, useState, type FormEvent } from 'react';
 import {
   FAMILIAL_DURATIONS,
   IADE_TEAM,
+  soldeCp,
   MAR_NAMES,
   aideTypeDemande,
   apercuCongeAnnuel,
@@ -92,11 +93,20 @@ function FormulaireDemande({
   const [heures, setHeures] = useState('');
   const avecHeures = demandeHeures(role, type);
   const aide = type === 'Congé événement familial' ? FAMILIAL_DURATIONS : aideTypeDemande(type);
+  const person = IADE_TEAM.find((p) => p.name === name);
+  const conge = role === 'iade' && type === 'Congé annuel' && !!person;
+  // deux soldes de congés payés : calculés seulement pour un congé annuel IADE (parcours de la fiche horaire)
+  const soldes = useMemo(() => {
+    if (!conge || !person) return undefined;
+    const s = soldeCp(P, donnees.leaveRequests, person, parseIsoDate(aujourdhui));
+    return { reste: s.precedente.reste, limite: s.precedente.limite, enCours: s.enCours.acquisition.acquis };
+  }, [conge, person, P, donnees.leaveRequests, aujourdhui]);
   const apercu = apercuCongeAnnuel(
     P,
     donnees.leaveRequests,
-    { role, type, person: IADE_TEAM.find((p) => p.name === name), debut, fin },
+    { role, type, person, debut, fin },
     parseIsoDate(aujourdhui),
+    soldes,
   );
 
   const soumettre = async (e: FormEvent) => {

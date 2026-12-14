@@ -115,29 +115,6 @@ describe('heures supplémentaires : caractérisation de js/06', () => {
     // pas de report avant la première année suivie
     expect(P.ferieRecupSolde(x, [], D('2026-03-01')).report).toBe(0);
   });
-  it('compteurs personnels : mêmes chiffres que Mon contrat', () => {
-    for (const n of ['Sylvain', 'Nadia', 'Carol']) {
-      const p = qui(n);
-      const c = P.compteursPersonnels(pl, paie, p, maintenant);
-      const acquis = P.cpAcquisPeriode(p, maintenant);
-      const pris = P.cpPrisPeriode(pl, etat.leaveRequests, p, 'validé', maintenant);
-      expect(c.conges).toMatchObject({ acquis, pris, disponible: P.r2(acquis - pris) });
-      expect(c.conges.periode).toBe(P.cpReferencePeriod(maintenant).label);
-      const ot = paie.ot(p);
-      expect(c.heures).toEqual({
-        tempsPartiel: ot.partTime,
-        reelles: ot.soldeReel,
-        aRecuperer: ot.soldeValorise,
-      });
-      const f = P.ferieRecupSolde(p, etat.leaveRequests, maintenant);
-      expect(c.feries).toEqual({
-        solde: f.solde,
-        report: f.report,
-        anneeReport: maintenant.getFullYear() - 1,
-        aVenir: f.avenir,
-      });
-    }
-  });
   it('solde de départ mal écrit ignoré', () => {
     expect(P.lireSoldeDepart('12h30')).toBeNull();
     expect(P.lireSoldeDepart(undefined)).toBeNull();

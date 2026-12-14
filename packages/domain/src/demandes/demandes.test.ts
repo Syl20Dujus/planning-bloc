@@ -334,6 +334,18 @@ describe('aperçu et calendrier', () => {
     );
     expect(P.apercuCongeAnnuel(pl, [], { ...d, type: 'Formation' }, ref)).toBeNull();
     expect(P.apercuCongeAnnuel(pl, [], { ...d, person: undefined }, ref)).toBeNull();
+    // deux soldes (module compteurs) : reste à prendre avant la limite, anticipation, période suivante
+    const soldes = { reste: 15, limite: '2027-05-31', enCours: 4.17 };
+    const mars = { ...d, debut: '2027-03-01', fin: '2027-03-05' };
+    expect(P.apercuCongeAnnuel(pl, [], mars, ref, soldes)).toContain(
+      `Reste à prendre avant le 31/05/2027 après cette demande : ${15 - P.countJoursOuvres(p, mars.debut, mars.fin)} j.`,
+    );
+    expect(
+      P.apercuCongeAnnuel(pl, [], { ...d, debut: '2027-03-01', fin: '2027-04-30' }, ref, soldes),
+    ).toMatch(/Dépasse de \d+ j le reste à prendre avant le 31\/05\/2027 : pris par anticipation/);
+    expect(P.apercuCongeAnnuel(pl, [], d, ref, soldes)).toContain(
+      "Pris sur les jours en cours d'acquisition (4.17 j acquis à ce jour).",
+    );
   });
   it('calendrier du mois : décalage du lundi, absents validés, fériés', () => {
     const c = P.calendrierAbsences(etat.leaveRequests, 2027, 0);

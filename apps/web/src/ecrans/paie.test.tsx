@@ -53,10 +53,12 @@ describe('Mes compteurs (bandeau de Mon planning)', () => {
     const u = userEvent.setup();
     monter(<MesCompteurs moi={lecteur} onDetail={detail} />);
     const bandeau = await screen.findByRole('region', { name: 'Mes compteurs' });
-    expect(within(bandeau).getByText('Congés payés disponibles')).toBeInTheDocument();
-    expect(within(bandeau).getByText(/période 01\/06\/2027 → 31\/05\/2028/)).toBeInTheDocument();
+    expect(within(bandeau).getByText('Congés à prendre avant le 31/05/2028')).toBeInTheDocument();
+    expect(within(bandeau).getByText(/j en cours d’acquisition/)).toBeInTheDocument();
     expect(within(bandeau).getByText('Heures sup. à récupérer')).toBeInTheDocument();
-    expect(within(bandeau).getByText('6h réelles, avant majoration')).toBeInTheDocument();
+    expect(
+      within(bandeau).getByText('6h réelles, avant majoration · contingent 2028 : 0h sur 220h'),
+    ).toBeInTheDocument();
     expect(within(bandeau).getByText('Jours fériés à récupérer')).toBeInTheDocument();
     await u.click(within(bandeau).getByRole('button', { name: 'Détail dans Mon contrat' }));
     expect(detail).toHaveBeenCalledOnce();
@@ -89,6 +91,30 @@ describe('Mon contrat', () => {
     expect(screen.getByText('Solde de départ · 2 h')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Supprimer' })).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Nouvelle écriture' })).not.toBeInTheDocument();
+  });
+
+  it('congés en deux soldes avec leur détail, jauge du contingent et dépassement', async () => {
+    simulerApi(
+      base(
+        paie({
+          ecritures: [{ id: 1, name: 'Sylvain', date: '2028-01-03', kind: 'credit', heures: 230, note: '' }],
+        }),
+      ),
+    );
+    monter(<MonContrat moi={lecteur} date="2028-01-10" />);
+    expect(screen.getByText('Congés à prendre avant le 31/05/2028')).toBeInTheDocument();
+    expect(
+      screen.getByText(/^Congés en cours d’acquisition \(01\/06\/2027 → 31\/05\/2028\)/),
+    ).toBeInTheDocument();
+    const detail = screen.getByRole('table', { name: 'Mouvements des congés payés' });
+    expect(
+      within(detail).getByRole('cell', { name: 'Acquis du 01/06/2026 au 31/05/2027' }),
+    ).toBeInTheDocument();
+    const jauge = await screen.findByRole('meter', { name: /Contingent 2028 : 230h sur 220h/ });
+    expect(jauge).toHaveAttribute('value', '220');
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'Contingent dépassé de 10h : 5h de repos obligatoire dus.',
+    );
   });
 
   it('un cadre choisit la personne, prévisualise et enregistre une écriture, en supprime une', async () => {

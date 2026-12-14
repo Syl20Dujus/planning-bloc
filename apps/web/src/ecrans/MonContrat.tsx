@@ -8,10 +8,8 @@ import {
   OT_KIND_LABEL,
   ancienneteDe,
   apercuEcriture,
+  contingentHeures,
   congesAnciennete,
-  cpAcquisPeriode,
-  cpPrisPeriode,
-  cpReferencePeriod,
   dueMonthHours,
   estEditeurIade,
   estEditeurMar,
@@ -30,10 +28,12 @@ import {
   quarterRange,
   r2,
   repriseMois,
+  soldeCp,
   toIso,
   type GenreEcriture,
   type IsoDate,
   type PersonnePaie,
+  type SoldeCp,
   type StatutMar,
 } from '@planning/domain';
 import {
@@ -167,8 +167,9 @@ function HeuresSup({
   cadre: boolean;
   aujourdhui: IsoDate;
 }) {
-  const { calc, executer, pret, envoi } = usePaie();
+  const { calc, executer, pret, envoi, options } = usePaie();
   const res = calc.ot(personne);
+  const ct = contingentHeures(res, options.maintenant.getFullYear());
   return (
     <section aria-labelledby="titre-heures">
       <h3 id="titre-heures">
@@ -179,6 +180,31 @@ function HeuresSup({
           <Compteur libelle="Solde (heures réelles)" valeur={res.soldeReel} unite="h" />
           <Compteur libelle="Solde majoré (à récupérer)" valeur={res.soldeValorise} unite="h" />
         </div>
+        {ct && (
+          <div className={ct.alerte ? 'contingent alerte' : 'contingent'}>
+            <label htmlFor={`contingent-${personne.name}`}>
+              Contingent {ct.annee}
+              {ct.depuis ? ` (compté depuis le ${formatDateFr(ct.depuis)})` : ''} :{' '}
+              <strong>
+                {fmtHours(ct.faites)} sur {fmtHours(ct.contingent)}
+              </strong>
+            </label>
+            <meter
+              id={`contingent-${personne.name}`}
+              min={0}
+              max={ct.contingent}
+              high={ct.contingent * 0.8}
+              optimum={0}
+              value={Math.min(ct.faites, ct.contingent)}
+            />
+            {ct.depassement > 0 && (
+              <p role="alert" className="erreur">
+                Contingent dépassé de {fmtHours(ct.depassement)} : {fmtHours(ct.reposObligatoire)} de repos
+                obligatoire dus.
+              </p>
+            )}
+          </div>
+        )}
         <p className="note">
           Cette année : {nombre(res.payeesAnnee)} h payées · {nombre(res.recupAnnee)} h récupérées.{' '}
           {res.partTime
@@ -254,10 +280,7 @@ function FicheIade({
   const demandes = P.etat.leaveRequests;
   const ref = parseIsoDate(date);
   const semaine = P.plannedWeekHours(personne, mondayIsoOf(date));
-  const per = cpReferencePeriod(maintenant);
-  const acquis = cpAcquisPeriode(personne, maintenant);
-  const pris = cpPrisPeriode(P, demandes, personne, 'validé', maintenant);
-  const attente = cpPrisPeriode(P, demandes, personne, 'en attente', maintenant);
+  const cp = soldeCp(P, demandes, personne, maintenant);
   const feries = ferieRecupSolde(personne, demandes, maintenant);
   const anc = ancienneteDe(personne, maintenant);
   const reprise = repriseMois(personne);
@@ -307,11 +330,14 @@ function FicheIade({
           valeur={(semaine.approx ? '≈ ' : '') + fmtHours(semaine.h)}
           unite=""
         />
-        <Compteur libelle={`Congés acquis (période ${per.label})`} valeur={acquis} unite="j ouvrés" />
-        <Compteur libelle="Congés pris (validés)" valeur={pris} unite="j ouvrés" />
         <Compteur
-          libelle={`Solde de congés${attente ? ` (${attente} j en attente)` : ''}`}
-          valeur={r2(acquis - pris)}
+          libelle={`Congés à prendre avant le ${formatDateFr(cp.precedente.limite)}${cp.precedente.enAttente ? ` (${nombre(cp.precedente.enAttente)} j en attente)` : ''}`}
+          valeur={cp.precedente.reste}
+          unite="j ouvrés"
+        />
+        <Compteur
+          libelle={`Congés en cours d’acquisition (${cp.enCours.label})${cp.enCours.anticipe ? `, dont ${nombre(cp.enCours.anticipe)} j déjà pris` : ''}`}
+          valeur={cp.enCours.acquisition.acquis}
           unite="j ouvrés"
         />
         <Compteur
@@ -325,14 +351,57 @@ function FicheIade({
           unite={`ans · ${congesAnciennete(anc)} j congé suppl. · prime ${primeAnciennete(anc)} %`}
         />
       </div>
-      <p className="note">
-        Congés payés : période de référence du 1er juin au 31 mai. Acquisition de 2,08 jours ouvrés par mois
-        de travail effectif (25 jours pour l’année complète), ou depuis la date d’entrée si elle tombe dans la
-        période.
-      </p>
+      <MouvementsCp cp={cp} />
       {voitHeures && <HeuresSup personne={personne} cadre={cadre} aujourdhui={date} />}
       {!voitHeures && isPartTime(personne) && <p className="note">Temps partiel.</p>}
     </>
+  );
+}
+
+/** Détail des congés payés : acquisitions, retenues, fractionnement et jours posés, puis la règle appliquée. */
+function MouvementsCp({ cp }: { cp: SoldeCp }) {
+  const retenues = [
+    ['précédente', cp.precedente.acquisition],
+    ['en cours', cp.enCours.acquisition],
+  ] as const;
+  return (
+    <details className="carte mouvements-cp">
+      <summary>Détail des congés payés</summary>
+      <table>
+        <caption className="visuellement-cache">Mouvements des congés payés</caption>
+        <thead>
+          <tr>
+            <th scope="col">Mouvement</th>
+            <th scope="col">Jours</th>
+          </tr>
+        </thead>
+        <tbody>
+          {cp.mouvements.map((m) => (
+            <tr key={m.date + m.libelle}>
+              <td>{m.libelle}</td>
+              <td className="nombre">{(m.jours > 0 ? '+' : '') + nombre(m.jours)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {retenues.map(([periode, a]) =>
+        a.retenueMaladie || a.retenueSansSolde ? (
+          <p key={periode} className="note">
+            Période {periode} :{' '}
+            {a.retenueMaladie ? `${nombre(a.retenueMaladie)} j en moins pour arrêt maladie` : ''}
+            {a.retenueMaladie && a.retenueSansSolde ? ', ' : ''}
+            {a.retenueSansSolde ? `${nombre(a.retenueSansSolde)} j en moins pour congé sans solde` : ''}.
+          </p>
+        ) : null,
+      )}
+      <p className="note">
+        Les jours acquis du 1er juin au 31 mai se prennent jusqu’au 31 mai suivant ; les jours posés partent
+        d’abord de ce solde, puis des jours en cours d’acquisition. Acquisition : 2,08 j ouvrés par mois de
+        travail (25 j par an), 1,67 j pendant un arrêt maladie, rien pendant un congé sans solde. Jours du
+        congé principal posés du 1er novembre au 30 avril : +1 jour de fractionnement de 3 à 5 jours
+        ouvrables, +2 à partir de 6.
+      </p>
+    </details>
   );
 }
 
