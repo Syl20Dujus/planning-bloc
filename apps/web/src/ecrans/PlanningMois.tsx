@@ -2,8 +2,12 @@ import { useState } from 'react';
 import {
   PM_KINDS,
   formatDateFr,
+  paieYm,
   parseIsoDate,
   personColor,
+  planningGlobalPdf,
+  planningMoisPdf,
+  planningMoisXlsx,
   pmData,
   pmResume,
   pmTotText,
@@ -11,9 +15,11 @@ import {
   type EquipePm,
   type IsoDate,
   type JourPm,
+  type Zone,
 } from '@planning/domain';
 import { Choix } from '../composants/communs';
 import { usePlanning } from '../planning';
+import { TYPES_FICHIER, telecharger } from '../telechargement';
 
 /** Genres affichés sans couleur de fond (repos, jour off, week-end, vide). */
 const DOUX = ['repos', 'off', 'we', 'none'];
@@ -38,7 +44,103 @@ function Case({ c, d, detail, aujourdhui }: { c: CasePm; d: JourPm; detail: bool
   );
 }
 
-/** Planning du mois par équipe (js/10, sans les exports PDF / tableur). */
+/**
+ * Exports du mois (js/10) : PDF et tableur des deux équipes ; planning global du mois en PDF pour les éditeurs (une
+ * page par jour ouvré, puis week-ends et fériés).
+ */
+function ExportsMois({
+  y,
+  m,
+  detail,
+  editeur,
+  aujourdhui,
+}: {
+  y: number;
+  m: number;
+  detail: boolean;
+  editeur: boolean;
+  aujourdhui: IsoDate;
+}) {
+  const P = usePlanning();
+  const [zone, setZone] = useState<Zone>('C');
+  const [note, setNote] = useState('');
+  const ym = paieYm(y, m);
+  const exporter = (nom: string, octets: () => Uint8Array, type: string, message: string) => {
+    telecharger(nom, octets(), type);
+    setNote(`Fichier exporté : ${nom} — ${message}`);
+  };
+  return (
+    <div className="carte exports">
+      <h3>Exporter le mois</h3>
+      <div className="actions">
+        <button
+          type="button"
+          className="secondaire"
+          onClick={() =>
+            exporter(
+              `planning-${ym}.pdf`,
+              () => planningMoisPdf(P, y, m, detail, aujourdhui, { editeur }),
+              TYPES_FICHIER.pdf,
+              'IADE et MAR, une page par équipe (A4 paysage).',
+            )
+          }
+        >
+          PDF (A4 paysage)
+        </button>
+        <button
+          type="button"
+          className="secondaire"
+          onClick={() =>
+            exporter(
+              `planning-${ym}.xlsx`,
+              () => planningMoisXlsx(P, y, m, detail, aujourdhui, { editeur }),
+              TYPES_FICHIER.xlsx,
+              'IADE et MAR, une feuille par équipe.',
+            )
+          }
+        >
+          Tableur (.xlsx)
+        </button>
+      </div>
+      {editeur && (
+        <div className="actions">
+          <button
+            type="button"
+            className="secondaire"
+            onClick={() =>
+              exporter(
+                `planning-global-${ym}.pdf`,
+                () => planningGlobalPdf(P, y, m, zone, aujourdhui),
+                TYPES_FICHIER.pdf,
+                'une page par jour ouvré (salles et vacations MAR), puis les week-ends et fériés.',
+              )
+            }
+          >
+            Planning global du mois (PDF)
+          </button>
+          <Choix
+            libelle="Zone scolaire"
+            valeur={zone}
+            options={[
+              ['A', 'Zone A'],
+              ['B', 'Zone B'],
+              ['C', 'Zone C'],
+            ]}
+            onChange={setZone}
+          />
+        </div>
+      )}
+      <p className="note" aria-live="polite">
+        {note ||
+          (detail
+            ? 'Les salles tenues figurent sous l’horaire.'
+            : 'Choisissez « Avec les salles » pour les inclure.')}
+      </p>
+    </div>
+  );
+}
+
+/** Planning du mois par équipe (js/10). */
 export function PlanningMois({
   date,
   equipeParDefaut,
@@ -166,6 +268,7 @@ export function PlanningMois({
           </tbody>
         </table>
       </div>
+      <ExportsMois y={mois.y} m={mois.m} detail={detail} editeur={editeur} aujourdhui={aujourdhui} />
       <ul className="pm-legende" aria-label="Légende">
         {data.kinds.map((k) => (
           <li key={k}>

@@ -19,6 +19,24 @@ async function connecter(page: Page, identifiant: string, motDePasse: string) {
 
 test.describe.configure({ mode: 'serial' });
 
+/** Visites de bienvenue déjà vues (sauf dans le parcours qui les teste) : elles s'ouvrent sinon à chaque connexion. */
+const AIDE_VUE = JSON.stringify({
+  done: [
+    'welcome_lecteur_iade',
+    'welcome_lecteur_mar',
+    'welcome_editeur_iade',
+    'welcome_editeur_mar',
+    'welcome_editeur_bloc',
+  ],
+  tips: [],
+});
+test.beforeEach(async ({ page }, info) => {
+  if (info.title.includes('visite de bienvenue')) return;
+  await page.addInitScript((v) => {
+    for (let id = 1; id <= 100; id++) localStorage.setItem('planning-bloc:aide:' + id, v);
+  }, AIDE_VUE);
+});
+
 test('éditeur : mot de passe temporaire, onglets d’édition, écrans de planning', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Planning Bloc Opératoire' })).toBeVisible();
@@ -117,10 +135,27 @@ test('éditeur : modification d’une case enregistrée par l’API, programmati
     await expect(page.getByRole('heading', { name: titre, level: 2 })).toBeVisible();
     await accessible(page);
   }
+
+  // Historique : la modification et sa suppression sont journalisées par le serveur.
+  await nav.getByRole('button', { name: 'Historique', exact: true }).click();
+  await expect(page.getByText(/Salle 1 .* chirurgien : .* → Bassil/).first()).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Télécharger une sauvegarde (.json)' })).toBeVisible();
+  await accessible(page);
 });
 
-test('lecteur : onglets de lecture seulement', async ({ page }) => {
+test('lecteur : visite de bienvenue, export agenda, onglets de lecture seulement', async ({ page }) => {
   await connecter(page, LECTEUR.identifiant, LECTEUR.motDePasse);
+  const visite = page.getByRole('dialog', { name: 'Bienvenue dans le planning du bloc' });
+  await expect(visite).toBeVisible();
+  await expect(visite.getByText('Étape 1 sur 5')).toBeVisible();
+  await accessible(page);
+  await visite.getByRole('button', { name: 'Passer' }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Ma semaine' })).toBeVisible();
+  const telechargement = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Agenda du téléphone (.ics)' }).click();
+  expect((await telechargement).suggestedFilename()).toBe('planning-nadia.ics');
+  await accessible(page);
   const nav = page.getByRole('navigation', { name: 'Écrans' });
   await expect(nav).toBeVisible();
   await expect(page.getByText('(lecture seule)')).toBeVisible();

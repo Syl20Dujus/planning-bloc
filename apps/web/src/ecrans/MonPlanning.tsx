@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
+  construireCsv,
+  construireIcs,
+  evenementsAgenda,
+  slugNom,
   fmtHours,
   formatDateFr,
   mpWeekDates,
@@ -17,6 +21,7 @@ import {
 import type { Moi } from '../api';
 import { Icone } from '../composants/navigation';
 import { usePlanning } from '../planning';
+import { TYPES_FICHIER, telecharger } from '../telechargement';
 
 /** Majuscule au premier mot seulement (« Lundi 7 décembre », pas « Lundi 7 Décembre »). */
 const initiale = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -178,6 +183,37 @@ function JourMar({ c, ouvre }: { c: ContenuJourMar; ouvre: boolean }) {
   );
 }
 
+/** Export vers l'agenda du téléphone (js/11) : 8 semaines à partir du lundi affiché, en .ics ou en CSV. */
+function ExportAgenda({ moi, lundi }: { moi: Moi; lundi: IsoDate }) {
+  const P = usePlanning();
+  const [note, setNote] = useState('');
+  if (moi.categorie !== 'iade' && moi.categorie !== 'mar') return null;
+  const exporter = (format: 'ics' | 'csv') => {
+    const ev = evenementsAgenda(P, { name: moi.nom, roleType: moi.categorie as 'iade' | 'mar' }, lundi, 8);
+    const base = `planning-${slugNom(moi.nom)}`;
+    if (format === 'ics')
+      telecharger(`${base}.ics`, construireIcs(moi.nom, ev, new Date()), TYPES_FICHIER.ics);
+    else telecharger(`${base}.csv`, construireCsv(ev), TYPES_FICHIER.csv);
+    setNote(`${ev.length} évènement(s) exportés sur 8 semaines à partir du ${formatDateFr(lundi)}.`);
+  };
+  return (
+    <div className="carte exports">
+      <h3>Ajouter à mon agenda</h3>
+      <div className="actions">
+        <button type="button" className="secondaire" onClick={() => exporter('ics')}>
+          Agenda du téléphone (.ics)
+        </button>
+        <button type="button" className="secondaire" onClick={() => exporter('csv')}>
+          Google / Outlook (.csv)
+        </button>
+      </div>
+      <p className="note" aria-live="polite">
+        {note || '8 semaines à partir de la semaine affichée : horaires, salles, congés et fériés.'}
+      </p>
+    </div>
+  );
+}
+
 /** « Mon planning » : la semaine de la personne connectée (fin de js/12). */
 export function MonPlanning({ moi, date, aujourdhui }: { moi: Moi; date: IsoDate; aujourdhui: IsoDate }) {
   const P = usePlanning();
@@ -263,6 +299,7 @@ export function MonPlanning({ moi, date, aujourdhui }: { moi: Moi; date: IsoDate
           </ul>
         )}
       </div>
+      <ExportAgenda moi={moi} lundi={lundi.iso} />
     </section>
   );
 }

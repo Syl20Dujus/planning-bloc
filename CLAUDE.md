@@ -31,8 +31,10 @@ Plan en 7 étapes : voir `docs/architecture.md` (tableau de correspondance). Une
   Étape 6 découpée : 6a (js/07 + dépôt d'échange de js/03 → `packages/domain/src/demandes`, routes `/api/demandes`,
   `/api/echanges`, `/api/souhaits`, onglets Demandes / Échanges / Souhaits) et 6b (js/06 → `packages/domain/src/paie`, routes
   `/api/paie*`, `/api/reel`, `PUT /api/planning/fiche`, onglets Mon contrat / Compta / Alertes) et 6c (js/08 → `packages/domain/src/mar`, routes `/api/planning/mar/*`,
-  onglets Vacations MAR / Équipe MAR, fiche MAR, règles MAR dans Conformité) faites. Prochaines : 6d exports / sauvegarde / Historique / aide (js/11, 13, 14), plus la carte de répartition auto et
-  l'ajustement du roulement reportés par la 5b.
+  onglets Vacations MAR / Équipe MAR, fiche MAR, règles MAR dans Conformité) et 6d (js/11, 13, 14 + générateurs PDF de
+  js/05, 06, 10 → `packages/domain/src/exports`, routes `/api/historique`, `/api/sauvegarde`, boutons d'export, onglet
+  Historique, aide « ? ») faites. Restent : carte de répartition auto et ajustement du roulement (reportés par la 5b),
+  fiche horaire 2028+, restauration d'une sauvegarde.
 - Copie locale des js/ de l'artifact : `read_file` avec `paths` les enregistre sur disque (scratchpad) sans les lire ;
   les scripts `tools/caracterisation/*.mjs` prennent ce dossier en argument.
 - État du planning : l'API enregistre `DonneesPlanning` (modifications, `casesGabarit`, demandes, échanges, souhaits,
@@ -43,6 +45,9 @@ Plan en 7 étapes : voir `docs/architecture.md` (tableau de correspondance). Une
   importé par `pnpm --filter @planning/api reel:importer`), la paie la clé `paie` (`DonneesPaie` : écritures, soldes
   de départ, clôtures, visas — servie filtrée selon le rôle). Côté web : `etatComplet(donnees, reel)`, `FournisseurPaie`
   (`apps/web/src/paie.tsx`) → `creerPaie`.
+- Exports : générés dans le navigateur par le domaine (octets identiques à l'ancien code, comparés par SHA-256) puis
+  `telecharger` (`apps/web/src/telechargement.ts`). Aide : progression en localStorage (`planning-bloc:aide:<id>`) ;
+  les E2E la pré-remplissent (sauf le parcours « visite de bienvenue »).
 - Web : `App` (session) → `Connexion` / `ChangementMotDePasse` / `Coquille` (onglets = `ongletsVisibles(mode)`,
   onglets non portés = message « prochaine étape »). E2E : Playwright lance `pnpm --filter @planning/api e2e`
   (base en mémoire, comptes fictifs de `apps/web/e2e/comptes.ts`) et `vite preview` avec proxy `/api`.

@@ -10,6 +10,7 @@ import { routesAuth } from './routes/auth.js';
 import { routesPersonnes } from './routes/personnes.js';
 import { routesDemandes } from './routes/demandes.js';
 import { creerMagasin } from './routes/donnees.js';
+import { routesHistorique } from './routes/historique.js';
 import { routesMar } from './routes/mar.js';
 import { routesPaie } from './routes/paie.js';
 import { routesPlanning } from './routes/planning.js';
@@ -58,6 +59,7 @@ export function buildApp(opts: OptionsApp): FastifyInstance {
   routesDemandes(app, magasin, opts.aujourdhui ?? (() => toIso(new Date())));
   routesPaie(app, opts.db, magasin, opts.maintenant ?? (() => new Date()));
   routesMar(app, magasin);
+  routesHistorique(app, opts.db, magasin, opts.maintenant ?? (() => new Date()));
 
   return app;
 }
