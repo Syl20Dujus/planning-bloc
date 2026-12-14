@@ -27,7 +27,7 @@ import { Astuce, CentreAide, VisiteGuidee, useProgressionAide } from '../composa
 import { Icone, LIBELLES_COURTS, useTelephone } from '../composants/navigation';
 import { FournisseurPaie } from '../paie';
 import { FournisseurPlanning } from '../planning';
-import { Alertes } from './Alertes';
+import { ATraiter, PastilleATraiter } from './ATraiter';
 import { Compta } from './Compta';
 import { MesCompteurs } from './MesCompteurs';
 import { Conformite } from './Conformite';
@@ -224,6 +224,7 @@ export function Coquille({
                     onClick={() => ouvrir(o.id)}
                   >
                     {libelleOnglet(o.id, moi.mode)}
+                    {o.id === 'alertes' && <PastilleATraiter moi={moi} aujourdhui={toIso(aujourdhui)} />}
                   </button>
                 ))}
               </div>
@@ -298,7 +299,7 @@ export function Coquille({
           <FournisseurPaie maintenant={aujourdhui}>
             {actif === 'perso' && <MonContrat moi={moi} date={date} />}
             {actif === 'compta' && <Compta aujourdhui={aujourdhui} />}
-            {actif === 'alertes' && <Alertes moi={moi} />}
+            {actif === 'alertes' && <ATraiter moi={moi} aujourdhui={toIso(aujourdhui)} onOuvrir={ouvrir} />}
           </FournisseurPaie>
         )}
         {!PORTES.includes(actif) && (

@@ -124,9 +124,11 @@ describe('onglets', () => {
   it.each(o.onglets as [P.Mode, string[]][])(
     '%s (caractérisation de updateTabVisibility)',
     (mode, attendus) => {
-      // mêmes onglets que l'ancienne appli ; l'ordre suit désormais les groupes de la barre (« Moi » d'abord)
+      // mêmes onglets que l'ancienne appli ; l'ordre suit désormais les groupes de la barre (« Moi » d'abord).
+      // Écart voulu (étape 7c) : « À traiter » (ex-Alertes) s'ouvre aussi aux lecteurs, pour les échanges proposés.
       const visibles = P.ongletsVisibles(mode);
-      expect([...visibles].sort()).toEqual([...attendus].sort());
+      const ajout = mode === 'lecteur_iade' || mode === 'lecteur_mar' ? ['alertes'] : [];
+      expect([...visibles].sort()).toEqual([...attendus, ...ajout].sort());
       const ordre = P.ONGLETS.map((x) => x.id as string);
       expect(visibles).toEqual([...visibles].sort((a, b) => ordre.indexOf(a) - ordre.indexOf(b)));
     },

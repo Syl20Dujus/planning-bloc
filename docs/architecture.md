@@ -48,5 +48,6 @@ flowchart LR
 | js/11, 13, 14            | domain/exports + api + web               | ✅ 6d : exports, historique, sauvegarde, aide  |
 | (nouveau)                | domain/ecrans, domain/paie + web         | ✅ 7a : onglets renommés, « Mes compteurs »    |
 | (nouveau)                | domain/compteurs + web                   | ✅ 7b : CP en deux soldes, contingent          |
+| (nouveau)                | domain/demandes, compteurs + api + web   | ✅ 7c : agenda, bourse, équité, « À traiter »  |
 
 Les décisions structurantes sont dans [adr/](adr/).

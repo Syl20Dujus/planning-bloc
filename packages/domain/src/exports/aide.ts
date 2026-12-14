@@ -336,7 +336,7 @@ export const ASTUCES: Readonly<Partial<Record<Onglet, string>>> = {
   echanges: "Un échange porte sur deux créneaux précis et s'applique tout seul une fois validé.",
   souhaits: 'Les souhaits aident les cadres mais ne sont pas garantis.',
   conformite: 'Postes vides et règles MAR de la semaine, à corriger en priorité.',
-  alertes: 'Une pastille rouge sur l’onglet signale une nouvelle alerte.',
+  alertes: 'La pastille rouge compte ce qui vous attend ; « Ouvrir » mène à l’écran où le traiter.',
   historique: 'Qui a modifié quoi, et quand.',
   legende: "Tous les codes couleurs et symboles de l'application.",
   equipe: 'Coordonnées, accès, date d’entrée et reprise d’ancienneté des IADE.',
