@@ -8,6 +8,7 @@ import { parityFromDate, toIso } from '@planning/domain';
 import type { Base } from './db/client.js';
 import { routesAuth } from './routes/auth.js';
 import { routesPersonnes } from './routes/personnes.js';
+import { routesPlanning } from './routes/planning.js';
 import { ErreurHttp, chargerSession } from './routes/outils.js';
 
 export interface OptionsApp {
@@ -44,6 +45,7 @@ export function buildApp(opts: OptionsApp): FastifyInstance {
 
   routesAuth(app, opts.db, opts.cookieSecurise ?? false);
   routesPersonnes(app, opts.db);
+  routesPlanning(app, opts.db);
 
   return app;
 }

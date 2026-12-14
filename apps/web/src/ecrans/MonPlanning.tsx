@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   fmtHours,
   formatDateFr,
@@ -44,10 +44,26 @@ function Affectations({ liste }: { liste: AffectationMp[] }) {
   );
 }
 
-function CarteJour({ j, attenue, children }: { j: JourMp<unknown>; attenue: boolean; children: ReactNode }) {
+function CarteJour({
+  j,
+  attenue,
+  aujourdhui,
+  children,
+}: {
+  j: JourMp<unknown>;
+  attenue: boolean;
+  aujourdhui: boolean;
+  children: ReactNode;
+}) {
   return (
-    <li className={`carte jour${attenue ? ' attenue' : ''}`}>
-      <h3>{dateLongue(j.w.iso)}</h3>
+    <li
+      className={`carte jour${attenue ? ' attenue' : ''}${aujourdhui ? ' aujourdhui' : ''}`}
+      aria-current={aujourdhui ? 'date' : undefined}
+    >
+      <h3>
+        {dateLongue(j.w.iso)}
+        {aujourdhui && <span className="badge-aujourdhui">Aujourd’hui</span>}
+      </h3>
       {children}
       {j.souhait && <p className="badge souhait">★ Souhait accepté : {j.souhait.type}</p>}
     </li>
@@ -154,9 +170,14 @@ function JourMar({ c, ouvre }: { c: ContenuJourMar; ouvre: boolean }) {
 }
 
 /** « Mon planning » : la semaine de la personne connectée (fin de js/12). */
-export function MonPlanning({ moi, date }: { moi: Moi; date: IsoDate }) {
+export function MonPlanning({ moi, date, aujourdhui }: { moi: Moi; date: IsoDate; aujourdhui: IsoDate }) {
   const P = usePlanning();
   const [decalage, setDecalage] = useState(0);
+  const liste = useRef<HTMLDivElement>(null);
+  // À l'ouverture, amène la carte du jour à l'écran (utile sur téléphone en fin de semaine).
+  useEffect(() => {
+    liste.current?.querySelector('[aria-current="date"]')?.scrollIntoView?.({ block: 'nearest' });
+  }, []);
   const jours = mpWeekDates(date, decalage);
   const lundi = jours[0]!;
   const iade = moi.categorie === 'iade' ? semaineIade(P, moi.nom, jours) : null;
@@ -181,34 +202,37 @@ export function MonPlanning({ moi, date }: { moi: Moi; date: IsoDate }) {
           Aucun planning personnel : votre fiche n’appartient ni à l’équipe IADE ni à l’équipe MAR.
         </p>
       )}
-      {iade && (
-        <>
+      <div ref={liste}>
+        {iade && (
+          <>
+            <ul className="cartes jours">
+              {iade.jours.map((j) => (
+                <CarteJour
+                  key={j.w.iso}
+                  j={j}
+                  aujourdhui={j.w.iso === aujourdhui}
+                  attenue={!['horaire', 'reel', 'variable', 'ferie'].includes(j.contenu.kind)}
+                >
+                  <JourIade c={j.contenu} />
+                </CarteJour>
+              ))}
+            </ul>
+            <p className="total">
+              Total de la semaine (hors congés) : <strong>{fmtHours(iade.total)}</strong> · contrat{' '}
+              {iade.contrat} h/sem
+            </p>
+          </>
+        )}
+        {mar && (
           <ul className="cartes jours">
-            {iade.jours.map((j) => (
-              <CarteJour
-                key={j.w.iso}
-                j={j}
-                attenue={!['horaire', 'reel', 'variable', 'ferie'].includes(j.contenu.kind)}
-              >
-                <JourIade c={j.contenu} />
+            {mar.jours.map((j, i) => (
+              <CarteJour key={j.w.iso} j={j} aujourdhui={j.w.iso === aujourdhui} attenue={j.contenu.vide}>
+                <JourMar c={j.contenu} ouvre={i < 5} />
               </CarteJour>
             ))}
           </ul>
-          <p className="total">
-            Total de la semaine (hors congés) : <strong>{fmtHours(iade.total)}</strong> · contrat{' '}
-            {iade.contrat} h/sem
-          </p>
-        </>
-      )}
-      {mar && (
-        <ul className="cartes jours">
-          {mar.jours.map((j, i) => (
-            <CarteJour key={j.w.iso} j={j} attenue={j.contenu.vide}>
-              <JourMar c={j.contenu} ouvre={i < 5} />
-            </CarteJour>
-          ))}
-        </ul>
-      )}
+        )}
+      </div>
     </section>
   );
 }

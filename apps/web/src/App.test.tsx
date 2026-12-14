@@ -128,7 +128,7 @@ describe('coquille', () => {
       'Souhaits',
       'Légende',
     ]);
-    expect(within(nav).getByRole('button', { name: 'Bloc général' })).toHaveAttribute('aria-current', 'page');
+    expect(within(nav).getByRole('button', { name: 'Mon planning' })).toHaveAttribute('aria-current', 'page');
     await u.click(within(nav).getByRole('button', { name: 'Échanges' }));
     expect(screen.getByText(/sera repris à une prochaine étape/)).toBeInTheDocument();
   });
@@ -176,5 +176,42 @@ describe('coquille', () => {
     await u.click(screen.getByRole('button', { name: /ouvrir le 14\/02\/2028/ }));
     expect(screen.getByRole('heading', { name: 'Bloc général' })).toBeInTheDocument();
     expect(screen.getByLabelText('Date')).toHaveValue('2028-02-14');
+  });
+
+  it('téléphone : barre basse, « Plus » ouvre tous les écrans et le compte', async () => {
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn(() => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() })),
+    );
+    vi.stubGlobal('scrollTo', vi.fn());
+    simulerApi({ 'GET /api/auth/moi': { statut: 200, corps: { personne: moiFictif() } } });
+    const u = userEvent.setup();
+    render(<App aujourdhui={AUJOURDHUI} />);
+    const barre = await screen.findByRole('navigation', { name: 'Navigation principale' });
+    expect(
+      within(barre)
+        .getAllByRole('button')
+        .map((b) => b.textContent),
+    ).toEqual(['Ma semaine', 'Mois', 'Demandes', 'Plus']);
+    expect(within(barre).getByRole('button', { name: 'Ma semaine' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('heading', { name: 'Mon planning — Sylvain' })).toBeInTheDocument();
+    // Liste complète et actions du compte repliées derrière « Plus ».
+    expect(screen.queryByRole('navigation', { name: 'Écrans' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Se déconnecter' })).toBeNull();
+    const plus = within(barre).getByRole('button', { name: 'Plus' });
+    await u.click(plus);
+    expect(plus).toHaveAttribute('aria-expanded', 'true');
+    const menu = screen.getByRole('navigation', { name: 'Écrans' });
+    expect(within(menu).getByRole('button', { name: 'Se déconnecter' })).toBeInTheDocument();
+    await u.keyboard('{Escape}');
+    expect(screen.queryByRole('navigation', { name: 'Écrans' })).toBeNull();
+    await u.click(plus);
+    await u.click(
+      within(screen.getByRole('navigation', { name: 'Écrans' })).getByRole('button', { name: 'Coro' }),
+    );
+    expect(screen.queryByRole('navigation', { name: 'Écrans' })).toBeNull();
+    expect(plus).toHaveClass('actif');
+    await u.click(within(barre).getByRole('button', { name: 'Mois' }));
+    expect(screen.getByRole('heading', { name: /Planning du mois — février 2028/ })).toBeInTheDocument();
   });
 });

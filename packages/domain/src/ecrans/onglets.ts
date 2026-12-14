@@ -100,6 +100,28 @@ export function ongletsVisibles(mode: Mode): Onglet[] {
   return ONGLETS.map((o) => o.id).filter((id) => ongletVisible(mode, id));
 }
 
+/**
+ * Onglet ouvert à la connexion : un éditeur arrive sur le bloc qu'il construit, un lecteur sur son propre planning
+ * (l'usage principal sur téléphone). Repli sur le premier onglet visible.
+ */
+export function ongletInitial(mode: Mode): Onglet {
+  const visibles = ongletsVisibles(mode);
+  const prefere: Onglet = estEditeur(mode) ? 'bloc' : 'monplanning';
+  return visibles.includes(prefere) ? prefere : (visibles[0] ?? 'bloc');
+}
+
+/**
+ * Trois onglets de la barre basse sur téléphone (le reste passe par « Plus ») : les écrans les plus consultés
+ * selon le mode, parmi ceux qui sont visibles.
+ */
+export function ongletsPrincipaux(mode: Mode): Onglet[] {
+  const ordre: Onglet[] = estEditeur(mode)
+    ? ['bloc', 'planningmois', 'monplanning', 'dashboard']
+    : ['monplanning', 'planningmois', 'conges', 'bloc'];
+  const visibles = ongletsVisibles(mode);
+  return ordre.filter((o) => visibles.includes(o)).slice(0, 3);
+}
+
 /** Secteur de salles affiché par un onglet (`sectorOfTab`). */
 export function secteurDeOnglet(onglet: Onglet): 'bloc' | 'crori' | 'endo' | null {
   return onglet === 'bloc' || onglet === 'crori' || onglet === 'endo' ? onglet : null;

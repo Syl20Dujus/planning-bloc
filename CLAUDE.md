@@ -25,10 +25,15 @@ Plan en 7 étapes : voir `docs/architecture.md` (tableau de correspondance). Une
 ## État
 
 - Étapes 1 (socle), 2 (référentiels, import tableur), 3 (js/03 → 05 → `packages/domain/src/planning`) et
-  4 (js/12 → `apps/api` + `packages/domain/src/comptes`) : faites. Étape 5 découpée : 5a faite (écrans en lecture,
-  connexion, « Mon planning », règles dans `packages/domain/src/ecrans`) ; prochaine : 5b — édition (menus
-  d'affectation, programmation, plannings types, tableau de bord, conformité, compétences, fiche personne, équipe),
-  avec l'état du planning servi par l'API (les écrans partent pour l'instant de `ETAT_VIDE`, `apps/web/src/planning.tsx`).
+  4 (js/12 → `apps/api` + `packages/domain/src/comptes`) : faites. Étape 5 : 5a (écrans en lecture, connexion,
+  « Mon planning », `packages/domain/src/ecrans`) et 5b (édition : menus d'affectation, programmation, planning types,
+  conformité, vue d'ensemble, équipe, compétences ; `packages/domain/src/edition`, routes `/api/planning*`) faites.
+  Prochaine : étape 6 (js/06, 07, 08, 11, 13, 14), avec ce que la 5b a reporté : fiche personne, ancienneté et heures
+  dues, carte de répartition auto / ajustement du roulement / règles MAR dans Conformité, Historique.
+- État du planning : l'API enregistre `DonneesPlanning` (modifications + `casesGabarit`) dans `planning_donnees` ;
+  le web le charge via `FournisseurPlanning` (`apps/web/src/planning.tsx`) puis `etatDepuisDonnees` → `creerPlanning`.
+  Écriture : le navigateur n'envoie que l'intention, le serveur rejoue la règle du domaine. Le reste de l'état (demandes,
+  échanges, réel) part encore de `ETAT_VIDE` (étape 6).
 - Web : `App` (session) → `Connexion` / `ChangementMotDePasse` / `Coquille` (onglets = `ongletsVisibles(mode)`,
   onglets non portés = message « prochaine étape »). E2E : Playwright lance `pnpm --filter @planning/api e2e`
   (base en mémoire, comptes fictifs de `apps/web/e2e/comptes.ts`) et `vite preview` avec proxy `/api`.

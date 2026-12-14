@@ -1,6 +1,13 @@
 /** Validation Zod de tout ce qui entre dans l'API (corps, paramètres). */
 import { z } from 'zod';
-import { CATEGORIES, LONGUEUR_MIN_MOT_DE_PASSE, MODE_LABELS, type Mode } from '@planning/domain';
+import {
+  CATEGORIES,
+  LONGUEUR_MIN_MOT_DE_PASSE,
+  MODE_LABELS,
+  ROOMS,
+  type Mode,
+  type RoomId,
+} from '@planning/domain';
 
 const modes = Object.keys(MODE_LABELS) as [Mode, ...Mode[]];
 
@@ -52,3 +59,51 @@ export const NouvellePersonne = z.object({
 export const ModificationPersonne = z.object(champsPersonne).partial().strict();
 
 export const ParamId = z.object({ id: z.coerce.number().int().positive() });
+
+// ===================== PLANNING (étape 5b) =====================
+
+const roomIds = ROOMS.map((r) => r.id) as [RoomId, ...RoomId[]];
+const demi = z.enum(['matin', 'apresmidi']);
+/** Chirurgien, personnel : texte libre court (noms, « IADE 3 », « Salle fermée »…). */
+const valeurCase = z.string().trim().max(120);
+
+export const Affectation = z
+  .object({
+    iso: z.iso.date(),
+    demi,
+    roomId: z.enum(roomIds),
+    champ: z.enum(['chir', 'staff']),
+    valeur: valeurCase,
+  })
+  .strict();
+
+const jourOuvre = z.enum(['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi']);
+const parite = z.enum(['impaire', 'paire']);
+
+export const Programmation = z
+  .object({
+    roomId: z.enum(roomIds),
+    weekday: jourOuvre,
+    demi,
+    parity: parite,
+    effectiveFrom: z.iso.date(),
+    chir: valeurCase.min(1, 'Merci de renseigner au minimum la date et le chirurgien.'),
+    staff: valeurCase.default(''),
+  })
+  .strict();
+
+export const ParamModification = z.object({ id: z.string().min(1).max(40) });
+
+export const ModificationGabarit = z
+  .object({
+    parity: parite,
+    day: jourOuvre,
+    demi,
+    roomId: z.enum(roomIds),
+    action: z.discriminatedUnion('type', [
+      z.object({ type: z.literal('chir'), valeur: valeurCase }).strict(),
+      z.object({ type: z.literal('personnel'), valeur: valeurCase }).strict(),
+      z.object({ type: z.literal('basculer') }).strict(),
+    ]),
+  })
+  .strict();

@@ -1,5 +1,13 @@
 /** Client de l'API (`/api`, proxifié par Vite vers apps/api). La session est un cookie httpOnly : rien n'est stocké ici. */
-import type { Categorie, Mode } from '@planning/domain';
+import type {
+  ActionGabarit,
+  Categorie,
+  DemandeAffectation,
+  DonneesPlanning,
+  Mode,
+  NouvelleProgrammation,
+  PositionGabarit,
+} from '@planning/domain';
 
 /** Fiche de la personne connectée, telle que la renvoie l'API (coordonnées omises ici : inutiles aux écrans). */
 export interface Moi {
@@ -72,3 +80,26 @@ export function messageErreur(e: unknown): string {
   if (e instanceof ErreurApi) return [e.message, ...e.details.map((d) => d.message)].join(' — ');
   return 'Le serveur ne répond pas. Réessayez dans un instant.';
 }
+
+// ===================== PLANNING (étape 5b) =====================
+
+type ReponsePlanning = { donnees: DonneesPlanning };
+const envoyer = (chemin: string, method: string, corps?: unknown) =>
+  appeler<ReponsePlanning>(chemin, {
+    method,
+    ...(corps === undefined ? {} : { body: JSON.stringify(corps) }),
+  }).then((r) => r.donnees);
+
+/** Données du planning enregistrées par les éditeurs (modifications, gabarit). */
+export const lirePlanning = () => envoyer('/api/planning', 'GET');
+
+export const affecter = (d: DemandeAffectation) => envoyer('/api/planning/affectations', 'POST', d);
+
+export const programmerModification = (p: NouvelleProgrammation) =>
+  envoyer('/api/planning/modifications', 'POST', p);
+
+export const supprimerModificationApi = (id: number | string) =>
+  envoyer(`/api/planning/modifications/${encodeURIComponent(String(id))}`, 'DELETE');
+
+export const modifierGabarit = (p: PositionGabarit, action: ActionGabarit) =>
+  envoyer('/api/planning/gabarit', 'POST', { ...p, action });
