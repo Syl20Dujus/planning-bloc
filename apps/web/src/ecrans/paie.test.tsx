@@ -246,6 +246,8 @@ describe('Compta', () => {
     const u = userEvent.setup();
     const { container } = monter(<Compta aujourdhui={maintenant} />);
     expect(screen.getByRole('heading', { name: 'Fiche horaire — JANVIER 2028' })).toBeInTheDocument();
+    // après le planning réel, la fiche se déduit du planning du mois (horaires des jours travaillés)
+    expect(container.querySelectorAll('td.fc-h').length).toBeGreaterThan(0);
     await u.click(container.querySelector('td.fc-vide')!);
     const champ = screen.getByRole('textbox');
     await u.type(champ, '7:45-18:30');

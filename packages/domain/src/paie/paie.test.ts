@@ -145,6 +145,64 @@ describe('résumé de paie : caractérisation de js/06', () => {
   });
 });
 
+describe('fiche horaire après le planning réel (2028) : caractérisation de js/05 + js/10', () => {
+  it('jour par jour, d’après le planning du mois', () => {
+    const complet = P.creerPlanningComplet(etat);
+    for (const [iso, cases] of o.fiche2028 as [string, [string, unknown][]][])
+      for (const [n, attendu] of cases)
+        expect([iso, n, j(complet.ficheDay(n, iso))]).toEqual([iso, n, attendu]);
+    // sans le branchement, la fiche reste vide après le réel
+    expect(pl.ficheDay('Cindy', '2028-01-03')).toEqual({ t: '' });
+  });
+  it('tableau du mois (totaux, écarts au contrat)', () => {
+    const complet = P.creerPlanningComplet(etat);
+    expect(j(complet.ficheData(2028, 0))).toEqual(o.ficheData2028[0]);
+    expect(j(complet.ficheData(2028, 1))).toEqual(o.ficheData2028[1]);
+  });
+  it('personne hors équipe : case vide', () => {
+    expect(P.ficheApresReel(pl, 'Inconnu', '2028-01-04')).toEqual({ t: '' });
+  });
+  it('férié, récupération, autre absence comptée en congé', () => {
+    const dem = (type: string, d: string): P.DemandeAbsence => ({ id: d, role: 'iade', name: 'Cindy', type, debut: d, fin: d, status: 'validé' }); // prettier-ignore
+    const c = P.creerPlanningComplet({
+      ...P.ETAT_VIDE,
+      leaveRequests: [
+        dem('Récupération heures supplémentaires', '2028-03-06'),
+        dem('Sans solde', '2028-03-07'),
+      ],
+    });
+    expect(c.ficheDay('Cindy', '2028-03-06')).toMatchObject({ t: 'REC', est: true });
+    expect(c.ficheDay('Cindy', '2028-03-07')).toMatchObject({ t: 'CA', est: true });
+    // Lundi de Pâques : heures comptées seulement pour qui est de repos ce jour-là (règle des fériés)
+    const sylvain = c.ficheDay('Sylvain', '2028-04-17');
+    expect(sylvain).toMatchObject({ t: 'FERIE', lab: 'Lundi de Pâques' });
+    expect(c.ficheDay('Raphaël', '2028-04-17')).toEqual({ t: 'FERIE', lab: 'Lundi de Pâques', h: 0 });
+  });
+  it('en salle hors roulement et 16H tenu jusqu’à 18 h : heures sup.', () => {
+    const idx = (a: boolean) => ({
+      Cindy: { m: true, a, rm: { matin: ['S1'], apresmidi: a ? ['S1'] : [] } },
+    });
+    const faux = (code: string | null, a: boolean) =>
+      ({
+        etat: P.ETAT_VIDE,
+        getOnLeaveAtDate: () => null,
+        issueDayIndex: () => idx(a),
+        iadeCode: () => code,
+        flexCode: () => null,
+        codeHoursOn: () => 0,
+      }) as unknown as P.Planning;
+    expect(P.ficheApresReel(faux(null, false), 'Cindy', '2028-03-08')).toEqual({
+      t: 'W',
+      a: 465,
+      d: 840,
+      h: 6.25,
+      sup: true,
+    });
+    expect(P.ficheApresReel(faux('16H', true), 'Cindy', '2028-03-08')).toMatchObject({ d: 1080, sup: true });
+    expect(P.ficheApresReel(faux('16H', false), 'Cindy', '2028-03-08')).toMatchObject({ sup: false });
+  });
+});
+
 describe('clôture, régularisations, visas, export : caractérisation de js/06', () => {
   it('rejoue la séquence de l’ancienne appli', () => {
     const par = 'Cadre IADE';

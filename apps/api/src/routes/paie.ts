@@ -13,7 +13,7 @@ import {
   ajouterEcriture,
   corrigerFiche,
   creerPaie,
-  creerPlanning,
+  creerPlanningComplet,
   estEditeurIade,
   fixerSoldeDepart,
   professionDuMode,
@@ -149,7 +149,7 @@ export function routesPaie(app: FastifyInstance, db: Base, magasin: Magasin, mai
 
   /** Paie du serveur : planning complet (réel compris), équipe en base, horloge du serveur. */
   const paieServeur = async (paie: DonneesPaie) =>
-    creerPaie(creerPlanning(await magasin.etat(await lire())), paie, {
+    creerPaie(creerPlanningComplet(await magasin.etat(await lire())), paie, {
       equipe: await equipePaie(db),
       maintenant: maintenant(),
     });

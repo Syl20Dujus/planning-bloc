@@ -1,5 +1,5 @@
 // Fige le comportement de l'ancien js/06-paie.js (ancienneté, heures sup. / compl., résumé de paie, clôture,
-// régularisations, visas, relevé, export CSV) pour l'étape 6b.
+// régularisations, visas, relevé, export CSV) pour l'étape 6b, et la fiche horaire après le réel (étape 7f).
 // Usage : node tools/caracterisation/paie-legacy.mjs <dossier js/ de l'ancienne appli> [sortie.json]
 //
 // Les fichiers 01 → 10 et 13 sont exécutés tels quels dans une VM Node, sur le scénario SYNTHÉTIQUE déjà figé par
@@ -227,6 +227,14 @@ const sondes = `
     out.live.push([y, m, p.name, paieLive(p, y, m, true)]);
     out.releve.push([y, m, p.name, releveDays(p, y, m)]);
   }
+
+  // 3 bis. Fiche horaire après le planning réel (à partir du 3 janvier 2028), déduite du planning du mois (js/10)
+  out.fiche2028 = [];
+  for (const dd = parseIsoDate('2028-01-03'); toIso(dd) <= '2028-02-27'; dd.setDate(dd.getDate() + 1)) {
+    const iso = toIso(dd);
+    out.fiche2028.push([iso, IADE_TEAM.map(p => [p.name, ficheDay(p.name, iso)])]);
+  }
+  out.ficheData2028 = [[2028, 0], [2028, 1]].map(([y, m]) => ficheData(y, m));
 
   // 4. Clôture, régularisations, visas, réouverture, export CSV
   const etapes = [];
