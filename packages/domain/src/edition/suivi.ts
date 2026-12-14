@@ -2,7 +2,7 @@
  * Écrans de suivi des éditeurs : conformité du jour (salles ouvertes sans poste), vue d'ensemble (présence des IADE,
  * demandes en attente), tableaux d'équipe et de compétences. Porté de `renderConformite`, `renderDashboard`,
  * `renderTeamTable`, `renderSkillsTable(Mar)` (js/09-ecrans.js), sans l'affichage.
- * Hors périmètre ici (étape 6) : carte de la répartition automatique, ajustement du roulement, règles MAR de la
+ * Hors périmètre ici : carte de la répartition automatique (`repartition.ts`, étape 7d), ajustement du roulement, règles MAR de la
  * semaine, tableau d'ancienneté et heures dues par mois (js/04, js/06, js/08).
  */
 import { dayKeyFromDate, parseIsoDate, type IsoDate } from '../calendrier/dates.js';

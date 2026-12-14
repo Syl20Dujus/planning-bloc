@@ -1547,3 +1547,23 @@ th.vacation,
 .a-traiter + .a-traiter {
   margin-top: 1rem;
 }
+
+/* ---------- carte de la répartition automatique (étape 7d) ---------- */
+.alertes-repartition {
+  margin: 0.4rem 0;
+  padding-left: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.alertes-repartition li {
+  padding: 0.15rem 0;
+}
+
+.repartition .volant {
+  margin: 0.6rem 0;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  background: var(--ambre-fond);
+  font-size: 0.9rem;
+}
