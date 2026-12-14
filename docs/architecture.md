@@ -53,5 +53,7 @@ flowchart LR
 | js/04 (ajustement)       | domain/edition + web                     | ✅ 7e : bilan du roulement souple, volant      |
 | js/05 + 10 (fiche 2028+) | domain/paie + api + web                  | ✅ 7f : fiche horaire d'après le planning      |
 | (nouveau) restauration   | domain/exports + api + web               | ✅ 7g : restauration d'une sauvegarde, annulée |
+| js/12 (droits)           | domain/comptes + web                     | ✅ 8a : onglet Comptes et droits               |
+| js/05, 12, 09 (écrans)   | web                                      | ⏳ 8 : Réalisé, Équipe chirurgicale, Légende   |
 
 Les décisions structurantes sont dans [adr/](adr/).

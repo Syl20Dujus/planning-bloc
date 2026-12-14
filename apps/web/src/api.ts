@@ -2,6 +2,7 @@
 import type {
   ActionGabarit,
   CleVacationMar,
+  CompteVu,
   StatutMar,
   ConfigSouhaits,
   NouvelleDemande,
@@ -262,3 +263,46 @@ export const creerLienAgendaApi = () =>
 export const supprimerLienAgendaApi = () => appeler<void>('/api/agenda/lien', { method: 'DELETE' });
 /** Adresse du flux à donner à l'agenda du téléphone. */
 export const urlAgenda = (jeton: string) => `${window.location.origin}/api/agenda/${jeton}.ics`;
+
+// ===================== COMPTES ET DROITS =====================
+
+/** Compte vu par un éditeur (`GET /api/personnes`) ; coordonnées présentes pour les éditeurs et la personne même. */
+export interface Compte extends CompteVu {
+  readonly modeLibelle: string;
+  readonly dateEntree: string;
+  readonly anciennetePrecedente: number;
+  readonly telephone?: string;
+  readonly courriel?: string;
+  readonly adresse?: string;
+}
+export type ChampsCompte = Partial<
+  Pick<
+    Compte,
+    | 'nom'
+    | 'mode'
+    | 'identifiant'
+    | 'telephone'
+    | 'courriel'
+    | 'adresse'
+    | 'dateEntree'
+    | 'anciennetePrecedente'
+  >
+>;
+
+export const lirePersonnesApi = () =>
+  appeler<{ personnes: Compte[] }>('/api/personnes').then((r) => r.personnes);
+export const creerPersonneApi = (p: ChampsCompte & Pick<Compte, 'nom' | 'identifiant' | 'categorie'>) =>
+  appeler<{ personne: Compte }>('/api/personnes', { method: 'POST', body: JSON.stringify(p) }).then(
+    (r) => r.personne,
+  );
+export const modifierPersonneApi = (id: number, champs: ChampsCompte) =>
+  appeler<{ personne: Compte }>(`/api/personnes/${id}`, { method: 'PATCH', body: JSON.stringify(champs) });
+export const retirerPersonneApi = (id: number) => appeler<void>(`/api/personnes/${id}`, { method: 'DELETE' });
+/** Mot de passe saisi par l'éditeur : la personne devra le changer à sa prochaine connexion. */
+export const definirMotDePasseApi = (id: number, motDePasse: string) =>
+  appeler<void>(`/api/personnes/${id}/mot-de-passe`, { method: 'PUT', body: JSON.stringify({ motDePasse }) });
+/** Mot de passe provisoire tiré par le serveur, renvoyé une seule fois. */
+export const reinitialiserMotDePasseApi = (id: number) =>
+  appeler<{ motDePasseTemporaire: string }>(`/api/personnes/${id}/reinitialiser-mot-de-passe`, {
+    method: 'POST',
+  }).then((r) => r.motDePasseTemporaire);

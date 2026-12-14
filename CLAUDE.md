@@ -42,7 +42,8 @@ Plan en 7 étapes : voir `docs/architecture.md` (tableau de correspondance). Une
   volant à la demande, `edition/roulement.ts`) et 7f (fiche horaire 2028+ d'après le planning du mois,
   `paie/fiche-planning.ts` ; web et API créent le planning par `creerPlanningComplet`) et 7g (restauration d'une
   sauvegarde : planning et paie, copie d'avant gardée sous la clé `avantRestauration` de `planning_donnees`,
-  `exports/sauvegarde.ts`) faites.
+  `exports/sauvegarde.ts`) faites. Étape 8 (écrans encore annoncés « prochaine étape ») : 8a (Comptes et droits,
+  `comptes/ecran.ts`, API `/api/personnes` existante) faite ; restent Réalisé, Équipe chirurgicale, Légende.
 - Copie locale des js/ de l'artifact : `read_file` avec `paths` les enregistre sur disque (scratchpad) sans les lire ;
   les scripts `tools/caracterisation/*.mjs` prennent ce dossier en argument.
 - État du planning : l'API enregistre `DonneesPlanning` (modifications, `casesGabarit`, demandes, échanges, souhaits,

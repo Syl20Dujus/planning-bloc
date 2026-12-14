@@ -149,6 +149,17 @@ test('éditeur : modification d’une case enregistrée par l’API, programmati
   await expect(page.getByRole('button', { name: 'Télécharger une sauvegarde (.json)' })).toBeVisible();
   await accessible(page);
 
+  // Comptes et droits : les trois équipes, fiche d'une personne.
+  await nav.getByRole('button', { name: 'Comptes et droits', exact: true }).click();
+  await expect(page.getByRole('table', { name: /^Équipe IADE \(\d+\)$/ })).toBeVisible();
+  await page
+    .getByRole('button', { name: /^Fiche de / })
+    .first()
+    .click();
+  await expect(page.getByRole('button', { name: 'Enregistrer la fiche' })).toBeVisible();
+  await accessible(page);
+  await nav.getByRole('button', { name: 'Journal des modifications', exact: true }).click();
+
   // Sauvegarde puis restauration du même fichier (aperçu, remplacement, annulation).
   const [telechargement] = await Promise.all([
     page.waitForEvent('download'),

@@ -344,7 +344,7 @@ export const ASTUCES: Readonly<Partial<Record<Onglet, string>>> = {
   chirurgiens: 'Un congé de chirurgien ferme ses créneaux automatiquement.',
   competences: 'Habilitations IADE par secteur, utilisées par les menus et les propositions de remplaçants.',
   competencesmar: 'Habilitations MAR par secteur.',
-  droits: 'Les accès se règlent dans les fiches Équipe IADE / MAR.',
+  droits: 'Comptes de connexion des trois équipes : droits, coordonnées, mots de passe provisoires.',
   programmation:
     'Une modification vaut pour chaque semaine de même parité à partir de la date choisie. En 2026 et 2027, les salles suivent les tableurs (lecture seule) ; à partir du 03/01/2028, les IADE sont répartis automatiquement.',
 };
