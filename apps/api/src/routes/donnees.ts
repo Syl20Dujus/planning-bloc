@@ -10,6 +10,7 @@ import {
   PAIE_VIDE,
   REEL_VIDE,
   etatComplet,
+  type CopieRestauration,
   type DonneesPaie,
   type DonneesPlanning,
   type DonneesReel,
@@ -39,7 +40,13 @@ export interface Magasin {
   etat(donnees: DonneesPlanning): Promise<EtatPlanning>;
   lirePaie(): Promise<DonneesPaie>;
   ecrirePaie(paie: DonneesPaie, auteur: Personne, lignes: readonly LigneJournal[]): Promise<DonneesPaie>;
+  /** État d'avant la dernière restauration d'une sauvegarde (null : rien à annuler). */
+  lireCopie(): Promise<CopieRestauration | null>;
+  ecrireCopie(copie: CopieRestauration | null): Promise<void>;
 }
+
+/** Ligne de `planning_donnees` qui garde la copie d'avant restauration (ignorée par `lire`). */
+const CLE_COPIE = 'avantRestauration';
 
 export function creerMagasin(db: Base): Magasin {
   let file: Promise<unknown> = Promise.resolve();
@@ -82,6 +89,13 @@ export function creerMagasin(db: Base): Magasin {
       await ecrireLigne('paie', paie);
       await ecrireJournal(auteur, lignes);
       return paie;
+    },
+    async lireCopie() {
+      return ((await lireLigne(CLE_COPIE)) as CopieRestauration | undefined) ?? null;
+    },
+    async ecrireCopie(copie) {
+      if (copie) await ecrireLigne(CLE_COPIE, copie);
+      else await db.delete(planningDonnees).where(eq(planningDonnees.cle, CLE_COPIE));
     },
     enSerie<T>(f: () => Promise<T>): Promise<T> {
       const r = file.then(f, f);

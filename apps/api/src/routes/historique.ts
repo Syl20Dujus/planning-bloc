@@ -3,18 +3,28 @@
  * - `GET /api/historique` : journal filtré selon le mode (catégories IADE et MAR réservées à leurs éditeurs), comme
  *   l'onglet Historique de l'ancienne appli ; 200 entrées au plus.
  * - `GET /api/sauvegarde` : fichier JSON des données enregistrées (planning, paie, journal, équipes sans coordonnées)
- *   pour les cadres IADE. La synchronisation entre appareils de l'ancienne appli n'a plus lieu d'être : le serveur
+ *   pour les cadres IADE.
+ * - `POST /api/sauvegarde/restauration` (étape 7g) : remet en place le planning et la paie d'un fichier de
+ *   sauvegarde ; comptes, droits, journal et réel ne changent pas. L'état d'avant est gardé (une seule copie) :
+ *   `GET` la décrit, `POST …/annulation` la remet en place. La synchronisation entre appareils de l'ancienne appli n'a plus lieu d'être : le serveur
  *   fait foi. Le planning réel n'y figure pas (il se réimporte depuis les tableurs).
  */
 import type { FastifyInstance } from 'fastify';
 import { desc, inArray } from 'drizzle-orm';
 import {
+  FORMAT_SAUVEGARDE,
   LIMITE_HISTORIQUE,
+  SauvegardeInvalide,
+  VERSION_SAUVEGARDE,
   categoriesHistorique,
   estEditeurIade,
   filtreHistorique,
   filtresHistorique,
   horodatageIso,
+  infoRestauration,
+  journalAnnulationRestauration,
+  journalRestauration,
+  lireSauvegarde,
   ongletVisible,
   toIso,
 } from '@planning/domain';
@@ -26,9 +36,14 @@ import { ErreurHttp, exigerConnexion, valider } from './outils.js';
 
 const RequeteHistorique = z.object({ filtre: z.string().max(20).optional() });
 
-/** Format du fichier de sauvegarde. */
-export const FORMAT_SAUVEGARDE = 'planning-bloc/sauvegarde';
-export const VERSION_SAUVEGARDE = 1;
+/** Taille maximale d'un fichier de sauvegarde envoyé pour restauration. */
+const LIMITE_RESTAURATION = 20 * 1024 * 1024;
+
+const exigerCadreIade = (req: Parameters<typeof exigerConnexion>[0]) => {
+  const moi = exigerConnexion(req);
+  if (!estEditeurIade(moi.mode)) throw new ErreurHttp(403, 'Sauvegarde réservée aux cadres IADE.');
+  return moi;
+};
 
 export function routesHistorique(
   app: FastifyInstance,
@@ -62,8 +77,7 @@ export function routesHistorique(
   });
 
   app.get('/api/sauvegarde', async (req, reply) => {
-    const moi = exigerConnexion(req);
-    if (!estEditeurIade(moi.mode)) throw new ErreurHttp(403, 'Sauvegarde réservée aux cadres IADE.');
+    const moi = exigerCadreIade(req);
     const quand = maintenant();
     const [donnees, paie, lignes, equipe] = await Promise.all([
       magasin.lire(),
@@ -96,5 +110,52 @@ export function routesHistorique(
         text: l.texte,
       })),
     };
+  });
+
+  app.get('/api/sauvegarde/restauration', async (req) => {
+    exigerCadreIade(req);
+    return { copie: infoRestauration(await magasin.lireCopie()) };
+  });
+
+  app.post('/api/sauvegarde/restauration', { bodyLimit: LIMITE_RESTAURATION }, async (req) => {
+    const moi = exigerCadreIade(req);
+    let s;
+    try {
+      s = lireSauvegarde(req.body);
+    } catch (e) {
+      if (e instanceof SauvegardeInvalide) throw new ErreurHttp(400, e.message);
+      throw e;
+    }
+    const sauvegarde = s;
+    return magasin.enSerie(async () => {
+      const [avant, paie] = await Promise.all([magasin.lire(), magasin.lirePaie()]);
+      const copie = {
+        le: maintenant().toISOString(),
+        par: moi.nom,
+        exporteLe: sauvegarde.exporteLe,
+        donnees: avant,
+        paie,
+      };
+      await magasin.ecrireCopie(copie);
+      await magasin.ecrirePaie(sauvegarde.paie, moi, []);
+      const donnees = await magasin.ecrire(avant, sauvegarde.donnees, moi, [
+        journalRestauration(sauvegarde.exporteLe),
+      ]);
+      return { donnees, copie: infoRestauration(copie) };
+    });
+  });
+
+  app.post('/api/sauvegarde/restauration/annulation', async (req) => {
+    const moi = exigerCadreIade(req);
+    return magasin.enSerie(async () => {
+      const copie = await magasin.lireCopie();
+      if (!copie) throw new ErreurHttp(409, 'Aucune restauration à annuler.');
+      await magasin.ecrirePaie(copie.paie, moi, []);
+      const donnees = await magasin.ecrire(await magasin.lire(), copie.donnees, moi, [
+        journalAnnulationRestauration(copie.exporteLe),
+      ]);
+      await magasin.ecrireCopie(null);
+      return { donnees, copie: null };
+    });
   });
 }

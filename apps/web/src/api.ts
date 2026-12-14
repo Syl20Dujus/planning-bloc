@@ -13,6 +13,7 @@ import type {
   EntreeHistorique,
   FiltreHistorique,
   GenreEcriture,
+  InfoRestauration,
   IsoDate,
   Mode,
   NouvelleProgrammation,
@@ -233,6 +234,23 @@ export const lireHistoriqueApi = (filtre: FiltreHistorique) =>
 /** Sauvegarde JSON des données enregistrées (cadres IADE) : texte du fichier. */
 export const lireSauvegardeApi = () =>
   appeler<unknown>('/api/sauvegarde').then((s) => JSON.stringify(s, null, 2));
+
+/** Restauration (étape 7g) : copie de l'état d'avant la dernière restauration, si elle existe. */
+export interface ReponseRestauration {
+  readonly copie: InfoRestauration | null;
+}
+export interface ReponseRestaurationFaite extends ReponseRestauration {
+  readonly donnees: DonneesPlanning;
+}
+export const lireRestaurationApi = () => appeler<ReponseRestauration>('/api/sauvegarde/restauration');
+/** Remplace le planning et la paie par ceux du fichier (objet JSON lu dans le navigateur). */
+export const restaurerSauvegardeApi = (fichier: unknown) =>
+  appeler<ReponseRestaurationFaite>('/api/sauvegarde/restauration', {
+    method: 'POST',
+    body: JSON.stringify(fichier),
+  });
+export const annulerRestaurationApi = () =>
+  appeler<ReponseRestaurationFaite>('/api/sauvegarde/restauration/annulation', { method: 'POST' });
 
 // ===================== AGENDA (étape 7c) =====================
 

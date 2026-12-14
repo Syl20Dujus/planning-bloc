@@ -181,6 +181,12 @@
   appli (`ficheApresReel`, `packages/domain/src/paie/fiche-planning.ts`). Elle était vide jusqu’ici. Web et API
   construisent le planning avec `creerPlanningComplet`. Caractérisation : fiches de janvier et février 2028 ajoutées
   à `tools/caracterisation/paie-legacy.mjs` (identiques à l’ancien code).
+- Étape 7g — restauration d’une sauvegarde (cadres IADE, carte « Sauvegarde » du journal des modifications) : aperçu
+  du fichier choisi, puis remplacement du planning (modifications, demandes, échanges, souhaits, vacations MAR,
+  corrections de fiche) et de la paie. Comptes, droits, journal et planning réel ne changent pas. Le serveur garde
+  l’état d’avant (une copie) : « Annuler la dernière restauration » le remet en place. Lecture et contrôle du fichier :
+  `lireSauvegarde` (`packages/domain/src/exports/sauvegarde.ts`) ; routes `GET|POST /api/sauvegarde/restauration`
+  et `POST /api/sauvegarde/restauration/annulation`.
 
 - À la connexion, un lecteur arrive sur « Mon planning » et un éditeur sur « Bloc général » (`ongletInitial`) ;
   l'ancienne appli ouvrait toujours « Bloc général ».

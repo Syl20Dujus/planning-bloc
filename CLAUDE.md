@@ -40,8 +40,9 @@ Plan en 7 étapes : voir `docs/architecture.md` (tableau de correspondance). Une
   heures hors roulement, onglet « À traiter » = id `alertes`, `demandes/a-traiter.ts`), 7d (carte de la répartition
   automatique en tête de Conformité, `edition/repartition.ts`) et 7e (ajustement du roulement : bilan annuel et
   volant à la demande, `edition/roulement.ts`) et 7f (fiche horaire 2028+ d'après le planning du mois,
-  `paie/fiche-planning.ts` ; web et API créent le planning par `creerPlanningComplet`) faites. Reste : restauration
-  d'une sauvegarde.
+  `paie/fiche-planning.ts` ; web et API créent le planning par `creerPlanningComplet`) et 7g (restauration d'une
+  sauvegarde : planning et paie, copie d'avant gardée sous la clé `avantRestauration` de `planning_donnees`,
+  `exports/sauvegarde.ts`) faites.
 - Copie locale des js/ de l'artifact : `read_file` avec `paths` les enregistre sur disque (scratchpad) sans les lire ;
   les scripts `tools/caracterisation/*.mjs` prennent ce dossier en argument.
 - État du planning : l'API enregistre `DonneesPlanning` (modifications, `casesGabarit`, demandes, échanges, souhaits,

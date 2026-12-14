@@ -1592,3 +1592,15 @@ th.vacation,
   list-style: none;
   font-size: 0.9rem;
 }
+
+/* Restauration d'une sauvegarde (étape 7g) */
+.restauration {
+  margin-top: 1rem;
+  border-top: 1px solid var(--bordure);
+  padding-top: 0.75rem;
+}
+.restauration .apercu {
+  margin: 0.75rem 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--ambre);
+}

@@ -92,4 +92,52 @@ describe('historique et sauvegarde', () => {
     expect(r.body).not.toContain('0600000000');
     expect(r.body).not.toMatch(/argon2|motDePasse/);
   });
+
+  const envoyer = (cookie: string, url: string, payload?: unknown) =>
+    app.inject({
+      method: 'POST',
+      url,
+      headers: { cookie },
+      ...(payload === undefined ? {} : { payload: payload as object }),
+    });
+
+  it('restauration : planning et paie remis, copie d’avant, annulation', async () => {
+    const fichier = (await lire(cadre, '/api/sauvegarde')).json();
+    const souhait = { id: 's1', name: 'Iade', date: '2027-04-01', type: 'repos' };
+    const ecriture = { id: 'e1', name: 'Iade', date: '2027-02-01', heures: 2 };
+    const restaurable = {
+      ...fichier,
+      donnees: { ...fichier.donnees, souhaits: [souhait] },
+      paie: { ...fichier.paie, ecritures: [ecriture] },
+    };
+    // droits, fichier refusé
+    expect((await envoyer(marRef, '/api/sauvegarde/restauration', restaurable)).statusCode).toBe(403);
+    expect((await lire(lecteur, '/api/sauvegarde/restauration')).statusCode).toBe(403);
+    const refus = await envoyer(cadre, '/api/sauvegarde/restauration', { ...restaurable, format: 'autre' });
+    expect([refus.statusCode, refus.json().erreur ?? refus.json().message]).toEqual([
+      400,
+      'Ce fichier n’est pas une sauvegarde du planning.',
+    ]);
+    expect((await lire(cadre, '/api/sauvegarde/restauration')).json()).toEqual({ copie: null });
+    expect((await envoyer(cadre, '/api/sauvegarde/restauration/annulation')).statusCode).toBe(409);
+
+    const r = await envoyer(cadre, '/api/sauvegarde/restauration', restaurable);
+    expect(r.statusCode).toBe(200);
+    const copie = { le: '2027-03-15T09:00:00.000Z', par: 'Cadre', exporteLe: '2027-03-15T09:00:00.000Z' };
+    expect(r.json().copie).toEqual(copie);
+    expect(r.json().donnees.souhaits).toEqual([souhait]);
+    expect((await lire(cadre, '/api/planning')).json().donnees.souhaits).toEqual([souhait]);
+    expect((await lire(cadre, '/api/sauvegarde')).json().paie.ecritures).toEqual([ecriture]);
+    expect((await lire(cadre, '/api/sauvegarde/restauration')).json()).toEqual({ copie });
+    expect((await textes(cadre))[0]).toBe(
+      'Sauvegarde du 15/03/2027 restaurée (planning et paie ; état précédent conservé)',
+    );
+
+    const a = await envoyer(cadre, '/api/sauvegarde/restauration/annulation');
+    expect(a.statusCode).toBe(200);
+    expect(a.json().donnees.souhaits).toEqual([]);
+    expect((await lire(cadre, '/api/sauvegarde')).json().paie.ecritures).toEqual([]);
+    expect((await lire(cadre, '/api/sauvegarde/restauration')).json()).toEqual({ copie: null });
+    expect((await textes(cadre))[0]).toMatch(/^Restauration de la sauvegarde du 15\/03\/2027 annulée/);
+  });
 });
