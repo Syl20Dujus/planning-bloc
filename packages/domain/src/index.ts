@@ -19,6 +19,7 @@ export * from './planning/moteur.js';
 export * from './planning/modifications.js';
 export * from './comptes/droits.js';
 export * from './comptes/reference.js';
+export * from './comptes/ecran.js';
 export * from './referentiels/mar.js';
 export * from './ecrans/onglets.js';
 export * from './ecrans/planning-mois.js';

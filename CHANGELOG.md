@@ -187,6 +187,12 @@
   l’état d’avant (une copie) : « Annuler la dernière restauration » le remet en place. Lecture et contrôle du fichier :
   `lireSauvegarde` (`packages/domain/src/exports/sauvegarde.ts`) ; routes `GET|POST /api/sauvegarde/restauration`
   et `POST /api/sauvegarde/restauration/annulation`.
+- Étape 8a — onglet « Comptes et droits » (cadres IADE), qui annonçait jusqu’ici une prochaine étape : comptes des
+  trois équipes (IADE, MAR, bloc) avec leurs droits, l’état du mot de passe et une alerte « hors planning » quand le
+  nom ne correspond à personne du planning ; fiche (nom, identifiant, coordonnées, date d’entrée et ancienneté reprise
+  des IADE), mot de passe saisi ou tiré par le serveur (affiché une seule fois), ajout avec identifiant proposé,
+  retrait confirmé. L’ancienne appli n’éditait ici que l’équipe du bloc. Logique : `groupesComptes`,
+  `identifiantPropose` (`packages/domain/src/comptes/ecran.ts`) ; l’API `/api/personnes` existait déjà.
 
 - À la connexion, un lecteur arrive sur « Mon planning » et un éditeur sur « Bloc général » (`ongletInitial`) ;
   l'ancienne appli ouvrait toujours « Bloc général ».
@@ -255,9 +261,5 @@
 
 ### Reporté
 
-- Fiche horaire à partir du 3 janvier 2028 (déduite du planning du mois prévisionnel) : il faut extraire la cellule
-  IADE prévisionnelle de `pmData` ; `creerPlanning(etat, { ficheApresReel })` permet de la brancher. D'ici là, ces
-  cases sont vides.
-- Fiche horaire PDF à partir de 2028 : suit la fiche à l'écran (cases vides tant que la fiche prévisionnelle n'est
-  pas branchée, voir ci-dessus).
-- Restauration d'une sauvegarde : le fichier JSON est produit, sa relecture viendra avec la mise en service.
+- Écrans « Réalisé », « Équipe chirurgicale » et « Légende » : à porter (étape 8).
+- Convention collective et mise en ligne : étapes à part, à décider.
