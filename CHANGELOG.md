@@ -167,6 +167,10 @@
 - Étape 7c — onglet « À traiter » en tête du groupe Suivi, avec pastille du nombre, à la place de « Alertes » (même
   identifiant) : échanges qu’on vous propose, demandes d’absence et échanges à décider, postes sans IADE des 7
   prochains jours, puis les alertes de l’équipe IADE. Ouvert aussi aux lecteurs IADE et MAR (`aTraiter`).
+- Étape 7d — carte de la répartition automatique des IADE en tête de « Conformité » (cadres IADE), portée de
+  `autoIadeCardHtml` (js/04) : bilan de la semaine (postes sans IADE, horaires à adapter, même chirurgien deux jours
+  de suite), volant de remplacement à poser en priorité le lundi et le mardi, jours par spécialité et par IADE sur le
+  trimestre (`carteRepartition`, `packages/domain/src/edition/repartition.ts`).
 
 - À la connexion, un lecteur arrive sur « Mon planning » et un éditeur sur « Bloc général » (`ongletInitial`) ;
   l'ancienne appli ouvrait toujours « Bloc général ».

@@ -49,5 +49,6 @@ flowchart LR
 | (nouveau)                | domain/ecrans, domain/paie + web         | ✅ 7a : onglets renommés, « Mes compteurs »    |
 | (nouveau)                | domain/compteurs + web                   | ✅ 7b : CP en deux soldes, contingent          |
 | (nouveau)                | domain/demandes, compteurs + api + web   | ✅ 7c : agenda, bourse, équité, « À traiter »  |
+| js/04 (carte)            | domain/edition + web                     | ✅ 7d : carte de la répartition automatique    |
 
 Les décisions structurantes sont dans [adr/](adr/).

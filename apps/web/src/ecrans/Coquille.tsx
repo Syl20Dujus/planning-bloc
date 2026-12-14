@@ -274,7 +274,14 @@ export function Coquille({
         )}
         {actif === 'planningtypes' && <PlanningTypes />}
         {actif === 'programmation' && <Programmation date={date} />}
-        {actif === 'conformite' && <Conformite date={date} onDate={setDate} reglesMar={editionMar} />}
+        {actif === 'conformite' && (
+          <Conformite
+            date={date}
+            onDate={setDate}
+            reglesMar={editionMar}
+            repartition={estEditeurIade(moi.mode)}
+          />
+        )}
         {actif === 'dashboard' && (
           <>
             <VueEnsemble date={date} onDate={setDate} />

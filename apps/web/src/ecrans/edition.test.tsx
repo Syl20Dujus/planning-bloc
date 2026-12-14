@@ -201,6 +201,29 @@ describe('suivi', () => {
     expect(screen.getByText(/poste\(s\) IADE pas encore attribué/)).toBeInTheDocument();
   });
 
+  it('conformité : carte de la répartition automatique (cadres IADE)', async () => {
+    simulerApi({ 'GET /api/planning': ok(DONNEES_VIDES) });
+    const { rerender } = avecDonnees(<Conformite date={LUNDI} onDate={() => {}} repartition />);
+    expect(screen.getByRole('heading', { name: 'Répartition automatique des IADE' })).toBeInTheDocument();
+    expect(screen.getByText(/Active à partir du 04\/01\/2027/)).toBeInTheDocument();
+    rerender(
+      <FournisseurPlanning>
+        <Conformite date="2027-01-20" onDate={() => {}} repartition />
+      </FournisseurPlanning>,
+    );
+    expect(
+      screen.getByRole('heading', { name: 'Répartition automatique des IADE — semaine du 18/01/2027' }),
+    ).toBeInTheDocument();
+    const tableau = screen.getByRole('table', { name: 'Jours par spécialité et par IADE, T1 2027' });
+    expect(within(tableau).getByRole('rowheader', { name: 'Sylvain' })).toBeInTheDocument();
+    rerender(
+      <FournisseurPlanning>
+        <Conformite date="2027-01-20" onDate={() => {}} />
+      </FournisseurPlanning>,
+    );
+    expect(screen.queryByRole('heading', { name: /Répartition automatique/ })).not.toBeInTheDocument();
+  });
+
   it('conformité : salle ouverte sans personnel', async () => {
     const vide = modifierCaseGabarit({}, { parity: PARITE, day: 'lundi', demi: 'matin', roomId: 's1' }, { type: 'personnel', valeur: '' }).cases; // prettier-ignore
     simulerApi({ 'GET /api/planning': ok({ ...DONNEES_VIDES, casesGabarit: vide }) });
