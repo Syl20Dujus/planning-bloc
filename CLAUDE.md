@@ -44,8 +44,9 @@ Plan en 7 étapes : voir `docs/architecture.md` (tableau de correspondance). Une
   sauvegarde : planning et paie, copie d'avant gardée sous la clé `avantRestauration` de `planning_donnees`,
   `exports/sauvegarde.ts`) faites. Étape 8 (écrans encore annoncés « prochaine étape ») : 8a (Comptes et droits,
   `comptes/ecran.ts`, API `/api/personnes` existante) et 8b (Équipe chirurgicale : congés et spécialités enregistrés,
-  clés `chirVacances` / `specialitesChir`, `edition/chirurgiens.ts`) et 8c (Légende, `ecrans/legende.ts`) faites ;
-  reste Réalisé.
+  clés `chirVacances` / `specialitesChir`, `edition/chirurgiens.ts`) et 8c (Légende, `ecrans/legende.ts`) et 8d
+  (Réalisé 2026, `ecrans/realise.ts` ; `DonneesReel.colonnes` / `bilanChirurgiens` à réimporter) faites : tous les
+  onglets sont portés.
 - Copie locale des js/ de l'artifact : `read_file` avec `paths` les enregistre sur disque (scratchpad) sans les lire ;
   les scripts `tools/caracterisation/*.mjs` prennent ce dossier en argument.
 - État du planning : l'API enregistre `DonneesPlanning` (modifications, `casesGabarit`, demandes, échanges, souhaits,
@@ -59,8 +60,7 @@ Plan en 7 étapes : voir `docs/architecture.md` (tableau de correspondance). Une
 - Exports : générés dans le navigateur par le domaine (octets identiques à l'ancien code, comparés par SHA-256) puis
   `telecharger` (`apps/web/src/telechargement.ts`). Aide : progression en localStorage (`planning-bloc:aide:<id>`) ;
   les E2E la pré-remplissent (sauf le parcours « visite de bienvenue »).
-- Web : `App` (session) → `Connexion` / `ChangementMotDePasse` / `Coquille` (onglets = `ongletsVisibles(mode)`,
-  onglets non portés = message « prochaine étape »). E2E : Playwright lance `pnpm --filter @planning/api e2e`
+- Web : `App` (session) → `Connexion` / `ChangementMotDePasse` / `Coquille` (onglets = `ongletsVisibles(mode)`). E2E : Playwright lance `pnpm --filter @planning/api e2e`
   (base en mémoire, comptes fictifs de `apps/web/e2e/comptes.ts`) et `vite preview` avec proxy `/api`.
 - Planning daté : `creerPlanning(etat)` (moteur.ts) regroupe les fonctions mutuellement récursives de l'ancienne appli ;
   l'état n'est jamais modifié. js/03 → 05 lisent aussi des globaux de 06 → 13 : le script de caractérisation charge

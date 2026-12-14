@@ -26,6 +26,7 @@ export * from './ecrans/planning-mois.js';
 export * from './ecrans/mon-planning.js';
 export * from './ecrans/vue-salles.js';
 export * from './ecrans/legende.js';
+export * from './ecrans/realise.js';
 export * from './edition/index.js';
 export * from './demandes/index.js';
 export * from './paie/index.js';

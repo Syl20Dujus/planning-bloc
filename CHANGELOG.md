@@ -205,6 +205,12 @@
   `view-legende` de index.html et de `renderReqSignLegend` / `renderHorairesLegend` (js/09), dans
   `packages/domain/src/ecrans/legende.ts` ; les exemples sont dessinés avec les composants des écrans et leurs
   libellés actuels (« IADE à attribuer », repères), et non plus avec les styles de l’ancienne appli.
+- Étape 8d — onglet « Réalisé » (éditeurs) : le tableur « PLANNING 2026 » semaine par semaine, en lecture seule,
+  avec les colonnes du tableur, les créneaux non tenus (nom barré), les absences IADE pour les cadres IADE et le bilan
+  des créneaux non tenus par chirurgien (`packages/domain/src/ecrans/realise.ts`). L’import du réel garde désormais
+  les en-têtes de colonnes (`REEL26.cols` → `colonnes`) et ce bilan (`REEL26.leave` → `bilanChirurgiens`) :
+  **relancer `pnpm --filter @planning/api reel:importer`** pour les avoir en base. Tous les onglets sont portés : le
+  message « Cet écran sera repris à une prochaine étape » et la liste `PORTES` de la coquille sont retirés.
 
 - À la connexion, un lecteur arrive sur « Mon planning » et un éditeur sur « Bloc général » (`ongletInitial`) ;
   l'ancienne appli ouvrait toujours « Bloc général ».
@@ -273,7 +279,6 @@
 
 ### Reporté
 
-- Écran « Réalisé » : à porter (étape 8).
 - Congés connus des chirurgiens de l’ancienne appli (`KNOWN_CHIR_VACANCES`, janvier-février 2027, dans la période
   du planning réel) : non repris.
 - Convention collective et mise en ligne : étapes à part, à décider.

@@ -56,6 +56,6 @@ flowchart LR
 | js/12 (droits)           | domain/comptes + web                     | ✅ 8a : onglet Comptes et droits               |
 | js/12 + 99 (chirurgiens) | domain/edition + api + web               | ✅ 8b : Équipe chirurgicale, congés            |
 | js/09 + index (légende)  | domain/ecrans + web                      | ✅ 8c : onglet Légende                         |
-| js/05 (écran Réalisé)    | web                                      | ⏳ 8 : Réalisé                                 |
+| js/05 (écran Réalisé)    | domain/ecrans + web                      | ✅ 8d : Réalisé 2026, bilan des chirurgiens    |
 
 Les décisions structurantes sont dans [adr/](adr/).

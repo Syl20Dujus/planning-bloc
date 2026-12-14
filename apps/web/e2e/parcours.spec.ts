@@ -158,6 +158,12 @@ test('éditeur : modification d’une case enregistrée par l’API, programmati
     .click();
   await expect(page.getByRole('button', { name: 'Enregistrer la fiche' })).toBeVisible();
   await accessible(page);
+  // Réalisé : tableur 2026 en lecture seule (base de test sans planning réel).
+  await nav.getByRole('button', { name: 'Réalisé', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Réalisé 2026' })).toBeVisible();
+  await page.getByRole('button', { name: 'Semaine suivante' }).click();
+  await accessible(page);
+
   // Équipe chirurgicale : congé posé puis rouvert (créneaux fermés puis rouverts).
   await nav.getByRole('button', { name: 'Équipe chirurgicale', exact: true }).click();
   await page.getByLabel('Chirurgien').selectOption('Bassil');

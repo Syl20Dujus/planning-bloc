@@ -43,41 +43,13 @@ import { MonContrat } from './MonContrat';
 import { MonPlanning } from './MonPlanning';
 import { PlanningMois } from './PlanningMois';
 import { PlanningTypes } from './PlanningTypes';
+import { Realise } from './Realise';
 import { Programmation } from './Programmation';
 import { Salles } from './Salles';
 import { Souhaits } from './Souhaits';
 import { VacationsMar } from './VacationsMar';
 import { VueEnsemble } from './VueEnsemble';
 import { VueGlobale } from './VueGlobale';
-
-/** Onglets dont l'écran est porté dans cette version ; les autres annoncent leur étape. */
-const PORTES: readonly Onglet[] = [
-  'bloc',
-  'crori',
-  'endo',
-  'vueglobale',
-  'planningmois',
-  'monplanning',
-  'planningtypes',
-  'dashboard',
-  'conformite',
-  'equipe',
-  'competences',
-  'competencesmar',
-  'programmation',
-  'conges',
-  'echanges',
-  'souhaits',
-  'perso',
-  'compta',
-  'alertes',
-  'marextra',
-  'equipemar',
-  'historique',
-  'droits',
-  'chirurgiens',
-  'legende',
-];
 
 /**
  * Application connectée : en-tête, onglets autorisés par le mode de la personne, écran courant.
@@ -303,6 +275,7 @@ export function Coquille({
         {actif === 'droits' && <ComptesDroits moi={moi} />}
         {actif === 'chirurgiens' && <Chirurgiens aujourdhui={toIso(aujourdhui)} />}
         {actif === 'legende' && <Legende />}
+        {actif === 'reel2026' && <Realise moi={moi} aujourdhui={toIso(aujourdhui)} />}
         {actif === 'competences' && <Competences type="iade" />}
         {actif === 'competencesmar' && <Competences type="mar" />}
         {actif === 'conges' && (
@@ -317,12 +290,6 @@ export function Coquille({
             {actif === 'compta' && <Compta aujourdhui={aujourdhui} />}
             {actif === 'alertes' && <ATraiter moi={moi} aujourdhui={toIso(aujourdhui)} onOuvrir={ouvrir} />}
           </FournisseurPaie>
-        )}
-        {!PORTES.includes(actif) && (
-          <section aria-labelledby="titre-a-venir">
-            <h2 id="titre-a-venir">{libelle}</h2>
-            <p className="note">Cet écran de l’ancienne application sera repris à une prochaine étape.</p>
-          </section>
         )}
       </main>
       {telephone && (

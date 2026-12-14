@@ -78,6 +78,10 @@ export function etatDepuisDonnees(d: DonneesPlanning, base: EtatPlanning = ETAT_
 export interface DonneesReel {
   readonly reel: PlanningReel;
   readonly reelJours: Readonly<Record<IsoDate, JourTableur>>;
+  /** En-têtes des colonnes du tableur 2026, par numéro de tableau (`REEL26.cols`) : écran « Réalisé » (étape 8d). */
+  readonly colonnes?: Readonly<Record<string, readonly string[]>>;
+  /** Créneaux non tenus par chirurgien en 2026 : [nom, jours prévus, non tenus, dont barrés] (`REEL26.leave`). */
+  readonly bilanChirurgiens?: readonly (readonly [string, number, number, number])[];
 }
 
 export const REEL_VIDE: DonneesReel = { reel: ETAT_VIDE.reel, reelJours: {} };
@@ -85,7 +89,11 @@ export const REEL_VIDE: DonneesReel = { reel: ETAT_VIDE.reel, reelJours: {} };
 /** Fichier `data/reel2026.json` de l'ancienne appli. */
 export interface FichierReel2026 {
   readonly R26R: PlanningReel;
-  readonly REEL26: { readonly days: Readonly<Record<IsoDate, JourTableur>> };
+  readonly REEL26: {
+    readonly days: Readonly<Record<IsoDate, JourTableur>>;
+    readonly cols?: DonneesReel['colonnes'];
+    readonly leave?: DonneesReel['bilanChirurgiens'];
+  };
 }
 
 /** Fichier `data/reel2027.json` (sortie de l'import des tableurs). */
@@ -97,9 +105,13 @@ export interface FichierReel2027 {
 /** Fusionne les fichiers du planning réel comme l'ancienne appli à l'ouverture (`reelCharger`). */
 export function reelDepuisFichiers(j6: FichierReel2026, j7?: FichierReel2027): DonneesReel {
   const r26 = { ...j6.R26R, pm: j6.R26R.pm ?? {} };
-  if (!j7) return { reel: r26, reelJours: j6.REEL26.days };
+  const ecran = {
+    ...(j6.REEL26.cols ? { colonnes: j6.REEL26.cols } : {}),
+    ...(j6.REEL26.leave ? { bilanChirurgiens: j6.REEL26.leave } : {}),
+  };
+  if (!j7) return { reel: r26, reelJours: j6.REEL26.days, ...ecran };
   const f = reelFusion2027(r26, j6.REEL26.days, j7);
-  return { reel: f.reel, reelJours: f.jours };
+  return { reel: f.reel, reelJours: f.jours, ...ecran };
 }
 
 /** État complet : données enregistrées et planning réel. */
