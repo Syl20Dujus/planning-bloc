@@ -1051,6 +1051,35 @@ details > summary {
   font-size: 1.25rem;
 }
 
+.contingent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.8rem;
+  margin-top: 0.8rem;
+}
+.contingent meter {
+  flex: 1 1 12rem;
+  height: 0.9rem;
+}
+.contingent.alerte label strong {
+  color: var(--ambre);
+}
+.mouvements-cp {
+  margin: 0.8rem 0 1.2rem;
+}
+.mouvements-cp summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.mouvements-cp table {
+  margin: 0.6rem 0;
+}
+.mouvements-cp td.nombre {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
 .mes-compteurs {
   margin-bottom: 1rem;
 }

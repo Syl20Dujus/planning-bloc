@@ -140,6 +140,19 @@
 - Étape 7a — bandeau « Mes compteurs » en tête de « Mon planning » (IADE) : congés payés disponibles (et en attente),
   heures sup. ou complémentaires à récupérer (majorées, et réelles), jours fériés à récupérer ; lien vers le détail
   dans « Mon contrat » (`compteursPersonnels`).
+- Étape 7b — module `packages/domain/src/compteurs` (paramètres légaux par défaut, `PARAMETRES_COMPTEURS`) :
+  - congés payés en **deux soldes**, choix du cabinet : les jours acquis du 1er juin N-1 au 31 mai N se prennent
+    jusqu’au 31 mai N+1, la période en cours s’accumule à côté ; les jours posés partent d’abord du premier solde, le
+    surplus est pris par anticipation (`soldeCp`). Remplace « acquis − pris de la période en cours » de l’ancienne
+    appli dans « Mon contrat », le bandeau et l’aperçu du formulaire de congé ;
+  - acquisition réduite par les arrêts maladie (20 j ouvrés par an au lieu de 25, loi du 22/04/2024) et les congés sans
+    solde, lus dans la fiche horaire du planning réel puis dans les demandes validées (`acquisitionCp`) ;
+  - jours de fractionnement (+1 de 3 à 5 jours ouvrables du congé principal posés du 1er novembre au 30 avril, +2 à
+    partir de 6) (`fractionnementCp`) ;
+  - contingent annuel d’heures sup. (220 h, temps plein) : jauge, alerte à 80 %, repos obligatoire de 50 % au-delà
+    (cabinet de 20 salariés au plus) (`contingentHeures`) ;
+  - « Mon contrat » : détail des mouvements de congés (acquisitions, retenues, fractionnement, jours posés par mois).
+    `compteursPersonnels` passe de `paie` à `compteurs`.
 
 - À la connexion, un lecteur arrive sur « Mon planning » et un éditeur sur « Bloc général » (`ongletInitial`) ;
   l'ancienne appli ouvrait toujours « Bloc général ».

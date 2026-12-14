@@ -34,7 +34,8 @@ Plan en 7 étapes : voir `docs/architecture.md` (tableau de correspondance). Une
   onglets Vacations MAR / Équipe MAR, fiche MAR, règles MAR dans Conformité) et 6d (js/11, 13, 14 + générateurs PDF de
   js/05, 06, 10 → `packages/domain/src/exports`, routes `/api/historique`, `/api/sauvegarde`, boutons d'export, onglet
   Historique, aide « ? ») faites. Étape 7 (améliorations) : 7a (onglets regroupés et renommés via `libelleOnglet`,
-  bandeau « Mes compteurs » `compteursPersonnels`, report des fériés `ferieRecupSolde`) faite. Restent : carte de répartition auto et ajustement du roulement (reportés par la 5b),
+  bandeau « Mes compteurs », report des fériés `ferieRecupSolde`) et 7b (`packages/domain/src/compteurs` : CP en deux
+  soldes N-1 / en cours, arrêts et sans solde, fractionnement, contingent ; paramètres `PARAMETRES_COMPTEURS`) faites. Restent : carte de répartition auto et ajustement du roulement (reportés par la 5b),
   fiche horaire 2028+, restauration d'une sauvegarde.
 - Copie locale des js/ de l'artifact : `read_file` avec `paths` les enregistre sur disque (scratchpad) sans les lire ;
   les scripts `tools/caracterisation/*.mjs` prennent ce dossier en argument.

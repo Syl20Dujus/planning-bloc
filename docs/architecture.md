@@ -47,5 +47,6 @@ flowchart LR
 | js/08                    | domain/mar + api + web                   | ✅ 6c : vacations, règles et fiche MAR         |
 | js/11, 13, 14            | domain/exports + api + web               | ✅ 6d : exports, historique, sauvegarde, aide  |
 | (nouveau)                | domain/ecrans, domain/paie + web         | ✅ 7a : onglets renommés, « Mes compteurs »    |
+| (nouveau)                | domain/compteurs + web                   | ✅ 7b : CP en deux soldes, contingent          |
 
 Les décisions structurantes sont dans [adr/](adr/).
