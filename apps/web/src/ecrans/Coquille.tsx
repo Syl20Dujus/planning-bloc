@@ -33,6 +33,7 @@ import { MesCompteurs } from './MesCompteurs';
 import { Conformite } from './Conformite';
 import { Demandes } from './Demandes';
 import { Echanges } from './Echanges';
+import { EquiteHeures } from './EquiteHeures';
 import { Historique } from './Historique';
 import { Competences, EquipeIade, EquipeMar } from './Equipes';
 import { MonContrat } from './MonContrat';
@@ -273,7 +274,16 @@ export function Coquille({
         {actif === 'planningtypes' && <PlanningTypes />}
         {actif === 'programmation' && <Programmation date={date} />}
         {actif === 'conformite' && <Conformite date={date} onDate={setDate} reglesMar={editionMar} />}
-        {actif === 'dashboard' && <VueEnsemble date={date} onDate={setDate} />}
+        {actif === 'dashboard' && (
+          <>
+            <VueEnsemble date={date} onDate={setDate} />
+            {estEditeurIade(moi.mode) && (
+              <FournisseurPaie maintenant={aujourdhui}>
+                <EquiteHeures aujourdhui={toIso(aujourdhui)} />
+              </FournisseurPaie>
+            )}
+          </>
+        )}
         {actif === 'equipe' && <EquipeIade />}
         {actif === 'equipemar' && <EquipeMar />}
         {actif === 'competences' && <Competences type="iade" />}

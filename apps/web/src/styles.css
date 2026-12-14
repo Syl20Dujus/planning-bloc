@@ -1501,3 +1501,30 @@ th.vacation,
   flex-basis: 100%;
   margin: 0;
 }
+
+/* ---------- équité des heures hors roulement (étape 7c) ---------- */
+.equite {
+  margin-top: 1.5rem;
+}
+
+.equite table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.equite th,
+.equite td {
+  padding: 0.3rem 0.6rem;
+  border-bottom: 1px solid var(--bordure);
+  text-align: right;
+}
+
+.equite th[scope='row'],
+.equite th:first-child {
+  text-align: left;
+}
+
+.equite tr.signale {
+  background: var(--ambre-fond);
+  color: var(--ambre);
+}

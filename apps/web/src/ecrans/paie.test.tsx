@@ -9,6 +9,7 @@ import { FournisseurPlanning } from '../planning';
 import { moiFictif, simulerApi } from '../test-outils';
 import { Alertes } from './Alertes';
 import { Compta } from './Compta';
+import { EquiteHeures } from './EquiteHeures';
 import { MesCompteurs } from './MesCompteurs';
 import { MonContrat } from './MonContrat';
 
@@ -283,5 +284,16 @@ describe('Alertes', () => {
     expect(
       screen.getByText('Aucune alerte de cette nature pour ce rôle pour le moment.'),
     ).toBeInTheDocument();
+  });
+});
+
+describe('Équité des heures hors roulement (tableau de bord des cadres)', () => {
+  it('12 mois glissants, une ligne par IADE', async () => {
+    simulerApi(base(paie()));
+    monter(<EquiteHeures aujourdhui="2028-01-15" />);
+    const tableau = await screen.findByRole('table', { name: 'Heures hors roulement par IADE' });
+    expect(screen.getByText(/du 16\/01\/2027 au 15\/01\/2028/)).toBeInTheDocument();
+    expect(within(tableau).getByRole('rowheader', { name: 'Sylvain' })).toBeInTheDocument();
+    expect(within(tableau).getAllByRole('row').length).toBeGreaterThan(5);
   });
 });
