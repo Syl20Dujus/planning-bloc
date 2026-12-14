@@ -137,8 +137,8 @@ function Restauration() {
       <h4>Restaurer une sauvegarde</h4>
       <p className="note">
         Remplace le planning (modifications, demandes, échanges, souhaits, vacations MAR, corrections de
-        fiche) et la paie par ceux du fichier. Comptes, droits, journal et planning réel ne changent pas.
-        L’état actuel est conservé : il peut être remis en place.
+        fiche, congés et spécialités des chirurgiens) et la paie par ceux du fichier. Comptes, droits, journal
+        et planning réel ne changent pas. L’état actuel est conservé : il peut être remis en place.
       </p>
       <label>
         Fichier de sauvegarde (.json){' '}

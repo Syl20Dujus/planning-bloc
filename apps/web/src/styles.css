@@ -1637,3 +1637,50 @@ th.vacation,
 .nouveau-compte {
   margin-top: 0.75rem;
 }
+
+/* Équipe chirurgicale */
+.champs-conge {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  align-items: end;
+}
+.champs-conge label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-weight: 600;
+}
+.conges-chir,
+.specialite-chir ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.conges-chir li,
+.specialite-chir li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.specialite-chir li {
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-left: 4px solid;
+  border-radius: 8px;
+  padding: 0.4rem 0.75rem;
+  font-weight: 700;
+}
+.specialite-chir h3 {
+  color: var(--encre);
+  border-left: 6px solid;
+  border-radius: 8px;
+  padding: 0.35rem 0.75rem;
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+}

@@ -31,6 +31,7 @@ import { ATraiter, PastilleATraiter } from './ATraiter';
 import { Compta } from './Compta';
 import { MesCompteurs } from './MesCompteurs';
 import { Conformite } from './Conformite';
+import { Chirurgiens } from './Chirurgiens';
 import { ComptesDroits } from './ComptesDroits';
 import { Demandes } from './Demandes';
 import { Echanges } from './Echanges';
@@ -73,6 +74,7 @@ const PORTES: readonly Onglet[] = [
   'equipemar',
   'historique',
   'droits',
+  'chirurgiens',
 ];
 
 /**
@@ -297,6 +299,7 @@ export function Coquille({
         {actif === 'equipe' && <EquipeIade />}
         {actif === 'equipemar' && <EquipeMar />}
         {actif === 'droits' && <ComptesDroits moi={moi} />}
+        {actif === 'chirurgiens' && <Chirurgiens aujourdhui={toIso(aujourdhui)} />}
         {actif === 'competences' && <Competences type="iade" />}
         {actif === 'competencesmar' && <Competences type="mar" />}
         {actif === 'conges' && (
