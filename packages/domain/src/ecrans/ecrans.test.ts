@@ -124,12 +124,24 @@ describe('onglets', () => {
   it.each(o.onglets as [P.Mode, string[]][])(
     '%s (caractérisation de updateTabVisibility)',
     (mode, attendus) => {
-      expect(P.ongletsVisibles(mode)).toEqual(attendus);
+      // mêmes onglets que l'ancienne appli ; l'ordre suit désormais les groupes de la barre (« Moi » d'abord)
+      const visibles = P.ongletsVisibles(mode);
+      expect([...visibles].sort()).toEqual([...attendus].sort());
+      const ordre = P.ONGLETS.map((x) => x.id as string);
+      expect(visibles).toEqual([...visibles].sort((a, b) => ordre.indexOf(a) - ordre.indexOf(b)));
     },
   );
   it('libellés, groupes et secteurs', () => {
     expect(P.ONGLETS).toHaveLength(26);
     for (const g of Object.keys(P.GROUPES_ONGLETS)) expect(P.ONGLETS.some((x) => x.groupe === g)).toBe(true);
+    // un onglet par groupe d'affilée : la barre affiche les groupes l'un après l'autre
+    const groupes = P.ONGLETS.map((x) => x.groupe).filter((g, i, t) => i === 0 || t[i - 1] !== g);
+    expect(groupes).toEqual(Object.keys(P.GROUPES_ONGLETS));
+    expect(P.libelleOnglet('conges', 'lecteur_iade')).toBe('Mes absences');
+    expect(P.libelleOnglet('souhaits', 'lecteur_mar')).toBe('Mes souhaits');
+    expect(P.libelleOnglet('conges', 'editeur_iade1')).toBe('Absences');
+    expect(P.libelleOnglet('souhaits', 'editeur_mar')).toBe('Souhaits');
+    expect(P.libelleOnglet('compta', 'editeur_iade2')).toBe('Paie du mois');
     expect(P.secteurDeOnglet('crori')).toBe('crori');
     expect(P.secteurDeOnglet('bloc')).toBe('bloc');
     expect(P.secteurDeOnglet('vueglobale')).toBeNull();

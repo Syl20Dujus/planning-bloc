@@ -56,7 +56,7 @@ export function Icone({ nom }: { nom: NomIcone }) {
 export const LIBELLES_COURTS: Partial<Record<Onglet, string>> = {
   monplanning: 'Ma semaine',
   planningmois: 'Mois',
-  conges: 'Demandes',
+  conges: 'Absences',
   bloc: 'Bloc',
-  dashboard: 'Vue d’ensemble',
+  dashboard: 'Tableau de bord',
 };

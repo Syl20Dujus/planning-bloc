@@ -562,7 +562,7 @@ function ResumePaie({ y, m }: { y: number; m: number }) {
   );
 }
 
-/** Onglet « Compta » (cadres IADE) : fiche horaire et résumé de paie, mois par mois. */
+/** Onglet « Paie du mois » (cadres IADE) : fiche horaire et résumé de paie, mois par mois. */
 export function Compta({ aujourdhui }: { aujourdhui: Date }) {
   const { calc, erreur } = usePaie();
   const [y, setY] = useState(aujourdhui.getFullYear());
@@ -570,7 +570,7 @@ export function Compta({ aujourdhui }: { aujourdhui: Date }) {
   const [vue, setVue] = useState<'fiche' | 'resume'>('fiche');
   return (
     <section aria-labelledby="titre-compta">
-      <h2 id="titre-compta">Compta</h2>
+      <h2 id="titre-compta">Paie du mois</h2>
       {erreur && (
         <p role="alert" className="erreur">
           {erreur}

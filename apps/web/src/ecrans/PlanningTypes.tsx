@@ -39,7 +39,7 @@ export function PlanningTypes() {
 
   return (
     <section aria-labelledby="titre-planning-types">
-      <h2 id="titre-planning-types">Planning types</h2>
+      <h2 id="titre-planning-types">Roulements</h2>
       <p className="note">
         Ceci modifie directement le gabarit type (semaines paires/impaires) utilisé par tous les plannings —
         les numéros IADE/MAR par défaut, les noms des chirurgiens par défaut.

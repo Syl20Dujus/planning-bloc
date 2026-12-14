@@ -15,6 +15,7 @@ import {
   type IsoDate,
   type Souhait,
   type TypePersonnel,
+  libelleOnglet,
 } from '@planning/domain';
 import { configurerSouhaitsApi, deciderSouhaitApi, deposerSouhaitApi, type Moi } from '../api';
 import { ErreurEdition } from '../composants/edition';
@@ -180,7 +181,7 @@ function CarteSouhait({ sh, moi }: { sh: Souhait; moi: Moi }) {
   );
 }
 
-/** Onglet « Souhaits » : recueil encadré d'un mois (date de clôture, nombre maximum), dépôt et décision. */
+/** Onglet « Souhaits » (« Mes souhaits » pour un lecteur) : recueil encadré d'un mois (date de clôture, nombre maximum), dépôt et décision. */
 export function Souhaits({ moi, aujourdhui }: { moi: Moi; aujourdhui: IsoDate }) {
   const { donnees } = useEdition();
   const cfg = donnees.souhaitsCfg;
@@ -194,7 +195,7 @@ export function Souhaits({ moi, aujourdhui }: { moi: Moi; aujourdhui: IsoDate })
     .sort((a, b) => (a.date < b.date ? -1 : 1));
   return (
     <section aria-labelledby="titre-souhaits">
-      <h2 id="titre-souhaits">Souhaits</h2>
+      <h2 id="titre-souhaits">{libelleOnglet('souhaits', moi.mode)}</h2>
       <div className={ouvert ? 'carte recueil ouvert' : 'carte recueil clos'}>
         <h3>Planning de {moisLabel(cfg.mois)}</h3>
         <p>

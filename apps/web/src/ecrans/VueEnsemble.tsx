@@ -2,7 +2,7 @@ import { enAttente, parseIsoDate, presenceIade, type IsoDate } from '@planning/d
 import { SelecteurDate } from '../composants/communs';
 import { usePlanning } from '../planning';
 
-/** Vue d'ensemble (cadres IADE) : présence des IADE du jour et demandes en attente. */
+/** Tableau de bord (cadres IADE) : présence des IADE du jour et demandes en attente. */
 export function VueEnsemble({ date, onDate }: { date: IsoDate; onDate: (iso: IsoDate) => void }) {
   const P = usePlanning();
   const presence = presenceIade(P, date);
@@ -13,7 +13,7 @@ export function VueEnsemble({ date, onDate }: { date: IsoDate; onDate: (iso: Iso
   });
   return (
     <section aria-labelledby="titre-vue-ensemble">
-      <h2 id="titre-vue-ensemble">Vue d’ensemble</h2>
+      <h2 id="titre-vue-ensemble">Tableau de bord</h2>
       <div className="barre">
         <SelecteurDate date={date} onChange={onDate} />
       </div>

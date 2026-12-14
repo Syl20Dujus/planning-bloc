@@ -48,7 +48,7 @@ export const VISITES: readonly Visite[] = [
       {
         tab: 'conges',
         title: 'Demandes et échanges',
-        text: 'Congés, récupérations, formation : déposez-les dans « Demandes ». Pour échanger un créneau avec un collègue, utilisez « Échanges ». Chaque demande est validée par un cadre IADE.',
+        text: 'Congés, récupérations, formation : déposez-les dans « Mes absences ». Pour échanger un créneau avec un collègue, utilisez « Échanges ». Chaque demande est validée par un cadre IADE.',
       },
       {
         title: "Besoin d'aide ?",
@@ -77,7 +77,7 @@ export const VISITES: readonly Visite[] = [
       },
       {
         tab: 'conges',
-        title: 'Demandes',
+        title: 'Absences',
         text: "Jour off, « demande de ne pas travailler » (⛔), « souhaite ne pas travailler » (☆), remplacement ou échange. Le MAR référent les valide ; les signes apparaissent dans les menus d'affectation.",
       },
       {
@@ -108,12 +108,12 @@ export const VISITES: readonly Visite[] = [
       {
         tab: 'conges',
         title: 'Valider les demandes',
-        text: 'Demandes, Échanges et Souhaits : validez ou refusez. Un échange validé s’applique tout seul aux plannings avec la mention « ⇄ échange validé ».',
+        text: 'Absences, Échanges et Souhaits : validez ou refusez. Un échange validé s’applique tout seul aux plannings avec la mention « ⇄ échange validé ».',
       },
       {
         tab: 'compta',
-        title: 'Compta et aide',
-        text: 'Compta : résumé mensuel par IADE, relevé individuel (PDF) à faire viser, clôture qui verrouille le mois, export pour la paie. Le bouton « ? » rouvre les guides à tout moment.',
+        title: 'Paie du mois et aide',
+        text: 'Paie du mois : résumé mensuel par IADE, relevé individuel (PDF) à faire viser, clôture qui verrouille le mois, export pour la paie. Le bouton « ? » rouvre les guides à tout moment.',
       },
     ],
   },
@@ -168,7 +168,7 @@ export const VISITES: readonly Visite[] = [
       },
       {
         tab: 'programmation',
-        title: 'Programmation',
+        title: 'Programme opératoire',
         text: 'Ouvrez ou modifiez une salle à partir d’une date, en semaine paire ou impaire. Le bouton « ? » rouvre les guides à tout moment.',
       },
     ],
@@ -253,7 +253,7 @@ export const VISITES: readonly Visite[] = [
       {
         tab: 'planningtypes',
         title: 'Gabarit',
-        text: '« Planning types » modifie le modèle des semaines paires et impaires : salle fermée, non attribué, chirurgien par défaut.',
+        text: '« Roulements » modifie le modèle des semaines paires et impaires : salle fermée, non attribué, chirurgien par défaut.',
       },
     ],
   },

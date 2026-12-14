@@ -46,5 +46,6 @@ flowchart LR
 | js/06                    | domain/paie + api + web                  | ✅ 6b : ancienneté, heures, paie, fiche        |
 | js/08                    | domain/mar + api + web                   | ✅ 6c : vacations, règles et fiche MAR         |
 | js/11, 13, 14            | domain/exports + api + web               | ✅ 6d : exports, historique, sauvegarde, aide  |
+| (nouveau)                | domain/ecrans, domain/paie + web         | ✅ 7a : onglets renommés, « Mes compteurs »    |
 
 Les décisions structurantes sont dans [adr/](adr/).

@@ -6,42 +6,46 @@
 import { estEditeur } from '../comptes/droits.js';
 import type { Mode } from '../referentiels/equipes.js';
 
-export type GroupeOnglets = 'plannings' | 'contrat' | 'suivi' | 'equipes';
+export type GroupeOnglets = 'moi' | 'plannings' | 'suivi' | 'equipes';
 
 export const GROUPES_ONGLETS: Readonly<Record<GroupeOnglets, string>> = {
+  moi: 'Moi',
   plannings: 'Plannings',
-  contrat: 'Contrat',
   suivi: 'Suivi',
   equipes: 'Équipes & réglages',
 };
 
+/**
+ * Onglets dans l'ordre de la barre, groupés par usage : « Moi » (ce que chacun consulte pour soi), les plannings,
+ * le suivi, les équipes. Les identifiants restent ceux de l'ancienne appli ; `libelleOnglet` donne le nom affiché.
+ */
 export const ONGLETS = [
+  { id: 'monplanning', label: 'Mon planning', groupe: 'moi' },
+  { id: 'conges', label: 'Absences', groupe: 'moi' },
+  { id: 'echanges', label: 'Échanges', groupe: 'moi' },
+  { id: 'souhaits', label: 'Souhaits', groupe: 'moi' },
+  { id: 'perso', label: 'Mon contrat', groupe: 'moi' },
   { id: 'bloc', label: 'Bloc général', groupe: 'plannings' },
   { id: 'crori', label: 'Coro', groupe: 'plannings' },
   { id: 'endo', label: 'Endoscopie', groupe: 'plannings' },
   { id: 'marextra', label: 'Vacations MAR', groupe: 'plannings' },
   { id: 'vueglobale', label: 'Planning global', groupe: 'plannings' },
   { id: 'planningmois', label: 'Planning du mois', groupe: 'plannings' },
-  { id: 'reel2026', label: 'Réel 2026', groupe: 'plannings' },
-  { id: 'planningtypes', label: 'Planning types', groupe: 'plannings' },
-  { id: 'monplanning', label: 'Mon planning', groupe: 'plannings' },
-  { id: 'dashboard', label: 'Vue d’ensemble', groupe: 'plannings' },
-  { id: 'perso', label: 'Mon contrat', groupe: 'contrat' },
-  { id: 'compta', label: 'Compta', groupe: 'contrat' },
-  { id: 'conges', label: 'Demandes', groupe: 'suivi' },
-  { id: 'echanges', label: 'Échanges', groupe: 'suivi' },
-  { id: 'souhaits', label: 'Souhaits', groupe: 'suivi' },
+  { id: 'reel2026', label: 'Réalisé', groupe: 'plannings' },
+  { id: 'planningtypes', label: 'Roulements', groupe: 'plannings' },
+  { id: 'programmation', label: 'Programme opératoire', groupe: 'plannings' },
+  { id: 'dashboard', label: 'Tableau de bord', groupe: 'plannings' },
+  { id: 'compta', label: 'Paie du mois', groupe: 'suivi' },
   { id: 'conformite', label: 'Conformité', groupe: 'suivi' },
   { id: 'alertes', label: 'Alertes', groupe: 'suivi' },
-  { id: 'historique', label: 'Historique', groupe: 'suivi' },
+  { id: 'historique', label: 'Journal des modifications', groupe: 'suivi' },
   { id: 'legende', label: 'Légende', groupe: 'suivi' },
   { id: 'equipe', label: 'Équipe IADE', groupe: 'equipes' },
   { id: 'equipemar', label: 'Équipe MAR', groupe: 'equipes' },
   { id: 'chirurgiens', label: 'Équipe chirurgicale', groupe: 'equipes' },
   { id: 'competences', label: 'Compétences IADE', groupe: 'equipes' },
   { id: 'competencesmar', label: 'Compétences MAR', groupe: 'equipes' },
-  { id: 'droits', label: 'Droits d’accès', groupe: 'equipes' },
-  { id: 'programmation', label: 'Programmation', groupe: 'equipes' },
+  { id: 'droits', label: 'Comptes et droits', groupe: 'equipes' },
 ] as const satisfies readonly { id: string; label: string; groupe: GroupeOnglets }[];
 
 export type Onglet = (typeof ONGLETS)[number]['id'];
@@ -89,6 +93,18 @@ const REGLES: Partial<Record<Onglet, (m: Mode) => boolean>> = {
   chirurgiens: estEditeur,
   alertes: estEditeur,
 };
+
+/**
+ * Nom affiché d'un onglet. Pour un lecteur, les onglets « pour soi » sont à la première personne (« Mes absences »,
+ * « Mes souhaits ») ; un cadre y gère toute l'équipe : ils gardent le nom collectif.
+ */
+export function libelleOnglet(onglet: Onglet, mode: Mode): string {
+  if (!estEditeur(mode)) {
+    if (onglet === 'conges') return 'Mes absences';
+    if (onglet === 'souhaits') return 'Mes souhaits';
+  }
+  return ONGLETS.find((o) => o.id === onglet)!.label;
+}
 
 export function ongletVisible(mode: Mode, onglet: Onglet): boolean {
   if (mode === 'editeur_bloc') return BLOC_ALLOWED_TABS.includes(onglet);
