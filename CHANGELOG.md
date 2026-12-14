@@ -200,6 +200,11 @@
   `POST|DELETE /api/planning/chirurgiens/conges` et `PUT /api/planning/chirurgiens/specialite`, journalisées
   (`packages/domain/src/edition/chirurgiens.ts`). Le changement de spécialité est désormais journalisé, ce que
   l’ancienne appli ne faisait pas. Titres de spécialité en couleur d’encre (contraste insuffisant de quatre couleurs).
+- Étape 8c — onglet « Légende » (tous les comptes) : secteurs, rôles, fériés, signes des demandes dans les menus,
+  échanges validés, postes non pourvus et repères des éditeurs, codes horaires. Contenu repris de la section
+  `view-legende` de index.html et de `renderReqSignLegend` / `renderHorairesLegend` (js/09), dans
+  `packages/domain/src/ecrans/legende.ts` ; les exemples sont dessinés avec les composants des écrans et leurs
+  libellés actuels (« IADE à attribuer », repères), et non plus avec les styles de l’ancienne appli.
 
 - À la connexion, un lecteur arrive sur « Mon planning » et un éditeur sur « Bloc général » (`ongletInitial`) ;
   l'ancienne appli ouvrait toujours « Bloc général ».
@@ -268,7 +273,7 @@
 
 ### Reporté
 
-- Écrans « Réalisé » et « Légende » : à porter (étape 8).
+- Écran « Réalisé » : à porter (étape 8).
 - Congés connus des chirurgiens de l’ancienne appli (`KNOWN_CHIR_VACANCES`, janvier-février 2027, dans la période
   du planning réel) : non repris.
 - Convention collective et mise en ligne : étapes à part, à décider.

@@ -106,7 +106,7 @@ describe('mot de passe temporaire', () => {
 });
 
 describe('coquille', () => {
-  it('un lecteur IADE voit les onglets de lecture ; les écrans non portés sont annoncés', async () => {
+  it('un lecteur IADE voit les onglets de lecture, dont la Légende', async () => {
     simulerApi({ 'GET /api/auth/moi': { statut: 200, corps: { personne: moiFictif() } } });
     const u = userEvent.setup();
     render(<App aujourdhui={AUJOURDHUI} />);
@@ -134,7 +134,7 @@ describe('coquille', () => {
     await u.click(within(nav).getByRole('button', { name: 'Échanges' }));
     expect(await screen.findByRole('heading', { name: 'Proposer un échange' })).toBeInTheDocument();
     await u.click(within(nav).getByRole('button', { name: 'Légende' }));
-    expect(screen.getByText(/sera repris à une prochaine étape/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Codes horaires' })).toBeInTheDocument();
   });
 
   it('le cadre de bloc voit ses onglets d’édition, sans le groupe Moi', async () => {

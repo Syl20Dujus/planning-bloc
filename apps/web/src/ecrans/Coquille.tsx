@@ -37,6 +37,7 @@ import { Demandes } from './Demandes';
 import { Echanges } from './Echanges';
 import { EquiteHeures } from './EquiteHeures';
 import { Historique } from './Historique';
+import { Legende } from './Legende';
 import { Competences, EquipeIade, EquipeMar } from './Equipes';
 import { MonContrat } from './MonContrat';
 import { MonPlanning } from './MonPlanning';
@@ -75,6 +76,7 @@ const PORTES: readonly Onglet[] = [
   'historique',
   'droits',
   'chirurgiens',
+  'legende',
 ];
 
 /**
@@ -300,6 +302,7 @@ export function Coquille({
         {actif === 'equipemar' && <EquipeMar />}
         {actif === 'droits' && <ComptesDroits moi={moi} />}
         {actif === 'chirurgiens' && <Chirurgiens aujourdhui={toIso(aujourdhui)} />}
+        {actif === 'legende' && <Legende />}
         {actif === 'competences' && <Competences type="iade" />}
         {actif === 'competencesmar' && <Competences type="mar" />}
         {actif === 'conges' && (

@@ -208,6 +208,9 @@ test('lecteur : visite de bienvenue, export agenda, onglets de lecture seulement
   await expect(page.getByRole('heading', { name: 'Coronarographie', exact: true })).toBeVisible();
   await expect(page.getByRole('combobox')).toHaveCount(0);
   await accessible(page);
+  await nav.getByRole('button', { name: 'Légende' }).click();
+  await expect(page.getByRole('heading', { name: 'Codes horaires' })).toBeVisible();
+  await accessible(page);
 });
 
 test('lecteur sur téléphone : ouvre sa semaine, barre basse, menu « Plus »', async ({ page }) => {

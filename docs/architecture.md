@@ -55,6 +55,7 @@ flowchart LR
 | (nouveau) restauration   | domain/exports + api + web               | ✅ 7g : restauration d'une sauvegarde, annulée |
 | js/12 (droits)           | domain/comptes + web                     | ✅ 8a : onglet Comptes et droits               |
 | js/12 + 99 (chirurgiens) | domain/edition + api + web               | ✅ 8b : Équipe chirurgicale, congés            |
-| js/05, 09 (écrans)       | web                                      | ⏳ 8 : Réalisé, Légende                        |
+| js/09 + index (légende)  | domain/ecrans + web                      | ✅ 8c : onglet Légende                         |
+| js/05 (écran Réalisé)    | web                                      | ⏳ 8 : Réalisé                                 |
 
 Les décisions structurantes sont dans [adr/](adr/).
