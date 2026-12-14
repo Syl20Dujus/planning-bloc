@@ -2,6 +2,9 @@ import { useState, type FormEvent } from 'react';
 import {
   JOURS,
   JOUR_LABELS_FULL,
+  MAR_STATUT_LABEL,
+  MAR_TEAM,
+  OFF_QUOTA_TRIMESTRE,
   OT_KIND_LABEL,
   ancienneteDe,
   apercuEcriture,
@@ -11,23 +14,38 @@ import {
   cpReferencePeriod,
   dueMonthHours,
   estEditeurIade,
+  estEditeurMar,
   ferieRecupYear,
   fmtHours,
   formatDateFr,
   isPartTime,
+  marAstreinteCounts,
+  marOffDays,
+  marWorkedDays,
   mondayIsoOf,
   parityFromDate,
   parseIsoDate,
   primeAnciennete,
+  profilMar,
+  quarterRange,
   r2,
   repriseMois,
+  toIso,
   type GenreEcriture,
   type IsoDate,
   type PersonnePaie,
+  type StatutMar,
 } from '@planning/domain';
-import { ajouterEcritureApi, fixerSoldeDepartApi, supprimerEcritureApi, type Moi } from '../api';
+import {
+  ajouterEcritureApi,
+  fixerProfilMarApi,
+  fixerSoldeDepartApi,
+  supprimerEcritureApi,
+  type Moi,
+} from '../api';
+import { ErreurEdition } from '../composants/edition';
 import { usePaie } from '../paie';
-import { usePlanning } from '../planning';
+import { useEdition, usePlanning } from '../planning';
 
 const nombre = (v: number) => String(v).replace('.', ',');
 
@@ -323,13 +341,142 @@ function FicheIade({
  * supplémentaires). Un IADE lecteur voit sa fiche ; les cadres choisissent la personne. La fiche des MAR (jours off,
  * astreintes) arrive avec l'étape 6c.
  */
+/** Fiche d'un MAR (`renderPersonContent`, type mar) : statut, rythme, jours off du trimestre, astreintes du mois. */
+function FicheMar({ name, moi, date }: { name: string; moi: Moi; date: IsoDate }) {
+  const P = usePlanning();
+  const { donnees, executer, pret, envoi } = useEdition();
+  const profil = profilMar(name, donnees.marProfils);
+  const ref = parseIsoDate(date);
+  const q = quarterRange(ref);
+  const debutMois = `${date.slice(0, 7)}-01` as IsoDate;
+  const finMois = toIso(new Date(ref.getFullYear(), ref.getMonth() + 1, 0));
+  const offQ = marOffDays(P.etat.marExtra, P.etat.leaveRequests, name, q.start, q.end);
+  const quota = profil.statut === 'permanent' && profil.quotite >= 100 ? OFF_QUOTA_TRIMESTRE : null;
+  const ac = marAstreinteCounts(P.etat.marExtra, debutMois, finMois, P.etat.marTeam)[name] ?? {
+    op: 0,
+    a2: 0,
+    we: 0,
+    cs: 0,
+  };
+  const mois = ref.toLocaleDateString('fr-FR', { month: 'long' });
+  const [quotite, setQuotite] = useState(String(profil.quotite));
+  const envoyer = (statut: StatutMar, q: number) => void executer(() => fixerProfilMarApi(name, statut, q));
+  return (
+    <>
+      <div className="entete-personne">
+        <h3>Dr {name}</h3>
+        <span className="etiquette">
+          {MAR_STATUT_LABEL[profil.statut]} · {profil.quotite} %
+        </span>
+      </div>
+      {estEditeurMar(moi.mode) && name !== 'MAR Remplaçant' && (
+        <div className="carte formulaire">
+          <h4>Statut (modifiable par le MAR référent)</h4>
+          <ErreurEdition />
+          <div className="ligne-formulaire">
+            <label>
+              Statut
+              <select
+                value={profil.statut}
+                disabled={!pret || envoi}
+                onChange={(e) => envoyer(e.target.value as StatutMar, profil.quotite)}
+              >
+                {Object.entries(MAR_STATUT_LABEL).map(([k, l]) => (
+                  <option key={k} value={k}>
+                    {l}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Quotité (%)
+              <input
+                type="number"
+                min={10}
+                max={100}
+                step={5}
+                value={quotite}
+                disabled={!pret || envoi}
+                onChange={(e) => setQuotite(e.target.value)}
+                onBlur={() => {
+                  const v = parseInt(quotite, 10) || 100;
+                  if (v !== profil.quotite) envoyer(profil.statut, v);
+                }}
+              />
+            </label>
+          </div>
+        </div>
+      )}
+      <div className="carte regle">
+        {profil.statut === 'remplacant' ? (
+          <p>
+            <strong>Remplaçant</strong> — vacations ponctuelles, sans quota de jours off.
+          </p>
+        ) : (
+          <p>
+            <strong>Rythme</strong> — 3 jours et demi par semaine, complétés par les jours off et la ½ journée
+            de consultation qui suit une astreinte op : cela représente un temps plein
+            {profil.quotite < 100 ? ` (ici ${profil.quotite} % : temps partiel)` : ''}. Le lendemain d’une
+            astreinte op : ½ journée de repos + ½ journée de consultation.
+          </p>
+        )}
+      </div>
+      <div className="compteurs">
+        <Compteur
+          libelle={`Jours off — ${q.label}`}
+          valeur={quota ? `${offQ} / ${quota}` : offQ}
+          unite={quota ? `j (reste ${Math.max(0, quota - offQ)})` : 'j'}
+        />
+        <Compteur
+          libelle={`Jours travaillés — ${mois}`}
+          valeur={marWorkedDays(P, name, debutMois, finMois)}
+          unite="j"
+        />
+        <Compteur libelle={`Astreintes op — ${mois}`} valeur={ac.op} unite="" />
+        <Compteur
+          libelle={`Astreintes 2 — ${mois}`}
+          valeur={ac.a2}
+          unite={ac.we ? `(dont ${ac.we} week-end)` : ''}
+        />
+      </div>
+    </>
+  );
+}
+
+/** Personnes proposées selon le mode (`contratScope`) : cadres IADE et de bloc, IADE et MAR ; MAR référent, MAR. */
+function portee(moi: Moi): { iade: boolean; mar: boolean; seul: 'iade' | 'mar' | null } {
+  if (moi.mode === 'lecteur_iade') return { iade: true, mar: false, seul: 'iade' };
+  if (moi.mode === 'lecteur_mar') return { iade: false, mar: true, seul: 'mar' };
+  if (moi.mode === 'editeur_mar') return { iade: false, mar: true, seul: null };
+  return { iade: true, mar: true, seul: null };
+}
+
+/** Onglet « Mon contrat » : fiche IADE (semaine type, compteurs, heures en plus) ou fiche MAR. */
 export function MonContrat({ moi, date }: { moi: Moi; date: IsoDate }) {
+  const P = usePlanning();
   const { equipe, erreur, options } = usePaie();
-  const lecteurIade = moi.mode === 'lecteur_iade';
-  const mar = moi.categorie === 'mar' || moi.mode === 'editeur_mar' || moi.mode === 'lecteur_mar';
-  const tries = equipe.slice().sort((a, b) => a.name.localeCompare(b.name, 'fr'));
-  const [choix, setChoix] = useState<string>(lecteurIade ? moi.nom : (tries[0]?.name ?? ''));
-  const personne = equipe.find((p) => p.name === (lecteurIade ? moi.nom : choix));
+  const sc = portee(moi);
+  const tri = (a: string, b: string) => a.localeCompare(b, 'fr');
+  const choixPossibles = [
+    ...(sc.iade
+      ? equipe
+          .map((p) => p.name)
+          .sort(tri)
+          .map((n) => ({ value: `iade:${n}`, label: `${n} (IADE)` }))
+      : []),
+    ...(sc.mar
+      ? (P.etat.marTeam ?? MAR_TEAM)
+          .map((m) => m.name)
+          .sort(tri)
+          .map((n) => ({ value: `mar:${n}`, label: `${n} (MAR)` }))
+      : []),
+  ];
+  const [choix, setChoix] = useState<string>(choixPossibles[0]?.value ?? '');
+  const valeur = sc.seul ? `${sc.seul}:${moi.nom}` : choix;
+  const [type, ...reste] = valeur.split(':');
+  const nom = reste.join(':');
+  const personne = type === 'iade' ? equipe.find((p) => p.name === nom) : undefined;
+  const mar = type === 'mar' && (P.etat.marTeam ?? MAR_TEAM).some((m) => m.name === nom);
   return (
     <section aria-labelledby="titre-contrat">
       <h2 id="titre-contrat">Mon contrat</h2>
@@ -338,32 +485,30 @@ export function MonContrat({ moi, date }: { moi: Moi; date: IsoDate }) {
           {erreur}
         </p>
       )}
-      {mar ? (
-        <p className="note">La fiche des MAR (statut, jours off, astreintes) sera reprise à l’étape 6c.</p>
+      {!sc.seul && (
+        <label className="selecteur-personne">
+          Personne
+          <select value={choix} onChange={(e) => setChoix(e.target.value)}>
+            {choixPossibles.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {personne ? (
+        <FicheIade
+          key={personne.name}
+          personne={personne}
+          moi={moi}
+          date={date}
+          maintenant={options.maintenant}
+        />
+      ) : mar ? (
+        <FicheMar key={nom} name={nom} moi={moi} date={date} />
       ) : (
-        <>
-          {!lecteurIade && (
-            <label className="selecteur-personne">
-              Personne
-              <select value={choix} onChange={(e) => setChoix(e.target.value)}>
-                {tries.map((p) => (
-                  <option key={p.name}>{p.name}</option>
-                ))}
-              </select>
-            </label>
-          )}
-          {personne ? (
-            <FicheIade
-              key={personne.name}
-              personne={personne}
-              moi={moi}
-              date={date}
-              maintenant={options.maintenant}
-            />
-          ) : (
-            <p className="note">Aucune fiche IADE ne correspond à ce compte.</p>
-          )}
-        </>
+        <p className="note">Aucune fiche ne correspond à ce compte.</p>
       )}
     </section>
   );

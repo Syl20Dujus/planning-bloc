@@ -115,6 +115,8 @@ export type CleVacationMar = 'astreinteOp' | 'astreinte2' | 'coroCs' | 'csCoro' 
 export type VacationsMar = { readonly [K in CleVacationMar]?: string } & {
   readonly off?: readonly string[];
   readonly _ex?: Readonly<Record<string, string>>;
+  /** Source du tableur « Planning MAR 2027 » déjà reprise pour cette date. */
+  readonly _m27?: string;
 };
 
 /**

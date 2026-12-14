@@ -1169,3 +1169,133 @@ details > summary {
 .correction-fiche {
   max-width: 30rem;
 }
+
+/* ---------- MAR : vacations, règles, fiche (étape 6c) ---------- */
+.badge-mar {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: #f1e9f5;
+  color: var(--mar);
+  font-weight: 700;
+}
+
+.non-attribue {
+  color: var(--attenue);
+  font-style: italic;
+}
+
+.repere-echange {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primaire);
+}
+
+.tableau.vacations-mar {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+}
+
+.tableau.vacations-mar td {
+  vertical-align: top;
+  min-width: 8rem;
+}
+
+.tableau.vacations-mar .menu-affectation {
+  max-width: 11rem;
+  font-size: 0.8rem;
+}
+
+th.vacation,
+.carte.vacation {
+  border-left: 4px solid var(--bordure);
+}
+
+.carte.vacation {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.controles-mar {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.controles-mar li {
+  display: block;
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+.controles-mar li.alerte {
+  background: var(--danger-fond);
+  color: var(--danger);
+}
+
+.controles-mar li.repere {
+  background: var(--ambre-fond);
+  color: var(--ambre);
+}
+
+.carte.bord-mar {
+  border-left: 4px solid var(--mar);
+}
+
+.rappel {
+  margin: 0;
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+  background: #f1e9f5;
+  color: var(--mar);
+}
+
+.coeur {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #b3202a;
+}
+
+.off-mar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin-top: 1rem;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  padding: 0.6rem 0.9rem;
+  background: var(--surface);
+}
+
+.off-mar legend {
+  font-weight: 700;
+  padding: 0 0.3rem;
+}
+
+.off-mar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2rem;
+}
+
+.entete-personne .etiquette {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: #f1e9f5;
+  color: var(--mar);
+  font-weight: 700;
+}
+
+.ligne-formulaire {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}

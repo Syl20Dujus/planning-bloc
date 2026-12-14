@@ -46,7 +46,8 @@ test('éditeur : mot de passe temporaire, onglets d’édition, écrans de plann
 
   await nav.getByRole('button', { name: 'Planning global' }).click();
   await page.getByRole('button', { name: 'Semaine', exact: true }).click();
-  await expect(page.getByRole('table')).toBeVisible();
+  await expect(page.getByRole('table', { name: /Créneaux du matin/ })).toBeVisible();
+  await expect(page.getByRole('table', { name: /Vacations MAR/ })).toBeVisible();
   await accessible(page);
 
   await nav.getByRole('button', { name: 'Planning du mois' }).click();
@@ -110,6 +111,7 @@ test('éditeur : modification d’une case enregistrée par l’API, programmati
     ['Mon contrat', 'Mon contrat'],
     ['Compta', 'Compta'],
     ['Alertes', 'Alertes'],
+    ['Équipe MAR', 'Équipe MAR'],
   ] as const) {
     await nav.getByRole('button', { name: onglet, exact: true }).click();
     await expect(page.getByRole('heading', { name: titre, level: 2 })).toBeVisible();

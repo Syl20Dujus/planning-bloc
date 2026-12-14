@@ -99,6 +99,21 @@
     heures en plus, saisie avec aperçu par les cadres), « Compta » (fiche horaire du mois corrigeable case par case,
     résumé de paie avec visas, clôture, régularisations et export CSV) et « Alertes » (congé d'été non posé, paliers
     d'ancienneté).
+- Étape 6c — MAR (`js/08-mar.js`, fiche MAR de `js/09-ecrans.js`) :
+  - `packages/domain/src/mar` : habilitation Cœur, trimestre, jours off (OFF du planning et demandes « Jour off »
+    validées, quota de 15 par trimestre pour un permanent à temps plein), jours travaillés, astreintes et consultations
+    journée, contrôles du jour (binôme d'astreinte, Cœur, samedi ↔ dimanche, lendemain d'astreinte op passé en salle)
+    et de la semaine (1 à 3 consultations journée), équité des astreintes du trimestre, pré-remplissage du week-end,
+    reprise du tableur « Planning MAR 2027 » ; actions : attribuer une vacation, poser les OFF, statut et quotité.
+    Caractérisé contre l'ancien code (`tools/caracterisation/mar-legacy.mjs`, vacations fictives).
+  - Statut et quotité des MAR enregistrés dans l'état du planning (`marProfils`) ; reprise du tableur MAR par
+    `pnpm --filter @planning/api mar:importer <mar2027.json>` (cases vides seulement, journalisée).
+  - API : `POST /api/planning/mar/vacations`, `PUT /api/planning/mar/off` (MAR référent et cadres IADE),
+    `PUT /api/planning/mar/profils` (MAR référent).
+  - Web : onglet « Vacations MAR » (vacations du jour, rappel du lendemain d'astreinte, contrôles, équité, OFF),
+    tableau des vacations MAR dans le Planning global (jour et semaine, modifiable par le MAR référent et les cadres
+    IADE), carte « Règles MAR » de la semaine dans Conformité, fiche MAR dans « Mon contrat » (statut, rythme, jours
+    off du trimestre, jours travaillés et astreintes du mois), onglet « Équipe MAR ».
 
 ### Modifié
 
@@ -119,6 +134,9 @@
 - Soldes de départ des heures au 30/09/2026 : saisis en base par les cadres IADE (« Mon contrat ») au lieu d'être écrits
   dans le code (`OT_DEPART`) ; un IADE ne voit que son compteur.
 - Clôture d'un mois : confirmation dans la page au lieu d'une boîte de dialogue ; seuls les cadres IADE clôturent.
+- Vacations MAR : les OFF du jour se cochent dans une liste de cases au lieu d'une liste à sélection multiple ; la
+  quotité d'un MAR doit être un entier de 10 à 100 % (l'ancienne appli remplaçait toute saisie invalide par 100).
+- Équipe MAR : tableau (statut, quotité, Cœur) ; les coordonnées et les droits restent dans la gestion des comptes.
 
 ### Corrigé
 
@@ -154,4 +172,4 @@
 - Fiche horaire à partir du 3 janvier 2028 (déduite du planning du mois prévisionnel) : il faut extraire la cellule
   IADE prévisionnelle de `pmData` ; `creerPlanning(etat, { ficheApresReel })` permet de la brancher. D'ici là, ces
   cases sont vides.
-- Relevés et fiche horaire en PDF (`js/06`) : avec les exports, étape 6d. « Mon contrat » des MAR : étape 6c.
+- Relevés et fiche horaire en PDF (`js/06`) : avec les exports, étape 6d.

@@ -42,7 +42,7 @@ describe('planning du mois (caractérisation de pmData)', () => {
   });
   it('statuts et vacations MAR repris de js/08', () => {
     expect(o.marStatuts.map(([n]: [string]) => [n, P.marStatut(n)])).toEqual(o.marStatuts);
-    expect(plain(P.MAR_VACATIONS)).toEqual(o.marVacations);
+    expect(P.MAR_VACATIONS.map(({ key, label, group }) => ({ key, label, group }))).toEqual(o.marVacations);
   });
   it('totaux et résumé', () => {
     expect(P.pmTotText({ team: 'iade' }, 109.25, 1)).toBe('109h15');

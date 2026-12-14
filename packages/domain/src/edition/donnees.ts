@@ -4,6 +4,7 @@
  * Le planning réel (tableurs importés) est servi à part : trop gros pour repartir à chaque écriture.
  */
 import type { ConfigSouhaits } from '../demandes/souhaits.js';
+import type { ProfilsMar } from '../mar/regles.js';
 import { CONFIG_SOUHAITS_DEFAUT } from '../demandes/souhaits.js';
 import type { IsoDate } from '../calendrier/dates.js';
 import { reelFusion2027 } from '../planning/reel.js';
@@ -31,6 +32,8 @@ export interface DonneesPlanning {
   readonly marExtra: Readonly<Record<IsoDate, VacationsMar>>;
   /** Corrections des cadres IADE sur la fiche horaire (`PAIE.fiche`), clé `date|nom`. */
   readonly ficheCorrections: Readonly<Record<string, CorrectionFiche>>;
+  /** Statut et quotité des MAR saisis par le MAR référent (sinon ceux de la structure). */
+  readonly marProfils: ProfilsMar;
 }
 
 export const DONNEES_VIDES: DonneesPlanning = {
@@ -42,6 +45,7 @@ export const DONNEES_VIDES: DonneesPlanning = {
   souhaitsCfg: CONFIG_SOUHAITS_DEFAUT,
   marExtra: {},
   ficheCorrections: {},
+  marProfils: {},
 };
 
 /** État du planning à partir des données enregistrées (le reste vient des référentiels). */

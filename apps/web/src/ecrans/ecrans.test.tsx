@@ -71,16 +71,23 @@ describe('Planning global', () => {
   it('jour puis semaine', async () => {
     const u = userEvent.setup();
     avecPlanning(<VueGlobale date={MARDI} onDate={() => {}} />);
-    const tableau = screen.getByRole('table');
+    const tableau = screen.getByRole('table', { name: /^Salles du/ });
     expect(within(tableau).getAllByRole('row')).toHaveLength(19);
+    // vacations MAR du jour, en lecture sans droit d'édition MAR
+    const vac = screen.getByRole('table', { name: /Vacations MAR/ });
+    expect(within(vac).getAllByRole('row')).toHaveLength(8);
+    expect(within(vac).queryByRole('combobox')).not.toBeInTheDocument();
     expect(
       within(tableau)
         .getByRole('rowheader', { name: /Salle 3/ })
         .closest('tr'),
     ).toHaveTextContent('Wolter');
     await u.click(screen.getByRole('button', { name: 'Semaine' }));
-    expect(screen.getByRole('table')).toHaveAccessibleName(/Créneaux du matin, semaine du 07\/02\/2028/);
-    expect(screen.getByRole('columnheader', { name: /Dimanche/ })).toBeInTheDocument();
+    const sem = screen.getByRole('table', { name: /Créneaux du matin, semaine du 07\/02\/2028/ });
+    expect(within(sem).getByRole('columnheader', { name: /Dimanche/ })).toBeInTheDocument();
+    expect(
+      within(screen.getByRole('table', { name: /Vacations MAR/ })).getAllByRole('columnheader'),
+    ).toHaveLength(8);
     await u.selectOptions(screen.getByLabelText('Zone scolaire'), 'A');
     expect(screen.getByLabelText('Zone scolaire')).toHaveValue('A');
   });

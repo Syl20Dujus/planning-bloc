@@ -187,3 +187,24 @@ export const ParamMois = z.object({ ym: mois });
 export const Visa = z.object({ ym: mois, name: nom, vise: z.boolean() }).strict();
 
 export const CorrectionFiche = z.object({ date, name: nom, saisie: texte(40) }).strict();
+
+/** Vacations MAR (étape 6c). */
+export const VacationMar = z
+  .object({
+    date: z.iso.date(),
+    cle: z.enum(['astreinteOp', 'astreinte2', 'coroCs', 'csCoro', 'csApresMidi', 'csJournee']),
+    valeur: valeurCase,
+  })
+  .strict();
+
+export const OffMar = z
+  .object({ date: z.iso.date(), off: z.array(z.string().trim().min(1).max(60)).max(40) })
+  .strict();
+
+export const ProfilMar = z
+  .object({
+    name: z.string().trim().min(1).max(60),
+    statut: z.enum(['permanent', 'assistant', 'remplacant']),
+    quotite: z.number().int(),
+  })
+  .strict();

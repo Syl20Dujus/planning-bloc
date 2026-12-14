@@ -28,7 +28,8 @@ export interface Magasin {
   ecrire(
     avant: DonneesPlanning,
     maj: Partial<DonneesPlanning>,
-    auteur: Personne,
+    /** null : import en ligne de commande, sans compte connecté. */
+    auteur: Personne | null,
     lignes: readonly LigneJournal[],
   ): Promise<DonneesPlanning>;
   enSerie<T>(f: () => Promise<T>): Promise<T>;
@@ -52,12 +53,12 @@ export function creerMagasin(db: Base): Magasin {
       .values({ cle, valeur })
       .onConflictDoUpdate({ target: planningDonnees.cle, set: { valeur, modifieLe: maintenant } });
   };
-  const ecrireJournal = async (auteur: Personne, lignes: readonly LigneJournal[]) => {
+  const ecrireJournal = async (auteur: Personne | null, lignes: readonly LigneJournal[]) => {
     if (lignes.length)
       await db.insert(journal).values(
         lignes.map((l) => ({
-          personneId: auteur.id,
-          role: MODE_LABELS[auteur.mode],
+          personneId: auteur ? auteur.id : null,
+          role: auteur ? MODE_LABELS[auteur.mode] : 'Import du tableur',
           cat: l.cat,
           texte: l.text,
         })),

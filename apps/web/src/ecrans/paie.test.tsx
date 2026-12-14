@@ -70,7 +70,7 @@ describe('Mon contrat', () => {
     });
     const u = userEvent.setup();
     monter(<MonContrat moi={cadre} date="2028-01-10" />);
-    await u.selectOptions(screen.getByRole('combobox', { name: 'Personne' }), 'Alex');
+    await u.selectOptions(screen.getByRole('combobox', { name: 'Personne' }), 'iade:Alex');
     expect(screen.getByRole('heading', { name: 'Alex' })).toBeInTheDocument();
     await u.selectOptions(screen.getByRole('combobox', { name: 'Type' }), 'credit');
     await u.clear(screen.getByLabelText('Date'));
@@ -97,10 +97,11 @@ describe('Mon contrat', () => {
     );
   });
 
-  it('les MAR attendent l’étape 6c', () => {
+  it('le MAR référent ne voit que les fiches MAR', () => {
     simulerApi(base(paie()));
     monter(<MonContrat moi={marRef} date="2028-01-10" />);
-    expect(screen.getByText(/sera reprise à l’étape 6c/)).toBeInTheDocument();
+    const options = within(screen.getByRole('combobox', { name: 'Personne' })).getAllByRole('option');
+    expect(options.every((o) => o.textContent!.endsWith('(MAR)'))).toBe(true);
   });
 });
 
