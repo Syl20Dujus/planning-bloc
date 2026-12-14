@@ -52,5 +52,6 @@ flowchart LR
 | js/04 (carte)            | domain/edition + web                     | ✅ 7d : carte de la répartition automatique    |
 | js/04 (ajustement)       | domain/edition + web                     | ✅ 7e : bilan du roulement souple, volant      |
 | js/05 + 10 (fiche 2028+) | domain/paie + api + web                  | ✅ 7f : fiche horaire d'après le planning      |
+| (nouveau) restauration   | domain/exports + api + web               | ✅ 7g : restauration d'une sauvegarde, annulée |
 
 Les décisions structurantes sont dans [adr/](adr/).

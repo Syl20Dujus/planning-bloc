@@ -148,6 +148,20 @@ test('éditeur : modification d’une case enregistrée par l’API, programmati
   await expect(page.getByText(/Salle 1 .* chirurgien : .* → Bassil/).first()).toBeVisible();
   await expect(page.getByRole('button', { name: 'Télécharger une sauvegarde (.json)' })).toBeVisible();
   await accessible(page);
+
+  // Sauvegarde puis restauration du même fichier (aperçu, remplacement, annulation).
+  const [telechargement] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Télécharger une sauvegarde (.json)' }).click(),
+  ]);
+  await page.getByLabel('Fichier de sauvegarde (.json)').setInputFiles((await telechargement.path())!);
+  await expect(page.getByLabel('Aperçu de la sauvegarde')).toContainText(/Planning : \d+ modification/);
+  await accessible(page);
+  await page.getByRole('button', { name: 'Restaurer', exact: true }).click();
+  await expect(page.getByText(/^Sauvegarde du .* restaurée \(planning et paie\)\.$/)).toBeVisible();
+  await page.getByRole('button', { name: 'Annuler la dernière restauration' }).click();
+  await expect(page.getByText('Restauration annulée : planning et paie remis comme avant.')).toBeVisible();
+  await accessible(page);
 });
 
 test('lecteur : visite de bienvenue, export agenda, onglets de lecture seulement', async ({ page }) => {

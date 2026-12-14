@@ -235,6 +235,77 @@ describe('Historique', () => {
     expect(screen.getByRole('status')).toHaveTextContent(/Fichier enregistré : sauvegarde-planning-/);
     expect(appels.map((a) => a.cle)).toContain('GET /api/sauvegarde');
   });
+  it('restauration : aperçu du fichier, restauration, annulation ; fichier refusé', async () => {
+    const historique = ok({ filtre: 'tout', filtres: [['tout', 'Tout']], entrees: [] });
+    const copie = { le: '2027-03-16T10:00:00.000Z', par: 'Cadre', exporteLe: '2027-03-15T09:00:00.000Z' };
+    const appels = simulerApi({
+      'GET /api/historique?filtre=tout': historique,
+      'GET /api/sauvegarde/restauration': ok({ copie: null }),
+      'POST /api/sauvegarde/restauration': ok({ donnees: DONNEES_VIDES, copie }),
+      'POST /api/sauvegarde/restauration/annulation': ok({ donnees: DONNEES_VIDES, copie: null }),
+    });
+    const u = userEvent.setup();
+    render(<Historique moi={cadre} />);
+    const champ = await screen.findByLabelText('Fichier de sauvegarde (.json)');
+    const sauvegarde = {
+      format: 'planning-bloc/sauvegarde',
+      version: 1,
+      exporteLe: copie.exporteLe,
+      exportePar: 'Cadre',
+      donnees: { ...DONNEES_VIDES, souhaits: [{ id: 's1' }] },
+      paie: PAIE_VIDE,
+    };
+    const fichier = (contenu: string, nom = 'sauvegarde.json') =>
+      new File([contenu], nom, { type: 'application/json' });
+
+    await u.upload(champ, fichier('pas du json'));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Fichier illisible');
+    await u.upload(champ, fichier(JSON.stringify({ format: 'autre' })));
+    expect(await screen.findByText('Ce fichier n’est pas une sauvegarde du planning.')).toHaveAttribute(
+      'role',
+      'alert',
+    );
+
+    await u.upload(champ, fichier(JSON.stringify(sauvegarde)));
+    const apercu = await screen.findByLabelText('Aperçu de la sauvegarde');
+    expect(apercu).toHaveTextContent('Sauvegarde du 15/03/2027, faite par Cadre');
+    expect(apercu).toHaveTextContent('Planning : 0 modification, 0 demande, 0 échange, 1 souhait');
+    await u.click(within(apercu).getByRole('button', { name: 'Annuler' }));
+    expect(screen.queryByLabelText('Aperçu de la sauvegarde')).not.toBeInTheDocument();
+
+    await u.upload(champ, fichier(JSON.stringify(sauvegarde)));
+    await u.click(await screen.findByRole('button', { name: 'Restaurer' }));
+    expect(
+      await screen.findByText('Sauvegarde du 15/03/2027 restaurée (planning et paie).'),
+    ).toBeInTheDocument();
+    expect(appels.find((a) => a.cle === 'POST /api/sauvegarde/restauration')?.corps).toEqual(sauvegarde);
+    expect(
+      screen.getByText(/Dernière restauration le .* par Cadre \(sauvegarde du 15\/03\/2027\)/),
+    ).toBeInTheDocument();
+
+    await u.click(screen.getByRole('button', { name: 'Annuler la dernière restauration' }));
+    expect(
+      await screen.findByText('Restauration annulée : planning et paie remis comme avant.'),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Annuler la dernière restauration' }),
+    ).not.toBeInTheDocument();
+  });
+  it('restauration refusée par le serveur', async () => {
+    simulerApi({
+      'GET /api/historique?filtre=tout': ok({ filtre: 'tout', filtres: [['tout', 'Tout']], entrees: [] }),
+      'GET /api/sauvegarde/restauration': ok({
+        copie: { le: '2027-03-16T10:00:00.000Z', par: 'Cadre', exporteLe: '2027-03-15T09:00:00.000Z' },
+      }),
+      'POST /api/sauvegarde/restauration/annulation': { statut: 409, corps: { erreur: 'Aucune restauration à annuler.' } }, // prettier-ignore
+    });
+    const u = userEvent.setup();
+    render(<Historique moi={cadre} />);
+    await u.click(await screen.findByRole('button', { name: 'Annuler la dernière restauration' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Restauration impossible : Aucune restauration à annuler.',
+    );
+  });
   it('sans sauvegarde pour le cadre de bloc ; erreur affichée', async () => {
     simulerApi({
       'GET /api/historique?filtre=tout': {
