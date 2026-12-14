@@ -55,6 +55,39 @@ button.secondaire {
   color: var(--primaire);
 }
 
+a.bouton {
+  display: inline-block;
+  border: 1px solid var(--primaire);
+  border-radius: 8px;
+  padding: 0.4rem 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--primaire);
+  color: #fff;
+}
+
+a.bouton.secondaire {
+  background: var(--surface);
+  color: var(--primaire);
+}
+
+.abonnement {
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--bordure);
+}
+
+.lien-abonnement {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 0.6rem;
+}
+
+.lien-abonnement input {
+  width: 100%;
+}
+
 button:disabled {
   opacity: 0.6;
   cursor: wait;

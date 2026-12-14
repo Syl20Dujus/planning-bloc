@@ -220,3 +220,14 @@ export const lireHistoriqueApi = (filtre: FiltreHistorique) =>
 /** Sauvegarde JSON des données enregistrées (cadres IADE) : texte du fichier. */
 export const lireSauvegardeApi = () =>
   appeler<unknown>('/api/sauvegarde').then((s) => JSON.stringify(s, null, 2));
+
+// ===================== AGENDA (étape 7c) =====================
+
+export type LienAgenda = { actif: false } | { actif: true; creeLe: string };
+
+export const lireLienAgendaApi = () => appeler<LienAgenda>('/api/agenda/lien');
+export const creerLienAgendaApi = () =>
+  appeler<{ jeton: string; creeLe: string }>('/api/agenda/lien', { method: 'POST' });
+export const supprimerLienAgendaApi = () => appeler<void>('/api/agenda/lien', { method: 'DELETE' });
+/** Adresse du flux à donner à l'agenda du téléphone. */
+export const urlAgenda = (jeton: string) => `${window.location.origin}/api/agenda/${jeton}.ics`;

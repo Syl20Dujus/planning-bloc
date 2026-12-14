@@ -18,7 +18,15 @@ import {
   type IsoDate,
   type JourMp,
 } from '@planning/domain';
-import type { Moi } from '../api';
+import {
+  creerLienAgendaApi,
+  lireLienAgendaApi,
+  messageErreur,
+  supprimerLienAgendaApi,
+  urlAgenda,
+  type LienAgenda,
+  type Moi,
+} from '../api';
 import { Icone } from '../composants/navigation';
 import { usePlanning } from '../planning';
 import { TYPES_FICHIER, telecharger } from '../telechargement';
@@ -183,6 +191,108 @@ function JourMar({ c, ouvre }: { c: ContenuJourMar; ouvre: boolean }) {
   );
 }
 
+/**
+ * Abonnement (étape 7c) : lien privé que l'agenda du téléphone relit tout seul. Le lien n'est affiché qu'à sa création
+ * (le serveur n'en garde que l'empreinte) ; en créer un nouveau révoque l'ancien.
+ */
+function AbonnementAgenda() {
+  const [lien, setLien] = useState<LienAgenda | null>(null);
+  const [url, setUrl] = useState<string | null>(null);
+  const [note, setNote] = useState('');
+  const [erreur, setErreur] = useState<string | null>(null);
+  const [envoi, setEnvoi] = useState(false);
+  useEffect(() => {
+    let actif = true;
+    lireLienAgendaApi().then(
+      (l) => actif && setLien(l),
+      (e: unknown) => actif && setErreur(messageErreur(e)),
+    );
+    return () => {
+      actif = false;
+    };
+  }, []);
+  const agir = async (action: () => Promise<void>) => {
+    setEnvoi(true);
+    setErreur(null);
+    setNote('');
+    try {
+      await action();
+    } catch (e) {
+      setErreur(messageErreur(e));
+    } finally {
+      setEnvoi(false);
+    }
+  };
+  const creer = () =>
+    agir(async () => {
+      const r = await creerLienAgendaApi();
+      setUrl(urlAgenda(r.jeton));
+      setLien({ actif: true, creeLe: r.creeLe });
+    });
+  const supprimer = () =>
+    agir(async () => {
+      await supprimerLienAgendaApi();
+      setUrl(null);
+      setLien({ actif: false });
+      setNote('Lien supprimé : l’agenda abonné ne se met plus à jour.');
+    });
+  const copier = () =>
+    url &&
+    navigator.clipboard?.writeText(url).then(
+      () => setNote('Lien copié.'),
+      () => setNote('Copie impossible : sélectionnez le lien et copiez-le.'),
+    );
+  if (!lien && !erreur) return null;
+  return (
+    <section className="abonnement" aria-labelledby="titre-abonnement">
+      <h4 id="titre-abonnement">Abonnement (mise à jour automatique)</h4>
+      {erreur && (
+        <p role="alert" className="erreur">
+          {erreur}
+        </p>
+      )}
+      {url ? (
+        <>
+          <label className="lien-abonnement">
+            Lien d’abonnement
+            <input type="text" readOnly value={url} onFocus={(e) => e.currentTarget.select()} />
+          </label>
+          <div className="actions">
+            <button type="button" className="secondaire" onClick={copier}>
+              Copier le lien
+            </button>
+            <a className="bouton secondaire" href={url.replace(/^https?:/, 'webcal:')}>
+              Ouvrir dans l’agenda
+            </a>
+          </div>
+          <p className="note">
+            Copiez-le maintenant : il ne sera plus affiché. Ne le partagez pas, il donne accès à votre
+            planning.
+          </p>
+        </>
+      ) : lien?.actif ? (
+        <p className="note">Lien actif depuis le {formatDateFr(lien.creeLe.slice(0, 10))}.</p>
+      ) : null}
+      {lien && (
+        <div className="actions">
+          <button type="button" className="secondaire" disabled={envoi} onClick={creer}>
+            {lien.actif ? 'Remplacer le lien' : 'Créer mon lien d’abonnement'}
+          </button>
+          {lien.actif && (
+            <button type="button" className="secondaire" disabled={envoi} onClick={supprimer}>
+              Supprimer le lien
+            </button>
+          )}
+        </div>
+      )}
+      <p className="note" aria-live="polite">
+        {note ||
+          'Votre agenda relit le planning plusieurs fois par jour (2 semaines passées, 10 à venir). Il faut pour cela que l’appli soit en ligne ; en attendant, utilisez l’export ci-dessus.'}
+      </p>
+    </section>
+  );
+}
+
 /** Export vers l'agenda du téléphone (js/11) : 8 semaines à partir du lundi affiché, en .ics ou en CSV. */
 function ExportAgenda({ moi, lundi }: { moi: Moi; lundi: IsoDate }) {
   const P = usePlanning();
@@ -210,6 +320,7 @@ function ExportAgenda({ moi, lundi }: { moi: Moi; lundi: IsoDate }) {
       <p className="note" aria-live="polite">
         {note || '8 semaines à partir de la semaine affichée : horaires, salles, congés et fériés.'}
       </p>
+      <AbonnementAgenda />
     </div>
   );
 }
