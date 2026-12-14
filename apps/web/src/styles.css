@@ -1463,3 +1463,41 @@ th.vacation,
 .carte.exports .actions {
   margin-top: 0.4rem;
 }
+
+/* ---------- bourse aux échanges (étape 7c) ---------- */
+.choix-echange {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+  padding: 0.5rem 0.8rem;
+}
+
+.choix-echange label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.accord {
+  margin: 0.4rem 0;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  background: var(--ambre-fond);
+  color: var(--ambre);
+  font-size: 0.9rem;
+}
+
+.reprise {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  margin: 0.5rem 0;
+}
+
+.reprise .erreur {
+  flex-basis: 100%;
+  margin: 0;
+}

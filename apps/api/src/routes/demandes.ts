@@ -17,6 +17,7 @@ import {
   deciderSouhait,
   deposerDemande,
   deposerEchange,
+  deposerOffre,
   deposerSouhait,
   estEditeurIade,
   estEditeurMar,
@@ -24,7 +25,10 @@ import {
   peutDeposerPour,
   professionDuMode,
   prochainId,
+  reprendreOffre,
+  repondreEchange,
   retirerDemande,
+  retirerEchange,
   type IsoDate,
   type TypePersonnel,
 } from '@planning/domain';
@@ -37,7 +41,10 @@ import {
   NouveauSouhait,
   NouvelEchange,
   NouvelleDemande,
+  OffreEchange,
   ParamIdDemande,
+  RepriseOffre,
+  ReponseEchange,
 } from '../schemas.js';
 import type { Magasin } from './donnees.js';
 import { ErreurHttp, exigerConnexion, valider } from './outils.js';
@@ -123,17 +130,82 @@ export function routesDemandes(app: FastifyInstance, magasin: Magasin, aujourdhu
 
   // ===================== ÉCHANGES =====================
 
+  // Échange nominatif, ou offre ouverte à toute l'équipe (`ouvert: true`, étape 7c). Déposé par la personne
+  // elle-même, un échange nominatif attend l'accord du collègue avant la décision du cadre.
   app.post('/api/echanges', async (req) => {
     const moi = exigerConnexion(req);
-    const x = valider(NouvelEchange, req.body);
+    const ouvert = (req.body as { ouvert?: unknown } | null)?.ouvert === true;
     const role = professionDuMode(moi.mode);
     if (!role) throw new ErreurHttp(403, 'Les cadres de bloc ne déposent pas d’échange.');
+    if (ouvert) {
+      const o = valider(OffreEchange, req.body);
+      exigerDepot(moi, role, o.from);
+      return enSerie(async () => {
+        const donnees = await lire();
+        const P = creerPlanning(await magasin.etat(donnees));
+        const r = metier(() => deposerOffre(P, donnees.exchanges, { ...o, role }));
+        return { donnees: await ecrire(donnees, { exchanges: r.exchanges }, moi, r.journal) };
+      });
+    }
+    const x = valider(NouvelEchange, req.body);
     exigerDepot(moi, role, x.from);
     if (!membres(role).includes(x.to)) throw new ErreurHttp(409, `${x.to} ne fait pas partie de l'équipe.`);
     return enSerie(async () => {
       const donnees = await lire();
       const P = creerPlanning(await magasin.etat(donnees));
-      const r = metier(() => deposerEchange(P, donnees.exchanges, { ...x, role }));
+      const accordRequis = !peutDecider(moi.mode, role);
+      const r = metier(() => deposerEchange(P, donnees.exchanges, { ...x, role }, accordRequis));
+      return { donnees: await ecrire(donnees, { exchanges: r.exchanges }, moi, r.journal) };
+    });
+  });
+
+  /** Un collègue de la même profession reprend une offre ouverte en donnant un de ses créneaux. */
+  app.post('/api/echanges/:id/reprise', async (req) => {
+    const moi = exigerConnexion(req);
+    const { id } = valider(ParamIdDemande, req.params);
+    const reprise = valider(RepriseOffre, req.body);
+    return enSerie(async () => {
+      const donnees = await lire();
+      const x = donnees.exchanges.find((e) => e.id === id);
+      if (!x) throw new ErreurHttp(404, 'Échange introuvable');
+      if (professionDuMode(moi.mode) !== x.role || !membres(x.role).includes(moi.nom))
+        throw new ErreurHttp(403, 'Seul un collègue de la même équipe peut reprendre cette offre.');
+      const P = creerPlanning(await magasin.etat(donnees));
+      const r = metier(() => reprendreOffre(P, donnees.exchanges, id, { ...reprise, to: moi.nom }));
+      return { donnees: await ecrire(donnees, { exchanges: r.exchanges }, moi, r.journal) };
+    });
+  });
+
+  /** Le collègue désigné accepte ou refuse l'échange qu'on lui propose. */
+  app.post('/api/echanges/:id/reponse', async (req) => {
+    const moi = exigerConnexion(req);
+    const { id } = valider(ParamIdDemande, req.params);
+    const { accepte } = valider(ReponseEchange, req.body);
+    return enSerie(async () => {
+      const donnees = await lire();
+      const x = donnees.exchanges.find((e) => e.id === id);
+      if (!x) throw new ErreurHttp(404, 'Échange introuvable');
+      if (x.to !== moi.nom || professionDuMode(moi.mode) !== x.role)
+        throw new ErreurHttp(403, 'Seul le collègue désigné peut répondre.');
+      const r = repondreEchange(donnees.exchanges, id, moi.nom, accepte);
+      if (!r) throw new ErreurHttp(409, 'Cet échange n’attend plus de réponse.');
+      return { donnees: await ecrire(donnees, { exchanges: r.exchanges }, moi, r.journal) };
+    });
+  });
+
+  /** La personne retire sa proposition (ou le cadre, pour son équipe) tant qu'elle n'est pas décidée. */
+  app.delete('/api/echanges/:id', async (req) => {
+    const moi = exigerConnexion(req);
+    const { id } = valider(ParamIdDemande, req.params);
+    return enSerie(async () => {
+      const donnees = await lire();
+      const x = donnees.exchanges.find((e) => e.id === id);
+      if (!x) throw new ErreurHttp(404, 'Échange introuvable');
+      const auteur = x.from === moi.nom && professionDuMode(moi.mode) === x.role;
+      if (!auteur && !peutDecider(moi.mode, x.role))
+        throw new ErreurHttp(403, 'Seule la personne qui l’a proposé peut retirer cet échange.');
+      const r = retirerEchange(donnees.exchanges, id);
+      if (!r) throw new ErreurHttp(409, 'Cet échange a déjà été traité.');
       return { donnees: await ecrire(donnees, { exchanges: r.exchanges }, moi, r.journal) };
     });
   });
@@ -147,7 +219,7 @@ export function routesDemandes(app: FastifyInstance, magasin: Magasin, aujourdhu
       const x = donnees.exchanges.find((e) => e.id === id);
       if (!x) throw new ErreurHttp(404, 'Échange introuvable');
       exigerDecision(moi, x.role);
-      const r = deciderEchange(donnees, id, decision);
+      const r = metier(() => deciderEchange(donnees, id, decision));
       if (!r) throw new ErreurHttp(409, 'Cet échange a déjà été traité.');
       return {
         donnees: await ecrire(donnees, { exchanges: r.exchanges, marExtra: r.marExtra }, moi, r.journal),

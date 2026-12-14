@@ -210,6 +210,57 @@ describe('Échanges', () => {
     avecDonnees(<Echanges moi={bloc} />);
     expect(screen.getByText(/n’a pas accès au détail des demandes d’échange/)).toBeInTheDocument();
   });
+
+  it('bourse : réponse du collègue, offre ouverte, retrait ; le cadre attend l’accord', async () => {
+    const base = {
+      role: 'iade' as const,
+      status: 'en attente' as const,
+      dateFrom: '2027-01-18',
+      codeFrom: '18H',
+    };
+    const aMoi = { ...base, id: 1, from: 'Alex', to: 'Sylvain', dateTo: '2027-01-18', codeTo: '14H', accord: 'attendu' as const }; // prettier-ignore
+    const offre = { ...base, id: 2, from: 'Alex', ouvert: true, accord: 'attendu' as const };
+    const mienne = { ...aMoi, id: 3, from: 'Sylvain', to: 'Carol' };
+    const donnees = { ...DONNEES_VIDES, exchanges: [aMoi, offre, mienne] };
+    const P = creerPlanning(ETAT_VIDE);
+    let jour = '2027-03-01';
+    while (!P.iadeScheduledCode('Sylvain', jour)) jour = isoShift(jour, 1);
+    const appels = simulerApi({
+      'GET /api/planning': ok(donnees),
+      'POST /api/echanges/1/reponse': ok(donnees),
+      'DELETE /api/echanges/3': ok(donnees),
+      'POST /api/echanges': ok(donnees),
+    });
+    const u = userEvent.setup();
+    const { unmount } = avecDonnees(<Echanges moi={lecteur} />);
+    expect(await screen.findByRole('heading', { name: 'Proposés à moi' })).toBeInTheDocument();
+    const accepter = screen.getByRole('button', { name: 'J’accepte' });
+    await waitFor(() => expect(accepter).toBeEnabled());
+    await u.click(accepter);
+    expect(appels.at(-1)).toEqual({ cle: 'POST /api/echanges/1/reponse', corps: { accepte: true } });
+    // offre ouverte d'Alex : Sylvain peut la reprendre en donnant un de ses jours
+    expect(screen.getByRole('heading', { name: '⇄ Alex → offre ouverte' })).toBeInTheDocument();
+    expect(screen.getByText('Offre ouverte : en attente d’un collègue')).toBeInTheDocument();
+    const reprise = screen.getByRole('form', { name: 'Reprendre l’offre de Alex' });
+    expect(within(reprise).getByRole('button', { name: 'Reprendre' })).toBeDisabled();
+    // ma proposition : en attente de l'accord de Carol, je peux la retirer
+    expect(screen.getByText('En attente de l’accord de Carol')).toBeInTheDocument();
+    await u.click(screen.getByRole('button', { name: 'Retirer' }));
+    expect(appels.at(-1)).toEqual({ cle: 'DELETE /api/echanges/3', corps: undefined });
+    // publier une offre ouverte
+    await u.click(screen.getByLabelText(/Toute l’équipe/));
+    expect(screen.queryByLabelText('Avec')).not.toBeInTheDocument();
+    await u.type(screen.getByLabelText('Le'), jour);
+    expect(screen.getAllByRole('status').at(-1)).toHaveTextContent('Offre visible par toute l’équipe');
+    await u.click(screen.getByRole('button', { name: 'Publier l’offre' }));
+    expect(appels.at(-1)!.corps).toMatchObject({ ouvert: true, from: 'Sylvain', dateFrom: jour });
+    unmount();
+    // le cadre ne peut valider qu'après l'accord
+    simulerApi({ 'GET /api/planning': ok(donnees) });
+    avecDonnees(<Echanges moi={cadre} />);
+    const carte = (await screen.findByRole('heading', { name: '⇄ Sylvain ⇄ Carol' })).closest('li')!;
+    expect(within(carte).getByRole('button', { name: 'Valider' })).toBeDisabled();
+  });
 });
 
 describe('Souhaits', () => {

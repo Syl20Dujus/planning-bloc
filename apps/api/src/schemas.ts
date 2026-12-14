@@ -143,6 +143,21 @@ export const NouvelEchange = z
   })
   .strict();
 
+/** Offre ouverte à toute l'équipe (étape 7c) : pas encore de collègue ni de créneau en retour. */
+export const OffreEchange = z
+  .object({
+    ouvert: z.literal(true),
+    from: nom,
+    dateFrom: date,
+    codeFrom: texte(20).min(1),
+    motif: texte(300).default(''),
+  })
+  .strict();
+
+export const RepriseOffre = z.object({ dateTo: date, codeTo: texte(20).min(1) }).strict();
+
+export const ReponseEchange = z.object({ accepte: z.boolean() }).strict();
+
 export const DecisionSimple = z.object({ decision: z.enum(['validé', 'refusé']) }).strict();
 
 export const NouveauSouhait = z
