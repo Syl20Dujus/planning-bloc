@@ -11,7 +11,7 @@ import type { FastifyInstance } from 'fastify';
 import { eq } from 'drizzle-orm';
 import {
   construireIcs,
-  creerPlanning,
+  creerPlanningComplet,
   evenementsAgenda,
   isoShift,
   mondayIsoOf,
@@ -64,7 +64,7 @@ export function routesAgenda(app: FastifyInstance, db: Base, magasin: Magasin, m
     if (!l) throw new ErreurHttp(404, 'Agenda introuvable');
     const p = l.personne;
     const instant = maintenant();
-    const P = creerPlanning(await magasin.etat(await magasin.lire()));
+    const P = creerPlanningComplet(await magasin.etat(await magasin.lire()));
     const lundi = isoShift(mondayIsoOf(toIso(instant)), -7 * SEMAINES_PASSEES);
     const evenements =
       p.categorie === 'iade' || p.categorie === 'mar'

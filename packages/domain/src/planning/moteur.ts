@@ -107,8 +107,8 @@ export interface OptionsPlanning {
   /** Journées partagées : relève à 11 h 45 par un 6 h 15 (vrai par défaut). */
   readonly partager?: boolean;
   /**
-   * Fiche horaire à partir du 3 janvier 2028 : elle se déduit du planning du mois (js/10, étape 6).
-   * Sans ce module, ces cases sont vides.
+   * Fiche horaire à partir du 3 janvier 2028 : elle se déduit du planning du mois (`ficheApresReel`, branché par
+   * `creerPlanningComplet`). Sans cette option, ces cases sont vides.
    */
   readonly ficheApresReel?: (name: string, iso: IsoDate) => CaseFiche;
 }

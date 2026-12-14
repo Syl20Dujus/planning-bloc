@@ -145,7 +145,7 @@ function pmRoomsOf(idx: EntreeIndexJour | undefined): string[] {
   return idx ? [...new Set(idx.rm.matin.concat(idx.rm.apresmidi))].map(pmRoomAbbr) : [];
 }
 
-interface PersonnePm {
+export interface PersonnePm {
   readonly name: string;
   readonly contrat?: number;
   readonly flexRepos?: true;
@@ -155,6 +155,49 @@ interface PersonnePm {
 export interface OptionsPm {
   /** Ajoute la ligne « Postes sans IADE » (réservée aux éditeurs). */
   readonly editeur?: boolean;
+}
+
+/**
+ * Case IADE d'un jour hors planning réel (à partir du 3 janvier 2028) : horaire du roulement ou de la répartition
+ * automatique, absence, formation, heures en salle hors roulement, repos. Sert aussi à la fiche horaire (`ficheApresReel`).
+ */
+export function pmIadeCellPlanifie(
+  P: Pick<Planning, 'getOnLeaveAtDate' | 'issueDayIndex' | 'flexCode' | 'iadeCode'>,
+  p: PersonnePm,
+  d: Pick<JourPm, 'iso' | 'key' | 'we' | 'ferie'>,
+): CasePm {
+  if (d.we) return { k: 'we', t: '' };
+  if (d.ferie) return { k: 'ferie', t: 'F', tip: d.ferie };
+  const abs = P.getOnLeaveAtDate(p.name, d.iso);
+  if (abs && abs !== 'Formation') return { k: 'abs', t: PM_ABS[abs] || 'ABS', tip: abs };
+  const idx = P.issueDayIndex(d.iso)[p.name];
+  const rooms = pmRoomsOf(idx);
+  const code = p.flexRepos
+    ? d.iso >= ROUL_ADJ_START && idx
+      ? P.flexCode(d.iso)
+      : null
+    : P.iadeCode(p.name, d.iso, d.key);
+  const info = code ? HORAIRES.find((h) => h.code === code) : null;
+  if (abs) return { k: 'abs', t: 'FO', h: info ? durToHours(info.dur) : 0, tip: 'Formation' };
+  if (info) {
+    const sup = code === '16H' && idx && idx.a;
+    return {
+      k: code as GenreCasePm,
+      t: code + (sup ? '+' : ''),
+      h: durToHours(info.dur),
+      rooms,
+      tip: info.desc + (sup ? " — tenu jusqu'à 18 h (2 h sup.)" : ''),
+    };
+  }
+  if (idx)
+    return {
+      k: 'hs',
+      t: 'HS',
+      h: idx.m && idx.a ? 10.25 : 6.25,
+      rooms,
+      tip: 'En salle hors roulement (heures sup.)',
+    };
+  return p.flexRepos ? { k: 'none', t: '' } : { k: 'repos', t: 'R' };
 }
 
 /** Données du planning du mois `m` (0 = janvier) de l'année `y`, pour l'équipe IADE ou MAR. */
@@ -216,39 +259,7 @@ export function pmData(
   }
 
   function cellIade(p: PersonnePm, d: JourPm): CasePm {
-    if (reelOn(d.iso)) return cellIadeReel(p, d);
-    if (d.we) return { k: 'we', t: '' };
-    if (d.ferie) return { k: 'ferie', t: 'F', tip: d.ferie };
-    const abs = P.getOnLeaveAtDate(p.name, d.iso);
-    if (abs && abs !== 'Formation') return { k: 'abs', t: PM_ABS[abs] || 'ABS', tip: abs };
-    const idx = P.issueDayIndex(d.iso)[p.name];
-    const rooms = pmRoomsOf(idx);
-    const code = p.flexRepos
-      ? d.iso >= ROUL_ADJ_START && idx
-        ? P.flexCode(d.iso)
-        : null
-      : P.iadeCode(p.name, d.iso, d.key);
-    const info = code ? HORAIRES.find((h) => h.code === code) : null;
-    if (abs) return { k: 'abs', t: 'FO', h: info ? durToHours(info.dur) : 0, tip: 'Formation' };
-    if (info) {
-      const sup = code === '16H' && idx && idx.a;
-      return {
-        k: code as GenreCasePm,
-        t: code + (sup ? '+' : ''),
-        h: durToHours(info.dur),
-        rooms,
-        tip: info.desc + (sup ? " — tenu jusqu'à 18 h (2 h sup.)" : ''),
-      };
-    }
-    if (idx)
-      return {
-        k: 'hs',
-        t: 'HS',
-        h: idx.m && idx.a ? 10.25 : 6.25,
-        rooms,
-        tip: 'En salle hors roulement (heures sup.)',
-      };
-    return p.flexRepos ? { k: 'none', t: '' } : { k: 'repos', t: 'R' };
+    return reelOn(d.iso) ? cellIadeReel(p, d) : pmIadeCellPlanifie(P, p, d);
   }
 
   function cellMar(name: string, d: JourPm): CasePm {

@@ -11,7 +11,7 @@ import {
   MAR_NAMES,
   SouhaitImpossible,
   configurerSouhaits,
-  creerPlanning,
+  creerPlanningComplet,
   deciderDemande,
   deciderEchange,
   deciderSouhait,
@@ -142,7 +142,7 @@ export function routesDemandes(app: FastifyInstance, magasin: Magasin, aujourdhu
       exigerDepot(moi, role, o.from);
       return enSerie(async () => {
         const donnees = await lire();
-        const P = creerPlanning(await magasin.etat(donnees));
+        const P = creerPlanningComplet(await magasin.etat(donnees));
         const r = metier(() => deposerOffre(P, donnees.exchanges, { ...o, role }));
         return { donnees: await ecrire(donnees, { exchanges: r.exchanges }, moi, r.journal) };
       });
@@ -152,7 +152,7 @@ export function routesDemandes(app: FastifyInstance, magasin: Magasin, aujourdhu
     if (!membres(role).includes(x.to)) throw new ErreurHttp(409, `${x.to} ne fait pas partie de l'équipe.`);
     return enSerie(async () => {
       const donnees = await lire();
-      const P = creerPlanning(await magasin.etat(donnees));
+      const P = creerPlanningComplet(await magasin.etat(donnees));
       const accordRequis = !peutDecider(moi.mode, role);
       const r = metier(() => deposerEchange(P, donnees.exchanges, { ...x, role }, accordRequis));
       return { donnees: await ecrire(donnees, { exchanges: r.exchanges }, moi, r.journal) };
@@ -170,7 +170,7 @@ export function routesDemandes(app: FastifyInstance, magasin: Magasin, aujourdhu
       if (!x) throw new ErreurHttp(404, 'Échange introuvable');
       if (professionDuMode(moi.mode) !== x.role || !membres(x.role).includes(moi.nom))
         throw new ErreurHttp(403, 'Seul un collègue de la même équipe peut reprendre cette offre.');
-      const P = creerPlanning(await magasin.etat(donnees));
+      const P = creerPlanningComplet(await magasin.etat(donnees));
       const r = metier(() => reprendreOffre(P, donnees.exchanges, id, { ...reprise, to: moi.nom }));
       return { donnees: await ecrire(donnees, { exchanges: r.exchanges }, moi, r.journal) };
     });

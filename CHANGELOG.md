@@ -176,6 +176,11 @@
   jours fixes du tableau (postes sans IADE, 16H tenus jusqu’à 18 h, horaires à adapter, journées partagées), volant de
   remplacement par mois et par priorité avec les dates, repère des congés de l’équipe en équivalent temps plein
   (`bilanRoulement`, `packages/domain/src/edition/roulement.ts` ; calcul `roulSimulate` du moteur, environ 0,2 s).
+- Étape 7f — fiche horaire à partir du 3 janvier 2028 (après le planning réel) : chaque case se déduit du planning du
+  mois (horaire et heures, 16H tenu jusqu’à 18 h, heures en salle hors roulement, absences, fériés), comme l’ancienne
+  appli (`ficheApresReel`, `packages/domain/src/paie/fiche-planning.ts`). Elle était vide jusqu’ici. Web et API
+  construisent le planning avec `creerPlanningComplet`. Caractérisation : fiches de janvier et février 2028 ajoutées
+  à `tools/caracterisation/paie-legacy.mjs` (identiques à l’ancien code).
 
 - À la connexion, un lecteur arrive sur « Mon planning » et un éditeur sur « Bloc général » (`ongletInitial`) ;
   l'ancienne appli ouvrait toujours « Bloc général ».

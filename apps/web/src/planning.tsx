@@ -3,7 +3,7 @@ import {
   DONNEES_VIDES,
   ETAT_VIDE,
   REEL_VIDE,
-  creerPlanning,
+  creerPlanningComplet,
   etatComplet,
   type DonneesPlanning,
   type DonneesReel,
@@ -15,7 +15,7 @@ import { lirePlanning, lireReel, messageErreur } from './api';
  * Planning daté partagé par les écrans : données enregistrées (modifications, gabarit, demandes, échanges, souhaits,
  * corrections de fiche) et planning réel importé, servis par l'API.
  */
-export const planningParDefaut: Planning = creerPlanning(ETAT_VIDE);
+export const planningParDefaut: Planning = creerPlanningComplet(ETAT_VIDE);
 
 export const PlanningContext = createContext<Planning>(planningParDefaut);
 
@@ -91,7 +91,7 @@ export function FournisseurPlanning({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const planning = useMemo(() => creerPlanning(etatComplet(donnees, reel)), [donnees, reel]);
+  const planning = useMemo(() => creerPlanningComplet(etatComplet(donnees, reel)), [donnees, reel]);
   const edition = useMemo(
     () => ({ donnees, reel, pret, envoi, erreur, executer }),
     [donnees, reel, pret, envoi, erreur, executer],
