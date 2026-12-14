@@ -116,18 +116,19 @@ describe('coquille', () => {
       .getAllByRole('button')
       .map((b) => b.textContent);
     expect(onglets).toEqual([
+      'Mon planning',
+      'Mes absences',
+      'Échanges',
+      'Mes souhaits',
+      'Mon contrat',
       'Bloc général',
       'Coro',
       'Endoscopie',
       'Planning global',
       'Planning du mois',
-      'Mon planning',
-      'Mon contrat',
-      'Demandes',
-      'Échanges',
-      'Souhaits',
       'Légende',
     ]);
+    expect(within(nav).getByRole('group', { name: 'Moi' })).toBeInTheDocument();
     expect(within(nav).getByRole('button', { name: 'Mon planning' })).toHaveAttribute('aria-current', 'page');
     await u.click(within(nav).getByRole('button', { name: 'Échanges' }));
     expect(await screen.findByRole('heading', { name: 'Proposer un échange' })).toBeInTheDocument();
@@ -135,7 +136,7 @@ describe('coquille', () => {
     expect(screen.getByText(/sera repris à une prochaine étape/)).toBeInTheDocument();
   });
 
-  it('le cadre de bloc voit ses onglets d’édition, sans le groupe Contrat', async () => {
+  it('le cadre de bloc voit ses onglets d’édition, sans le groupe Moi', async () => {
     simulerApi({
       'GET /api/auth/moi': {
         statut: 200,
@@ -151,9 +152,9 @@ describe('coquille', () => {
     });
     render(<App aujourdhui={AUJOURDHUI} />);
     const nav = await screen.findByRole('navigation', { name: 'Écrans' });
-    expect(within(nav).getByRole('button', { name: 'Programmation' })).toBeInTheDocument();
+    expect(within(nav).getByRole('button', { name: 'Programme opératoire' })).toBeInTheDocument();
     expect(within(nav).queryByRole('button', { name: 'Mon contrat' })).toBeNull();
-    expect(within(nav).queryByRole('group', { name: 'Contrat' })).toBeNull();
+    expect(within(nav).getByRole('group', { name: 'Moi' })).toBeInTheDocument();
     expect(screen.queryByText(/lecture seule/)).toBeNull();
   });
 
@@ -194,7 +195,7 @@ describe('coquille', () => {
       within(barre)
         .getAllByRole('button')
         .map((b) => b.textContent),
-    ).toEqual(['Ma semaine', 'Mois', 'Demandes', 'Plus']);
+    ).toEqual(['Ma semaine', 'Mois', 'Absences', 'Plus']);
     expect(within(barre).getByRole('button', { name: 'Ma semaine' })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('heading', { name: 'Ma semaine' })).toBeInTheDocument();
     // Liste complète et actions du compte repliées derrière « Plus ».

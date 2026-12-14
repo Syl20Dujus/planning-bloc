@@ -86,6 +86,58 @@ describe('heures supplémentaires : caractérisation de js/06', () => {
     for (const [y, n, v] of o.ferieRecup)
       expect([y, n, P.ferieRecupYear(qui(n), etat.leaveRequests, y, D('2027-03-15'))]).toEqual([y, n, v]);
   });
+  it('jours fériés : report de l’année précédente', () => {
+    const x = { name: 'X', repos: [] as P.Iade['repos'] };
+    const rf = (debut: string): P.DemandeAbsence => ({
+      role: 'iade',
+      name: 'X',
+      type: 'Récupération jour férié',
+      debut,
+      fin: debut,
+      status: 'validé',
+    });
+    // 2026 : 15 août (samedi) et 1er novembre (dimanche) à récupérer, un seul récupéré en 2026
+    const demandes = [rf('2026-09-01'), rf('2027-01-05')];
+    expect(P.ferieRecupSolde(x, demandes, D('2026-12-14'))).toMatchObject({
+      acquis: 2,
+      pris: 1,
+      report: 0,
+      solde: 1,
+    });
+    // janvier 2027 : le férié restant de 2026 est reporté, la récupération du 5 janvier le solde
+    expect(P.ferieRecupYear(x, demandes, 2027, D('2027-01-10')).solde).toBe(-1);
+    expect(P.ferieRecupSolde(x, demandes, D('2027-01-10'))).toMatchObject({
+      acquis: 0,
+      pris: 1,
+      report: 1,
+      solde: 0,
+    });
+    // pas de report avant la première année suivie
+    expect(P.ferieRecupSolde(x, [], D('2026-03-01')).report).toBe(0);
+  });
+  it('compteurs personnels : mêmes chiffres que Mon contrat', () => {
+    for (const n of ['Sylvain', 'Nadia', 'Carol']) {
+      const p = qui(n);
+      const c = P.compteursPersonnels(pl, paie, p, maintenant);
+      const acquis = P.cpAcquisPeriode(p, maintenant);
+      const pris = P.cpPrisPeriode(pl, etat.leaveRequests, p, 'validé', maintenant);
+      expect(c.conges).toMatchObject({ acquis, pris, disponible: P.r2(acquis - pris) });
+      expect(c.conges.periode).toBe(P.cpReferencePeriod(maintenant).label);
+      const ot = paie.ot(p);
+      expect(c.heures).toEqual({
+        tempsPartiel: ot.partTime,
+        reelles: ot.soldeReel,
+        aRecuperer: ot.soldeValorise,
+      });
+      const f = P.ferieRecupSolde(p, etat.leaveRequests, maintenant);
+      expect(c.feries).toEqual({
+        solde: f.solde,
+        report: f.report,
+        anneeReport: maintenant.getFullYear() - 1,
+        aVenir: f.avenir,
+      });
+    }
+  });
   it('solde de départ mal écrit ignoré', () => {
     expect(P.lireSoldeDepart('12h30')).toBeNull();
     expect(P.lireSoldeDepart(undefined)).toBeNull();

@@ -15,7 +15,7 @@ import {
   dueMonthHours,
   estEditeurIade,
   estEditeurMar,
-  ferieRecupYear,
+  ferieRecupSolde,
   fmtHours,
   formatDateFr,
   isPartTime,
@@ -258,7 +258,7 @@ function FicheIade({
   const acquis = cpAcquisPeriode(personne, maintenant);
   const pris = cpPrisPeriode(P, demandes, personne, 'validé', maintenant);
   const attente = cpPrisPeriode(P, demandes, personne, 'en attente', maintenant);
-  const feries = ferieRecupYear(personne, demandes, maintenant.getFullYear(), maintenant);
+  const feries = ferieRecupSolde(personne, demandes, maintenant);
   const anc = ancienneteDe(personne, maintenant);
   const reprise = repriseMois(personne);
   const cadre = estEditeurIade(moi.mode);
@@ -315,7 +315,7 @@ function FicheIade({
           unite="j ouvrés"
         />
         <Compteur
-          libelle={`Récup. jours fériés (${feries.avenir} à venir)`}
+          libelle={`Récup. jours fériés (${feries.report ? `dont ${feries.report} reporté(s) de ${maintenant.getFullYear() - 1}, ` : ''}${feries.avenir} à venir)`}
           valeur={feries.solde}
           unite="j"
         />

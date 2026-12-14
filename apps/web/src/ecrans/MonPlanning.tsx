@@ -215,7 +215,18 @@ function ExportAgenda({ moi, lundi }: { moi: Moi; lundi: IsoDate }) {
 }
 
 /** « Mon planning » : la semaine de la personne connectée (fin de js/12). */
-export function MonPlanning({ moi, date, aujourdhui }: { moi: Moi; date: IsoDate; aujourdhui: IsoDate }) {
+export function MonPlanning({
+  moi,
+  date,
+  aujourdhui,
+  entete,
+}: {
+  moi: Moi;
+  date: IsoDate;
+  aujourdhui: IsoDate;
+  /** Bandeau sous le titre (compteurs d'un IADE). */
+  entete?: ReactNode;
+}) {
   const P = usePlanning();
   const [decalage, setDecalage] = useState(0);
   const liste = useRef<HTMLDivElement>(null);
@@ -230,6 +241,7 @@ export function MonPlanning({ moi, date, aujourdhui }: { moi: Moi; date: IsoDate
   return (
     <section aria-labelledby="titre-mp">
       <h2 id="titre-mp">Ma semaine</h2>
+      {entete}
       <div className="nav-semaine">
         <button
           type="button"

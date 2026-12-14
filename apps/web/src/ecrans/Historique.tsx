@@ -55,7 +55,7 @@ function Sauvegarde() {
   );
 }
 
-/** Onglet « Historique » (js/13) : qui a modifié quoi, et quand ; catégories selon le mode. */
+/** Onglet « Journal des modifications » (js/13) : qui a modifié quoi, et quand ; catégories selon le mode. */
 export function Historique({ moi }: { moi: Moi }) {
   const [filtre, setFiltre] = useState<FiltreHistorique>('tout');
   const [reponse, setReponse] = useState<ReponseHistorique | null>(null);
@@ -79,7 +79,7 @@ export function Historique({ moi }: { moi: Moi }) {
   const jours = regrouperParJour(reponse?.entrees ?? []);
   return (
     <section aria-labelledby="titre-historique">
-      <h2 id="titre-historique">Historique</h2>
+      <h2 id="titre-historique">Journal des modifications</h2>
       {estEditeurIade(moi.mode) && <Sauvegarde />}
       {reponse && (
         <div className="choix" role="group" aria-label="Catégorie">

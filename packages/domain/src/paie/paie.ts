@@ -178,6 +178,28 @@ export function ferieRecupYear(
   return { acquis, avenir, pris, solde: acquis - pris };
 }
 
+/** Première année suivie par l'application : aucun férié n'est reporté depuis une année antérieure. */
+export const FERIE_SUIVI_DEPUIS = 2026;
+
+/**
+ * Récupérations de jours fériés à la date `ref`, report compris. `ferieRecupYear` (ancienne appli) repart de zéro
+ * chaque 1er janvier : un férié de décembre récupéré en janvier restait dû en décembre et creusait l'année suivante.
+ * Ici le solde positif de l'année précédente est reporté (un an au plus) et les récupérations le soldent d'abord.
+ */
+export function ferieRecupSolde(
+  person: Pick<Iade, 'name' | 'repos'> & Partial<Pick<Iade, 'flexRepos'>>,
+  demandes: readonly DemandeAbsence[],
+  ref: Date,
+): { acquis: number; avenir: number; pris: number; report: number; solde: number } {
+  const y = ref.getFullYear();
+  const annee = ferieRecupYear(person, demandes, y, ref);
+  const report =
+    y - 1 >= FERIE_SUIVI_DEPUIS
+      ? Math.max(0, ferieRecupYear(person, demandes, y - 1, new Date(y - 1, 11, 31)).solde)
+      : 0;
+  return { ...annee, report, solde: report + annee.solde };
+}
+
 export function paieFmtVal(v: number, u: string): string {
   return u === 'h'
     ? v

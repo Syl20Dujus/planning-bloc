@@ -57,8 +57,8 @@ test('éditeur : mot de passe temporaire, onglets d’édition, écrans de plann
   const nav = page.getByRole('navigation', { name: 'Écrans' });
   await expect(nav).toBeVisible();
   await expect(page.getByText('Sylvain · Éditeur Cadre IADE 1')).toBeVisible();
-  await expect(nav.getByRole('button', { name: 'Programmation' })).toBeVisible();
-  await expect(nav.getByRole('button', { name: 'Droits d’accès' })).toBeVisible();
+  await expect(nav.getByRole('button', { name: 'Programme opératoire' })).toBeVisible();
+  await expect(nav.getByRole('button', { name: 'Comptes et droits' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Bloc général', exact: true })).toBeVisible();
   await accessible(page);
 
@@ -108,13 +108,13 @@ test('éditeur : modification d’une case enregistrée par l’API, programmati
   await page.getByLabel('Date', { exact: true }).fill(lundi);
   await expect(chirSalle1).toHaveValue('Bassil');
 
-  await nav.getByRole('button', { name: 'Programmation' }).click();
+  await nav.getByRole('button', { name: 'Programme opératoire' }).click();
   await expect(page.getByRole('heading', { name: /^Salle 1 · Lundi matin$/ })).toBeVisible();
   await accessible(page);
   await page.getByRole('button', { name: 'Supprimer cette modification' }).click();
   await expect(page.getByText('Aucune modification active pour le moment.')).toBeVisible();
 
-  await nav.getByRole('button', { name: 'Planning types' }).click();
+  await nav.getByRole('button', { name: 'Roulements' }).click();
   await expect(page.getByRole('combobox', { name: 'Chirurgien — Salle 1', exact: true })).toHaveValue(
     'Tourné',
   );
@@ -122,12 +122,12 @@ test('éditeur : modification d’une case enregistrée par l’API, programmati
 
   for (const [onglet, titre] of [
     ['Conformité', /^Conformité — /],
-    ['Vue d’ensemble', 'Vue d’ensemble'],
+    ['Tableau de bord', 'Tableau de bord'],
     ['Équipe IADE', 'Équipe IADE'],
     ['Compétences IADE', 'Compétences IADE'],
     ['Compétences MAR', 'Compétences MAR'],
     ['Mon contrat', 'Mon contrat'],
-    ['Compta', 'Compta'],
+    ['Paie du mois', 'Paie du mois'],
     ['Alertes', 'Alertes'],
     ['Équipe MAR', 'Équipe MAR'],
   ] as const) {
@@ -137,7 +137,7 @@ test('éditeur : modification d’une case enregistrée par l’API, programmati
   }
 
   // Historique : la modification et sa suppression sont journalisées par le serveur.
-  await nav.getByRole('button', { name: 'Historique', exact: true }).click();
+  await nav.getByRole('button', { name: 'Journal des modifications', exact: true }).click();
   await expect(page.getByText(/Salle 1 .* chirurgien : .* → Bassil/).first()).toBeVisible();
   await expect(page.getByRole('button', { name: 'Télécharger une sauvegarde (.json)' })).toBeVisible();
   await accessible(page);
@@ -152,6 +152,7 @@ test('lecteur : visite de bienvenue, export agenda, onglets de lecture seulement
   await visite.getByRole('button', { name: 'Passer' }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Ma semaine' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Mes compteurs' })).toBeVisible();
   const telechargement = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Agenda du téléphone (.ics)' }).click();
   expect((await telechargement).suggestedFilename()).toBe('planning-nadia.ics');
@@ -159,7 +160,7 @@ test('lecteur : visite de bienvenue, export agenda, onglets de lecture seulement
   const nav = page.getByRole('navigation', { name: 'Écrans' });
   await expect(nav).toBeVisible();
   await expect(page.getByText('(lecture seule)')).toBeVisible();
-  await expect(nav.getByRole('button', { name: 'Programmation' })).toHaveCount(0);
+  await expect(nav.getByRole('button', { name: 'Programme opératoire' })).toHaveCount(0);
   await nav.getByRole('button', { name: 'Planning du mois' }).click();
   await expect(page.getByRole('rowheader', { name: 'IADE présents' })).toBeVisible();
   await expect(page.getByRole('rowheader', { name: 'Postes sans IADE' })).toHaveCount(0);

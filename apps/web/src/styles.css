@@ -1051,6 +1051,13 @@ details > summary {
   font-size: 1.25rem;
 }
 
+.mes-compteurs {
+  margin-bottom: 1rem;
+}
+.mes-compteurs > button {
+  margin-top: 0.6rem;
+}
+
 .compteur .unite {
   font-size: 0.8rem;
   font-weight: 600;

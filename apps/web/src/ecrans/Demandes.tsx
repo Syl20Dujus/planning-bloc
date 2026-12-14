@@ -18,6 +18,7 @@ import {
   type DemandeAbsence,
   type IsoDate,
   type TypePersonnel,
+  libelleOnglet,
 } from '@planning/domain';
 import { deciderDemandeApi, deposerDemandeApi, retirerDemandeApi, type Moi } from '../api';
 import { ErreurEdition } from '../composants/edition';
@@ -283,7 +284,7 @@ function CalendrierAbsences({ date, onDate }: { date: IsoDate; onDate: (iso: Iso
 }
 
 /**
- * Onglet « Demandes » : dépôt (pour soi, ou pour son équipe côté éditeur), calendrier des absences validées,
+ * Onglet « Absences » (« Mes absences » pour un lecteur) : dépôt (pour soi, ou pour son équipe côté éditeur), calendrier des absences validées,
  * demandes en attente à valider et historique, IADE puis MAR.
  */
 export function Demandes({
@@ -352,7 +353,7 @@ export function Demandes({
 
   return (
     <section aria-labelledby="titre-demandes">
-      <h2 id="titre-demandes">Demandes</h2>
+      <h2 id="titre-demandes">{libelleOnglet('conges', moi.mode)}</h2>
       {role ? (
         <>
           <h3>Nouvelle demande {role === 'iade' ? 'IADE' : 'MAR'}</h3>

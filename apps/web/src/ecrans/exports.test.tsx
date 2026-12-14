@@ -266,7 +266,7 @@ describe('aide', () => {
     const u = userEvent.setup();
     monter(bloc);
     await u.click(await screen.findByRole('button', { name: 'Passer' }));
-    await u.click(screen.getByRole('button', { name: 'Historique' }));
+    await u.click(screen.getByRole('button', { name: 'Journal des modifications' }));
     expect(await screen.findByText('Aucune modification enregistrée pour le moment.')).toBeInTheDocument();
     expect(screen.getByRole('note')).toHaveTextContent('Qui a modifié quoi, et quand.');
   });

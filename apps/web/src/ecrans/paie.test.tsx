@@ -9,6 +9,7 @@ import { FournisseurPlanning } from '../planning';
 import { moiFictif, simulerApi } from '../test-outils';
 import { Alertes } from './Alertes';
 import { Compta } from './Compta';
+import { MesCompteurs } from './MesCompteurs';
 import { MonContrat } from './MonContrat';
 
 const maintenant = new Date('2028-01-15T10:00:00');
@@ -34,6 +35,38 @@ const monter = (ui: React.ReactNode, horloge = maintenant) =>
 
 afterEach(() => {
   vi.unstubAllGlobals();
+});
+
+describe('Mes compteurs (bandeau de Mon planning)', () => {
+  it('un IADE voit ses soldes et ouvre le détail', async () => {
+    simulerApi(
+      base(
+        paie({
+          ecritures: [
+            { id: 1, name: 'Sylvain', date: '2027-12-01', kind: 'credit', heures: 4, note: 'garde' },
+          ],
+          soldesDepart: { Sylvain: '+2:00' },
+        }),
+      ),
+    );
+    const detail = vi.fn();
+    const u = userEvent.setup();
+    monter(<MesCompteurs moi={lecteur} onDetail={detail} />);
+    const bandeau = await screen.findByRole('region', { name: 'Mes compteurs' });
+    expect(within(bandeau).getByText('Congés payés disponibles')).toBeInTheDocument();
+    expect(within(bandeau).getByText(/période 01\/06\/2027 → 31\/05\/2028/)).toBeInTheDocument();
+    expect(within(bandeau).getByText('Heures sup. à récupérer')).toBeInTheDocument();
+    expect(within(bandeau).getByText('6h réelles, avant majoration')).toBeInTheDocument();
+    expect(within(bandeau).getByText('Jours fériés à récupérer')).toBeInTheDocument();
+    await u.click(within(bandeau).getByRole('button', { name: 'Détail dans Mon contrat' }));
+    expect(detail).toHaveBeenCalledOnce();
+  });
+
+  it('rien pour une personne hors équipe IADE', async () => {
+    simulerApi(base(paie()));
+    const { container } = monter(<MesCompteurs moi={marRef} onDetail={() => {}} />);
+    await waitFor(() => expect(container).toBeEmptyDOMElement());
+  });
 });
 
 describe('Mon contrat', () => {

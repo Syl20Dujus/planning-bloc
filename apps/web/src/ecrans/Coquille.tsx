@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   GROUPES_ONGLETS,
   ONGLETS,
+  libelleOnglet,
   VISITES,
   astuceAAfficher,
   etapesVisibles,
@@ -28,6 +29,7 @@ import { FournisseurPaie } from '../paie';
 import { FournisseurPlanning } from '../planning';
 import { Alertes } from './Alertes';
 import { Compta } from './Compta';
+import { MesCompteurs } from './MesCompteurs';
 import { Conformite } from './Conformite';
 import { Demandes } from './Demandes';
 import { Echanges } from './Echanges';
@@ -95,7 +97,7 @@ export function Coquille({
   // vacations MAR et règles MAR : MAR référent et cadres IADE (comme l’ancienne appli)
   const editionMar = estEditeurMar(moi.mode) || estEditeurIade(moi.mode);
   const actif = visibles.includes(onglet) ? onglet : ongletInitial(moi.mode);
-  const libelle = ONGLETS.find((o) => o.id === actif)!.label;
+  const libelle = libelleOnglet(actif, moi.mode);
   const groupes = Object.keys(GROUPES_ONGLETS) as GroupeOnglets[];
   const secteur = secteurDeOnglet(actif);
   const principaux = ongletsPrincipaux(moi.mode);
@@ -220,7 +222,7 @@ export function Coquille({
                     className={o.id === actif ? 'onglet actif' : 'onglet'}
                     onClick={() => ouvrir(o.id)}
                   >
-                    {o.label}
+                    {libelleOnglet(o.id, moi.mode)}
                   </button>
                 ))}
               </div>
@@ -254,7 +256,20 @@ export function Coquille({
             }}
           />
         )}
-        {actif === 'monplanning' && <MonPlanning moi={moi} date={date} aujourdhui={toIso(aujourdhui)} />}
+        {actif === 'monplanning' && (
+          <MonPlanning
+            moi={moi}
+            date={date}
+            aujourdhui={toIso(aujourdhui)}
+            entete={
+              moi.categorie === 'iade' && visibles.includes('perso') ? (
+                <FournisseurPaie maintenant={aujourdhui}>
+                  <MesCompteurs moi={moi} onDetail={() => ouvrir('perso')} />
+                </FournisseurPaie>
+              ) : undefined
+            }
+          />
+        )}
         {actif === 'planningtypes' && <PlanningTypes />}
         {actif === 'programmation' && <Programmation date={date} />}
         {actif === 'conformite' && <Conformite date={date} onDate={setDate} reglesMar={editionMar} />}
@@ -294,7 +309,7 @@ export function Coquille({
               onClick={() => ouvrir(o)}
             >
               <Icone nom={o} />
-              {LIBELLES_COURTS[o] ?? ONGLETS.find((x) => x.id === o)!.label}
+              {LIBELLES_COURTS[o] ?? libelleOnglet(o, moi.mode)}
             </button>
           ))}
           <button

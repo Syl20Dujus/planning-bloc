@@ -131,6 +131,16 @@
 
 ### Modifié
 
+- Étape 7a — onglets regroupés par usage : un groupe « Moi » en tête (Mon planning, Absences, Échanges, Souhaits,
+  Mon contrat), puis Plannings, Suivi, Équipes & réglages. Noms revus : « Demandes » → « Absences » (« Mes absences »
+  pour un lecteur), « Souhaits » → « Mes souhaits » pour un lecteur, « Compta » → « Paie du mois », « Réel 2026 » →
+  « Réalisé », « Planning types » → « Roulements », « Programmation » → « Programme opératoire » (rangé avec les
+  plannings), « Vue d’ensemble » → « Tableau de bord », « Historique » → « Journal des modifications », « Droits
+  d’accès » → « Comptes et droits » (`libelleOnglet`). Identifiants d’onglet inchangés.
+- Étape 7a — bandeau « Mes compteurs » en tête de « Mon planning » (IADE) : congés payés disponibles (et en attente),
+  heures sup. ou complémentaires à récupérer (majorées, et réelles), jours fériés à récupérer ; lien vers le détail
+  dans « Mon contrat » (`compteursPersonnels`).
+
 - À la connexion, un lecteur arrive sur « Mon planning » et un éditeur sur « Bloc général » (`ongletInitial`) ;
   l'ancienne appli ouvrait toujours « Bloc général ».
 - Mots de passe : argon2id côté serveur au lieu de SHA-256 dans le navigateur ; les empreintes SHA-256 de l'ancienne
@@ -160,6 +170,9 @@
 
 ### Corrigé
 
+- Jours fériés à récupérer : l’ancienne appli repartait de zéro chaque 1er janvier (un férié de décembre récupéré en
+  janvier restait dû et rendait l’année suivante négative). Le solde positif de l’année précédente est reporté, un an
+  au plus, à partir de 2026 (`ferieRecupSolde`) ; `ferieRecupYear` garde le calcul d’origine, caractérisé.
 - Import 2027 : les absences de l'onglet « Congés » passent par la table des IADE comme les autres colonnes
   (« Cyndie » → CINDY ; le script Python donnait CYNDIE).
 - E2E sous Windows : Playwright arrête ses serveurs avec `taskkill` ; si System32 manque au PATH, l'arrêt échouait

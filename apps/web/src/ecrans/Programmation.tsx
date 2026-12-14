@@ -56,7 +56,7 @@ export function Programmation({ date }: { date: IsoDate }) {
 
   return (
     <section aria-labelledby="titre-programmation">
-      <h2 id="titre-programmation">Programmation</h2>
+      <h2 id="titre-programmation">Programme opératoire</h2>
       <h3>Modifier la répartition générale</h3>
       <p className="note">
         La modification s’applique chaque semaine de la parité choisie, à partir de la date choisie, sur le
