@@ -44,7 +44,8 @@ Plan en 7 étapes : voir `docs/architecture.md` (tableau de correspondance). Une
   sauvegarde : planning et paie, copie d'avant gardée sous la clé `avantRestauration` de `planning_donnees`,
   `exports/sauvegarde.ts`) faites. Étape 8 (écrans encore annoncés « prochaine étape ») : 8a (Comptes et droits,
   `comptes/ecran.ts`, API `/api/personnes` existante) et 8b (Équipe chirurgicale : congés et spécialités enregistrés,
-  clés `chirVacances` / `specialitesChir`, `edition/chirurgiens.ts`) faites ; restent Réalisé, Légende.
+  clés `chirVacances` / `specialitesChir`, `edition/chirurgiens.ts`) et 8c (Légende, `ecrans/legende.ts`) faites ;
+  reste Réalisé.
 - Copie locale des js/ de l'artifact : `read_file` avec `paths` les enregistre sur disque (scratchpad) sans les lire ;
   les scripts `tools/caracterisation/*.mjs` prennent ce dossier en argument.
 - État du planning : l'API enregistre `DonneesPlanning` (modifications, `casesGabarit`, demandes, échanges, souhaits,
