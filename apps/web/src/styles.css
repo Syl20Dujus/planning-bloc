@@ -1567,3 +1567,28 @@ th.vacation,
   background: var(--ambre-fond);
   font-size: 0.9rem;
 }
+
+/* ---------- ajustement du roulement (étape 7e) ---------- */
+.roulement > button {
+  margin: 0.4rem 0;
+}
+
+.roulement h4 {
+  margin: 1rem 0 0.3rem;
+}
+
+.roulement tr.alerte-ligne td {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.volant-annee td {
+  text-align: center;
+}
+
+.dates-volant {
+  margin: 0.2rem 0 0.6rem;
+  padding-left: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}

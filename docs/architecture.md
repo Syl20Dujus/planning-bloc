@@ -50,5 +50,6 @@ flowchart LR
 | (nouveau)                | domain/compteurs + web                   | ✅ 7b : CP en deux soldes, contingent          |
 | (nouveau)                | domain/demandes, compteurs + api + web   | ✅ 7c : agenda, bourse, équité, « À traiter »  |
 | js/04 (carte)            | domain/edition + web                     | ✅ 7d : carte de la répartition automatique    |
+| js/04 (ajustement)       | domain/edition + web                     | ✅ 7e : bilan du roulement souple, volant      |
 
 Les décisions structurantes sont dans [adr/](adr/).

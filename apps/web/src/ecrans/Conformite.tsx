@@ -1,10 +1,18 @@
+import { useState } from 'react';
 import {
+  ROUL_ADJ_START,
+  anneeRoulement,
+  bilanRoulement,
   carteRepartition,
+  fmtHours,
+  MOIS_COURTS,
   conformiteJour,
   formatDateFr,
   marWeekChecks,
   mondayIsoOf,
   parseIsoDate,
+  roulSimulate,
+  type BilanRoulement,
   type IsoDate,
 } from '@planning/domain';
 import { PosteManquant, SelecteurDate } from '../composants/communs';
@@ -105,6 +113,125 @@ function CarteRepartition({ date }: { date: IsoDate }) {
   );
 }
 
+/**
+ * Ajustement du roulement (cadres IADE) : bilan de l'année avec les horaires souples et journées partagées, comparé
+ * aux jours fixes du tableau, et besoin de volant de remplacement. Calculé à la demande (toute l'année, deux fois).
+ */
+function AjustementRoulement({ date }: { date: IsoDate }) {
+  const P = usePlanning();
+  const annee = anneeRoulement(date);
+  const [bilan, setBilan] = useState<BilanRoulement | null>(null);
+  const [calcul, setCalcul] = useState(false);
+  const affiche = bilan && bilan.annee === annee ? bilan : null;
+  const calculer = () => {
+    setCalcul(true);
+    // laisse le navigateur afficher « Calcul en cours… » avant le calcul
+    setTimeout(() => {
+      setBilan(bilanRoulement(roulSimulate(P.etat, annee)));
+      setCalcul(false);
+    }, 30);
+  };
+  return (
+    <div className="carte bord-ambre roulement">
+      <h3>Roulement souple — à partir du {formatDateFr(ROUL_ADJ_START)}</h3>
+      <p className="note">
+        Les 14H, 11H45, 16H et 18H d’un temps plein sont placés chaque semaine selon les besoins, sans changer
+        ses heures ni ses jours de repos. Une salle à la journée peut être partagée : un 16H ou un 14H le
+        matin, relevé à 11 h 45 par un IADE en 6 h 15 encore sans salle. À défaut, un 16H qui tient une salle
+        à la journée fait 2 h supplémentaires. Christine fait trois 6 h 15 par semaine, en 14H ou en 11H45.
+      </p>
+      <button type="button" className="secondaire" onClick={calculer} disabled={calcul}>
+        {calcul ? 'Calcul en cours…' : `Calculer le bilan ${annee} et le besoin de volant`}
+      </button>
+      {affiche && (
+        <>
+          <div className="defilement">
+            <table className="tableau">
+              <caption>Bilan {affiche.annee}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{affiche.annee}</th>
+                  <th scope="col">Horaires souples + journées partagées</th>
+                  <th scope="col">Jours fixes du tableau, sans partage</th>
+                </tr>
+              </thead>
+              <tbody>
+                {affiche.comparaison.map((l) => (
+                  <tr key={l.libelle}>
+                    <th scope="row">{l.libelle}</th>
+                    <td>
+                      <strong>{l.souple}</strong>
+                    </td>
+                    <td>{l.fixe}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <h4>Volant de remplacement — réservé aux lundis et mardis</h4>
+          <div className="defilement">
+            <table className="tableau volant-annee">
+              <caption className="visuellement-cache">
+                Volant de remplacement par mois, {affiche.annee}
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Lundis et mardis {affiche.annee}</th>
+                  {MOIS_COURTS.map((m) => (
+                    <th key={m} scope="col">
+                      {m}
+                    </th>
+                  ))}
+                  <th scope="col">Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                {affiche.volant.map((l) => (
+                  <tr key={l.libelle} className={l.alerte ? 'alerte-ligne' : undefined}>
+                    <th scope="row">{l.libelle}</th>
+                    {l.valeurs.map((v, i) => (
+                      <td key={i}>{v}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="note">
+            Le volant (« IADE Remplaçant ») se pose d’abord sur les lundis et mardis où un poste reste sans
+            IADE, puis sur ceux où tous les IADE présents sont déjà en salle (sans marge, la moindre absence
+            crée un poste vide), enfin sur ceux où seul un 14H ou un 16H reste libre. Les postes sans IADE des
+            autres jours restent à couvrir par échange ou en heures supplémentaires. Calcul fait avec les
+            congés déjà validés.
+          </p>
+          {affiche.dates.length > 0 && (
+            <details>
+              <summary>Voir les dates</summary>
+              {affiche.dates.map((d) => (
+                <div key={d.priorite}>
+                  <h5>Priorité {d.priorite}</h5>
+                  <ul className="dates-volant">
+                    {d.mois.map((m) => (
+                      <li key={m.mois}>
+                        <strong>{m.mois}</strong> {m.jours.join(', ')}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </details>
+          )}
+          <p className="note">
+            Repère pour dimensionner le volant : les 5 semaines de congés payés de l’équipe représentent
+            environ {fmtHours(affiche.congesHeures)} par an (soit{' '}
+            {String(affiche.congesEtp).replace('.', ',')} équivalent temps plein).
+          </p>
+        </>
+      )}
+    </div>
+  );
+}
+
 /** Conformité du jour (éditeurs) : besoins, postes génériques à attribuer, salles ouvertes sans personnel. */
 export function Conformite({
   date,
@@ -133,6 +260,7 @@ export function Conformite({
         <SelecteurDate date={date} onChange={onDate} />
       </div>
       {repartition && <CarteRepartition date={date} />}
+      {repartition && <AjustementRoulement date={date} />}
       {reglesMar && <ReglesMarSemaine date={date} />}
       {c.kind === 'weekend' ? (
         <p className="note">Week-end — pas de programmation type à vérifier.</p>

@@ -137,6 +137,12 @@ test('éditeur : modification d’une case enregistrée par l’API, programmati
     await accessible(page);
   }
 
+  // Conformité : bilan de l'année et besoin de volant, calculés à la demande.
+  await nav.getByRole('button', { name: 'Conformité', exact: true }).click();
+  await page.getByRole('button', { name: /^Calculer le bilan \d{4} et le besoin de volant$/ }).click();
+  await expect(page.getByRole('table', { name: /^Bilan \d{4}$/ })).toBeVisible();
+  await accessible(page);
+
   // Historique : la modification et sa suppression sont journalisées par le serveur.
   await nav.getByRole('button', { name: 'Journal des modifications', exact: true }).click();
   await expect(page.getByText(/Salle 1 .* chirurgien : .* → Bassil/).first()).toBeVisible();
