@@ -11,10 +11,16 @@ import {
   fermerSessionsDe,
   ouvrirSession,
 } from '../auth/sessions.js';
+import { creerLimiteConnexion, type LimiteConnexion } from '../auth/limite-connexion.js';
 import { ChangementMotDePasse, Connexion } from '../schemas.js';
 import { ErreurHttp, valider, vuePersonne } from './outils.js';
 
-export function routesAuth(app: FastifyInstance, db: Base, cookieSecurise: boolean): void {
+export function routesAuth(
+  app: FastifyInstance,
+  db: Base,
+  cookieSecurise: boolean,
+  limite: LimiteConnexion = creerLimiteConnexion(),
+): void {
   const poserCookie = (reply: import('fastify').FastifyReply, jeton: string) =>
     reply.setCookie(COOKIE_SESSION, jeton, {
       httpOnly: true,
@@ -26,9 +32,19 @@ export function routesAuth(app: FastifyInstance, db: Base, cookieSecurise: boole
 
   app.post('/api/auth/connexion', async (req, reply) => {
     const { identifiant, motDePasse } = valider(Connexion, req.body);
+    const attente = limite.attente(identifiant, req.ip);
+    if (attente)
+      throw new ErreurHttp(
+        429,
+        `Trop de tentatives de connexion : réessayez dans ${attente} minute${attente > 1 ? 's' : ''}.`,
+      );
     const [p] = await db.select().from(personnes).where(eq(personnes.identifiant, identifiant));
     const ok = await verifier(p?.motDePasseHash ?? null, motDePasse);
-    if (!p || !ok) throw new ErreurHttp(401, 'Identifiant ou mot de passe incorrect');
+    if (!p || !ok) {
+      limite.echec(identifiant, req.ip);
+      throw new ErreurHttp(401, 'Identifiant ou mot de passe incorrect');
+    }
+    limite.succes(identifiant);
     if (p.motDePasseHash && !estArgon2(p.motDePasseHash)) {
       await db
         .update(personnes)

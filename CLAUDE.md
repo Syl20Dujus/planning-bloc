@@ -57,6 +57,9 @@ Plan en 7 étapes : voir `docs/architecture.md` (tableau de correspondance). Une
   importé par `pnpm --filter @planning/api reel:importer`), la paie la clé `paie` (`DonneesPaie` : écritures, soldes
   de départ, clôtures, visas — servie filtrée selon le rôle). Côté web : `etatComplet(donnees, reel)`, `FournisseurPaie`
   (`apps/web/src/paie.tsx`) → `creerPaie`.
+- Production (étape 9, ADR 0003) : VPS en France, Debian 12, Caddy + systemd (fichiers `deploy/`, guide
+  `docs/mise-en-ligne.md`) ; l'API sert l'appli web construite (`WEB_DIR`). Limite des connexions en mémoire (`auth/limite-connexion.ts`), copies de la base par
+  `cli/sauvegarder.ts`.
 - Exports : générés dans le navigateur par le domaine (octets identiques à l'ancien code, comparés par SHA-256) puis
   `telecharger` (`apps/web/src/telechargement.ts`). Aide : progression en localStorage (`planning-bloc:aide:<id>`) ;
   les E2E la pré-remplissent (sauf le parcours « visite de bienvenue »).

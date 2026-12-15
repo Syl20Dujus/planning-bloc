@@ -1,0 +1,23 @@
+# API Planning Bloc (sert aussi l'appli web construite). Copier dans /etc/systemd/system/.
+[Unit]
+Description=Planning Bloc (API et appli web)
+After=network.target
+
+[Service]
+User=planning
+Group=planning
+WorkingDirectory=/opt/planning-bloc/apps/api
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node --env-file=/opt/planning-bloc/.env --import tsx src/server.ts
+Restart=on-failure
+RestartSec=5
+
+# Durcissement : seule la base (apps/api/data) est modifiable.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/planning-bloc/apps/api/data
+
+[Install]
+WantedBy=multi-user.target

@@ -9,6 +9,7 @@
     "amorcer": "tsx --env-file-if-exists=../../.env src/cli/amorcer.ts",
     "e2e": "tsx src/cli/serveur-e2e.ts",
     "reel:importer": "tsx --env-file-if-exists=../../.env src/cli/importer-reel.ts",
+    "sauvegarder": "tsx --env-file-if-exists=../../.env src/cli/sauvegarder.ts",
     "mar:importer": "tsx --env-file-if-exists=../../.env src/cli/importer-mar.ts",
     "db:generer": "drizzle-kit generate",
     "typecheck": "tsc -p tsconfig.json",
@@ -16,6 +17,7 @@
   },
   "dependencies": {
     "@fastify/cookie": "^11.1.5",
+    "@fastify/static": "^11.0.0",
     "@libsql/client": "^0.18.0",
     "@node-rs/argon2": "^2.2.2",
     "@planning/domain": "workspace:*",

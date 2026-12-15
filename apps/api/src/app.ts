@@ -4,7 +4,11 @@
  */
 import Fastify, { type FastifyInstance } from 'fastify';
 import cookie from '@fastify/cookie';
+import fastifyStatic from '@fastify/static';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { parityFromDate, toIso, type IsoDate } from '@planning/domain';
+import type { LimiteConnexion } from './auth/limite-connexion.js';
 import type { Base } from './db/client.js';
 import { routesAgenda } from './routes/agenda.js';
 import { routesAuth } from './routes/auth.js';
@@ -22,6 +26,12 @@ export interface OptionsApp {
   db: Base;
   logger?: boolean;
   cookieSecurise?: boolean;
+  /** Derrière un proxy (Caddy, tunnel) : adresse du client lue dans X-Forwarded-For (limite des connexions). */
+  derriereProxy?: boolean;
+  /** Dossier de l'appli web construite (`apps/web/dist`) : servie par l'API, avec retour à index.html. */
+  dossierWeb?: string;
+  /** Limite des tentatives de connexion (tests). */
+  limiteConnexion?: LimiteConnexion;
   /** Date du jour (tests) : par défaut, l'horloge du serveur. */
   aujourdhui?: () => IsoDate;
   /** Horloge (tests) : horodatage des clôtures et des visas, année des compteurs. */
@@ -29,8 +39,17 @@ export interface OptionsApp {
 }
 
 export function buildApp(opts: OptionsApp): FastifyInstance {
-  const app = Fastify({ logger: opts.logger ?? false });
+  const app = Fastify({ logger: opts.logger ?? false, trustProxy: opts.derriereProxy ?? false });
   app.register(cookie);
+  app.addHook('onSend', async (_req, reply) => {
+    reply.header('X-Content-Type-Options', 'nosniff');
+    reply.header('Referrer-Policy', 'same-origin');
+    reply.header('X-Frame-Options', 'DENY');
+    reply.header(
+      'Content-Security-Policy',
+      "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+    );
+  });
   app.decorateRequest('personne', null);
   app.addHook('preHandler', chargerSession(opts.db));
 
@@ -54,7 +73,7 @@ export function buildApp(opts: OptionsApp): FastifyInstance {
     return { date: toIso(now), parite: parityFromDate(now) };
   });
 
-  routesAuth(app, opts.db, opts.cookieSecurise ?? false);
+  routesAuth(app, opts.db, opts.cookieSecurise ?? false, opts.limiteConnexion);
   routesPersonnes(app, opts.db);
   const magasin = creerMagasin(opts.db);
   routesPlanning(app, opts.db, magasin);
@@ -65,5 +84,20 @@ export function buildApp(opts: OptionsApp): FastifyInstance {
   routesHistorique(app, opts.db, magasin, opts.maintenant ?? (() => new Date()));
   routesAgenda(app, opts.db, magasin, opts.maintenant ?? (() => new Date()));
 
+  if (opts.dossierWeb) servirWeb(app, resolve(opts.dossierWeb));
+
   return app;
+}
+
+/** Sert l'appli web construite ; toute adresse inconnue hors `/api` renvoie index.html (navigation côté client). */
+function servirWeb(app: FastifyInstance, dossier: string): void {
+  if (!existsSync(resolve(dossier, 'index.html')))
+    throw new Error(
+      `${dossier}/index.html introuvable : construire l'appli web (pnpm --filter @planning/web build).`,
+    );
+  app.register(fastifyStatic, { root: dossier, wildcard: false, index: 'index.html' });
+  app.setNotFoundHandler((req, reply) => {
+    if (req.method === 'GET' && !req.url.startsWith('/api/')) return reply.sendFile('index.html');
+    return reply.code(404).send({ erreur: 'Introuvable' });
+  });
 }
