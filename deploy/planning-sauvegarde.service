@@ -1,0 +1,16 @@
+# Copie datée de la base (VACUUM INTO, sans arrêter l'API), 30 copies gardées. Lancée par planning-sauvegarde.timer.
+[Unit]
+Description=Planning Bloc : sauvegarde de la base
+
+[Service]
+Type=oneshot
+User=planning
+Group=planning
+WorkingDirectory=/opt/planning-bloc/apps/api
+ExecStart=/usr/bin/node --env-file=/opt/planning-bloc/.env --import tsx src/cli/sauvegarder.ts /var/backups/planning 30
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/planning-bloc/apps/api/data /var/backups/planning

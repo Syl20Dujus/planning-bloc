@@ -1,0 +1,7 @@
+# Caddy : HTTPS automatique (Let's Encrypt) devant l'API, qui sert aussi l'appli web.
+# Copier dans /etc/caddy/Caddyfile et remplacer planning.example.fr par le nom de domaine choisi.
+planning.example.fr {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy localhost:3000
+}

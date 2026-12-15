@@ -1,0 +1,10 @@
+# Sauvegarde chaque nuit à 3 h (rattrapée au démarrage si le serveur était éteint).
+[Unit]
+Description=Planning Bloc : sauvegarde quotidienne
+
+[Timer]
+OnCalendar=*-*-* 03:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
