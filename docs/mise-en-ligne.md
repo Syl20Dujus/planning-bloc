@@ -3,7 +3,7 @@
 En production, **un seul processus** sert tout : l'API Fastify sert aussi l'appli web construite (`WEB_DIR`). Devant
 elle, un proxy (Caddy, ou un tunnel) fournit le HTTPS. La base reste un fichier SQLite (ADR 0002) : une seule instance.
 
-Hébergement retenu (ADR 0003) : un **petit VPS en France** (OVHcloud ou Scaleway, Debian 12), Caddy devant l'API.
+Hébergement retenu (ADR 0003) : un **VPS OVHcloud VPS-1 à Varsovie** (UE, Debian 13), Caddy devant l'API.
 Les fichiers prêts à copier sont dans `deploy/` ; la procédure pas à pas est à la fin de ce guide.
 
 ## Ce dont le serveur a besoin
@@ -80,15 +80,24 @@ pnpm install --frozen-lockfile
 
 Faire une sauvegarde juste avant.
 
-## Installation sur le VPS (Debian 12)
+## Installation sur le VPS (Debian 13)
 
 Commandes à lancer en SSH sur le serveur, avec un compte d'administration (`sudo`). Remplacer `planning.exemple.fr`
 par le nom choisi.
 
 ### 1. Louer le serveur et pointer le nom
 
-- VPS le plus petit de la gamme (1 vCPU, 2 Go de mémoire suffisent), centre de données en France, image Debian 12,
-  connexion par **clé SSH** (pas de mot de passe).
+- VPS OVHcloud VPS-1 (2 vCore, 4 Go), centre de données de Varsovie, image Debian 13. OVH envoie par courriel l'adresse
+  du serveur et le mot de passe du compte `debian`.
+- Depuis le PC Windows (PowerShell), créer une clé SSH si besoin puis la copier sur le serveur, **avant** de couper
+  les mots de passe à l'étape 2 :
+
+  ```powershell
+  ssh-keygen -t ed25519
+  type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh debian@ADRESSE "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"
+  ssh debian@ADRESSE   # doit entrer sans demander le mot de passe
+  ```
+
 - Chez le registraire du nom de domaine : un enregistrement `A` (et `AAAA` si IPv6) de `planning.exemple.fr` vers
   l'adresse du VPS.
 
@@ -109,7 +118,7 @@ sudo systemctl reload ssh
 curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 sudo apt install -y nodejs
 sudo npm install -g pnpm
-sudo apt install -y debian-keyring debian-archive-keyring apt-transport-https
+sudo apt install -y debian-keyring debian-archive-keyring gnupg
 curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | sudo gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
 curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | sudo tee /etc/apt/sources.list.d/caddy-stable.list
 sudo apt update && sudo apt install -y caddy

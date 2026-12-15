@@ -211,7 +211,9 @@
   les en-têtes de colonnes (`REEL26.cols` → `colonnes`) et ce bilan (`REEL26.leave` → `bilanChirurgiens`) :
   **relancer `pnpm --filter @planning/api reel:importer`** pour les avoir en base. Tous les onglets sont portés : le
   message « Cet écran sera repris à une prochaine étape » et la liste `PORTES` de la coquille sont retirés.
-- Étape 9 — mise en ligne sur un VPS en France (ADR 0003, `docs/mise-en-ligne.md`) : l'API sert l'appli web construite (`WEB_DIR`, retour
+- Hébergement choisi : OVHcloud VPS-1 à Varsovie, Debian 13 (pas de centre français disponible) ; guide adapté
+  (copie de la clé SSH depuis Windows).
+- Étape 9 — mise en ligne sur un VPS (ADR 0003, `docs/mise-en-ligne.md`) : l'API sert l'appli web construite (`WEB_DIR`, retour
   à index.html), écoute sur `API_HOST`, lit l'adresse du client derrière un proxy (`TRUST_PROXY`) ; tentatives de
   connexion limitées (5 par identifiant, 50 par adresse, 15 minutes, réponse 429) ; en-têtes de sécurité (CSP,
   X-Frame-Options…) ; copie datée de la base sans arrêt (`pnpm --filter @planning/api sauvegarder`, `VACUUM INTO`) ;
