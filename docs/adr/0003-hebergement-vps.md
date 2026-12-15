@@ -1,4 +1,4 @@
-# ADR 0003 — Hébergement sur un petit VPS en France
+# ADR 0003 — Hébergement sur un petit VPS dans l'UE (OVHcloud, Varsovie)
 
 - Statut : accepté
 - Date : 2026-12-15
@@ -16,7 +16,10 @@ poste au cabinet derrière un tunnel (appli hors ligne avec le poste ou la conne
 
 ## Décision
 
-- **VPS en France**, Debian 12, le plus petit de la gamme (OVHcloud ou Scaleway).
+- **VPS OVHcloud VPS-1** (2 vCore, 4 Go, 40 Go NVMe), **Debian 13**, engagement 12 mois, centre de données de
+  **Varsovie (Pologne)**. Les centres français (Roubaix, Gravelines, Strasbourg) n'étaient pas disponibles à la commande
+  (décembre 2026) ; Varsovie reste dans l'UE (RGPD) chez un hébergeur français, ce qui suffit pour ces données.
+  Scaleway à Paris était l'option de repli si les données devaient rester en France.
 - **Un seul service** : l'API Fastify sert aussi l'appli web construite (`WEB_DIR`), lancée par systemd sous un
   utilisateur système `planning`, avec durcissement (seul `apps/api/data` est modifiable).
 - **Caddy** devant l'API : HTTPS automatique (Let's Encrypt), HSTS.
@@ -26,7 +29,7 @@ poste au cabinet derrière un tunnel (appli hors ligne avec le poste ou la conne
 
 ## Conséquences
 
-- Coût de l'ordre de 5 à 8 € par mois, plus le nom de domaine.
+- Coût : 54,86 € TTC par an (sauvegarde automatique OVH offerte), plus le nom de domaine.
 - Le système est à entretenir : mises à jour de sécurité automatiques (`unattended-upgrades`), SSH par clé seulement,
   pare-feu limité à SSH, HTTP et HTTPS.
 - Un redémarrage de l'API remet à zéro la limite des tentatives de connexion (en mémoire).
